@@ -1,10 +1,11 @@
-import Button from '@mui/material/Button';
+import Link from '@mui/material/Link';
+import Typography from '@mui/material/Typography';
+import EventList from '../components/EventList';
 import PageHeader from '../components/PageHeader';
 import PageLayout from '../components/PageLayout';
 import { withTheme } from '../components/theme';
 import type { EventSummary } from '../lib/types';
 import { SITE } from '../site';
-import { Body, Empty, Item, List, Summary, Title, When } from './UpcomingView.styles';
 
 function UpcomingView({ events }: { events: EventSummary[] }) {
   return (
@@ -14,25 +15,11 @@ function UpcomingView({ events }: { events: EventSummary[] }) {
       </PageHeader>
 
       {events.length === 0 ? (
-        <Empty>
-          Nothing announced yet. <a href={SITE.meetupGroup}>Join the group on Meetup</a> to hear about the next one first.
-        </Empty>
+        <Typography variant="lead">
+          Nothing announced yet. <Link href={SITE.meetupGroup}>Join the group on Meetup</Link> to hear about the next one first.
+        </Typography>
       ) : (
-        <List>
-          {events.map((event) => (
-            <Item key={event.href}>
-              <When>
-                <strong>{event.date}</strong>
-                <span>{event.time} · {event.location}</span>
-              </When>
-              <Body>
-                <Title href={event.href}>{event.title}</Title>
-                <Summary>{event.summary}</Summary>
-              </Body>
-              <Button variant="outlined" size="small" href={event.rsvpUrl}>RSVP</Button>
-            </Item>
-          ))}
-        </List>
+        <EventList events={events} showSummary />
       )}
     </PageLayout>
   );

@@ -1,4 +1,5 @@
 import Button from '@mui/material/Button';
+import Typography from '@mui/material/Typography';
 import { toMedia } from '../lib/media';
 import LazyEmbed from './LazyEmbed';
 import { Caption, CenteredScreen, PlayButton, Screen } from './RecordingPlayer.styles';
@@ -8,7 +9,7 @@ export interface RecordingPlayerProps {
   title: string;
 }
 
-function RecordingPlayer({ url, title }: RecordingPlayerProps) {
+export default function RecordingPlayer({ url, title }: RecordingPlayerProps) {
   const media = toMedia(url);
 
   if (media.kind !== 'embed') {
@@ -25,10 +26,11 @@ function RecordingPlayer({ url, title }: RecordingPlayerProps) {
         <PlayButton aria-hidden>
           <svg width="28" height="28" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
         </PlayButton>
-        <Caption>Watch the recording · {media.host}</Caption>
+        <Caption>
+          <Typography variant="body2" component="span">Watch the recording · {media.host}</Typography>
+        </Caption>
       </LazyEmbed>
     </Screen>
   );
 }
 
-export default RecordingPlayer;

@@ -6,15 +6,6 @@ export const List = styled('dl', { shouldForwardProp: (prop) => prop !== 'labelW
     display: 'grid',
     gridTemplateColumns: `${labelWidth}px 1fr`,
     gap: theme.spacing(1.25, 1.5),
-    fontSize: 15,
+    '& dd': { margin: 0, fontWeight: 500 },
   }),
 );
-
-export const Term = styled('dt')(({ theme }) => ({
-  color: theme.palette.text.secondary,
-}));
-
-export const Value = styled('dd')({
-  margin: 0,
-  fontWeight: 500,
-});

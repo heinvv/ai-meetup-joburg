@@ -1,4 +1,7 @@
-import { ActionArea, Content, Meta, Root, Summary, Title } from './EventCard.styles';
+import CardContent from '@mui/material/CardContent';
+import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';
+import { ActionArea, Root } from './EventCard.styles';
 
 export interface EventCardProps {
   href: string;
@@ -7,18 +10,18 @@ export interface EventCardProps {
   summary: string;
 }
 
-function EventCard({ href, meta, title, summary }: EventCardProps) {
+export default function EventCard({ href, meta, title, summary }: EventCardProps) {
   return (
     <Root>
       <ActionArea href={href}>
-        <Content>
-          <Meta>{meta}</Meta>
-          <Title>{title}</Title>
-          <Summary>{summary}</Summary>
-        </Content>
+        <CardContent>
+          <Stack spacing={1.75}>
+            <Typography variant="meta">{meta}</Typography>
+            <Typography variant="h3">{title}</Typography>
+            <Typography variant="body2">{summary}</Typography>
+          </Stack>
+        </CardContent>
       </ActionArea>
     </Root>
   );
 }
-
-export default EventCard;

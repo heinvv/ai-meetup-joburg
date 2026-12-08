@@ -30,8 +30,8 @@ export const PlayButton = styled('span')(({ theme }) => ({
 }));
 
 export const Caption = styled('span')(({ theme }) => ({
-  ...theme.typography.body2,
   position: 'absolute',
-  left: 20,
-  bottom: 16,
+  left: theme.spacing(2.5),
+  bottom: theme.spacing(2),
+  '& > *': { color: '#fff' },
 }));
