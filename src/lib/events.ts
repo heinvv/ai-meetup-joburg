@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { getImage } from 'astro:assets';
 
 export type EventEntry = CollectionEntry<'events'>;
 
@@ -31,6 +32,26 @@ export function isUpcoming(event: EventEntry): boolean {
 
 export function eventUrl(event: EventEntry): string {
   return `/events/${event.id}/`;
+}
+
+/** Props for the React EventCard. */
+export function eventCardProps(event: EventEntry) {
+  const { title, date, attendees, summary, recording, slides } = event.data;
+  const meta = [
+    formatMonth(date),
+    attendees && `${attendees} attendees`,
+    recording && 'Recording',
+    slides && 'Slides',
+  ].filter(Boolean).join(' · ');
+  return { href: eventUrl(event), meta, title, summary };
+}
+
+/** The banner, optimised by Astro, ready to pass to the React EventBanner. */
+export async function bannerImage(event: EventEntry, width = 720) {
+  const { banner } = event.data;
+  if (!banner) return undefined;
+  const img = await getImage({ src: banner, width: Math.min(width, banner.width) });
+  return { src: img.src, width: Number(img.attributes.width), height: Number(img.attributes.height) };
 }
 
 /** "Tue, 13 Jan 2026" */
