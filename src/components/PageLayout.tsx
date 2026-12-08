@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import Container from '@mui/material/Container';
 import { NAV, SITE } from '../site';
-import { Footer, FooterLinks, Header, Logo, NavLink, NavList } from './PageLayout.styles';
+import { Footer, FooterLinks, Header, Logo, LogoImage, NavLink, NavList } from './PageLayout.styles';
 
 interface PageLayoutProps {
   activeNav?: string;
@@ -13,7 +13,9 @@ export default function PageLayout({ activeNav, children }: PageLayoutProps) {
     <>
       <Container>
         <Header>
-          <Logo href="/">{SITE.name}</Logo>
+          <Logo href="/">
+            <LogoImage src="/brand/logo-horizontal.svg" alt={SITE.name} width={255} height={80} />
+          </Logo>
           <nav aria-label="Main">
             <NavList>
               {NAV.map((item) => (
