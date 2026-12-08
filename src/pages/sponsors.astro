@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SponsorsView from '../views/SponsorsView';
+import { getSponsorProfiles } from '../lib/events';
+
+const sponsors = await getSponsorProfiles();
+---
+
+<BaseLayout title="Sponsors" description="The companies that support AI Meetup Joburg.">
+  <SponsorsView sponsors={sponsors} />
+</BaseLayout>

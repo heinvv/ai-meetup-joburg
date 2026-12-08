@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SpeakersView from '../views/SpeakersView';
+import { getSpeakerProfiles } from '../lib/events';
+
+const speakers = await getSpeakerProfiles();
+---
+
+<BaseLayout title="Speakers" description="The people who've spoken at AI Meetup Joburg.">
+  <SpeakersView speakers={speakers} />
+</BaseLayout>

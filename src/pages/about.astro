@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AboutView from '../views/AboutView';
+import { SITE } from '../site';
+---
+
+<BaseLayout title="About" description={SITE.description}>
+  <AboutView />
+</BaseLayout>

@@ -1,0 +1,73 @@
+import { Fragment, type ReactNode } from 'react';
+import Link from '@mui/material/Link';
+import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';
+import EventActions from '../components/EventActions';
+import EventBanner from '../components/EventBanner';
+import FactList from '../components/FactList';
+import PageLayout from '../components/PageLayout';
+import RecordingPlayer from '../components/RecordingPlayer';
+import SlidesViewer from '../components/SlidesViewer';
+import SpeakerCard from '../components/SpeakerCard';
+import { Prose } from '../components/common.styles';
+import { withTheme } from '../components/theme';
+import type { EventDetail } from '../lib/types';
+import { Detail, Main, Side } from './EventView.styles';
+
+interface EventViewProps {
+  event: EventDetail;
+  children?: ReactNode;
+}
+
+function EventView({ event, children }: EventViewProps) {
+  const facts = [
+    { label: 'Date', value: event.date },
+    { label: 'Time', value: event.time },
+    { label: 'Where', value: event.location },
+    ...(event.attendees ? [{ label: 'Attendees', value: event.attendees }] : []),
+  ];
+
+  return (
+    <PageLayout activeNav={event.upcoming ? '/events/' : '/past/'}>
+      <Detail>
+        <Side>
+          <Stack spacing={3}>
+            <EventBanner title={event.title} image={event.banner} />
+            <Typography variant="h2" component="h1">{event.title}</Typography>
+            <FactList facts={facts} />
+            {event.speakers.map((speaker) => (
+              <SpeakerCard key={speaker.href} href={speaker.href} name={speaker.name} role={speaker.role} />
+            ))}
+            <EventActions actions={event.actions} />
+            {event.sponsors.length > 0 && (
+              <Typography variant="meta" component="p">
+                Sponsored by{' '}
+                {event.sponsors.map((sponsor, i) => (
+                  <Fragment key={sponsor.website}>
+                    {i > 0 && ', '}
+                    <Link href={sponsor.website}>{sponsor.name}</Link>
+                  </Fragment>
+                ))}
+              </Typography>
+            )}
+          </Stack>
+        </Side>
+
+        <Main>
+          <Stack spacing={5}>
+            {event.recording && <RecordingPlayer url={event.recording} title={event.title} />}
+            {event.slides && <SlidesViewer src={event.slides} title={event.title} />}
+            <section aria-labelledby="writeup-heading">
+              <Typography id="writeup-heading" variant="h3" component="h2" gutterBottom>
+                {event.upcoming ? 'About this event' : 'Write-up'}
+              </Typography>
+              <Prose>{children}</Prose>
+            </section>
+          </Stack>
+        </Main>
+      </Detail>
+    </PageLayout>
+  );
+}
+
+export default withTheme(EventView);

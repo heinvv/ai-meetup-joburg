@@ -1,0 +1,17 @@
+export const SITE = {
+  name: 'AI Meetup Joburg',
+  description: 'A monthly meetup in Johannesburg for people building with AI: talks, live demos and write-ups.',
+  meetupGroup: 'https://www.meetup.com/johannesburg-build-automate-with-ai/',
+  linkedin: undefined as string | undefined,
+  github: 'https://github.com/heinvv/ai-meetup-joburg',
+  members: '1,183',
+  rating: '4.7',
+};
+
+export const NAV = [
+  { href: '/events/', label: 'Upcoming' },
+  { href: '/past/', label: 'Past events' },
+  { href: '/speakers/', label: 'Speakers' },
+  { href: '/sponsors/', label: 'Sponsors' },
+  { href: '/about/', label: 'About' },
+];
