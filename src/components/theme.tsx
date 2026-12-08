@@ -1,7 +1,6 @@
 import type { ComponentType } from 'react';
 import { createTheme, ThemeProvider } from '@mui/material/styles';
 
-/** Brand colours, kept in sync with the CSS variables in src/styles/global.css. */
 export const brand = {
   navy: '#0d002b',
   gold: '#f2b33d',
@@ -39,7 +38,6 @@ export const theme = createTheme({
   },
 });
 
-/** Wraps a component in the site theme. Each Astro island renders on its own, so each needs its own provider. */
 export function withTheme<P extends object>(Component: ComponentType<P>) {
   function Themed(props: P) {
     return (
