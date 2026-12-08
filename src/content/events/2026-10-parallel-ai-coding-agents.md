@@ -6,6 +6,7 @@ summary: Running 10–15 AI coding sessions in parallel while keeping code secur
 speakers: [chaim-zonnenberg]
 meetupUrl: https://www.meetup.com/johannesburg-build-automate-with-ai/events/316675771/
 attendees: 39
+slides: https://www.software-assist.nl/talk/parallel-agents
 ---
 
 How do you run 10–15 AI coding sessions in parallel and still keep your code secure and maintainable?

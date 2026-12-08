@@ -44,8 +44,10 @@ sponsors: [cyberpro-consulting]    # optional, file names in src/content/sponsor
 meetupUrl: https://www.meetup.com/johannesburg-build-automate-with-ai/events/313442544/
 attendees: 39                      # optional
 banner: ../../assets/events/2026-03-production-ready-ai-agents.png   # optional
-youtube: VIDEO_ID                  # optional, see below
+recording: https://www.youtube.com/watch?v=VIDEO_ID               # optional, see below
 slides: /slides/2026-03-production-ready-ai-agents.pdf               # optional, see below
+notes: https://docs.google.com/document/d/…                         # optional
+code: https://github.com/…                                           # optional
 draft: false                       # true = only visible in `npm run dev`
 ---
 
@@ -56,11 +58,15 @@ An event is "upcoming" when its date is in the future **at build time**. Rebuild
 
 ### Recordings
 
-Upload the recording to YouTube and put the video id (the part after `v=`) in `youtube:`. The page shows a click-to-play preview, so no YouTube scripts or cookies load until someone presses play. Video files don't belong in git: they're too large and make every clone slow.
+Set `recording:` to a YouTube or Google Drive link. Both play inside the page, behind a click-to-play placeholder, so nothing from YouTube or Google loads until someone presses play. Video files don't belong in git: GitHub refuses files over 100 MB, and large files make every clone slow.
 
 ### Slides
 
-Export the deck as PDF and save it as `public/slides/<event-id>.pdf`, then set `slides: /slides/<event-id>.pdf`. The detail page shows the PDF inline with a download link. Keep PDFs under ~20 MB; for bigger decks, use a link instead.
+`slides:` takes either a local PDF or a link:
+
+- **PDF:** save it as `public/slides/<event-id>.pdf` and set `slides: /slides/<event-id>.pdf`. Shown inline with a download link. Keep PDFs under ~20 MB.
+- **Google Drive or Gamma link:** shown inline after a click.
+- **Any other link:** shown as an "Open" link.
 
 ### Banners
 

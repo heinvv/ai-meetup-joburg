@@ -18,10 +18,12 @@ const events = defineCollection({
       attendees: z.number().int().optional(),
       /** Banner image, relative to this file */
       banner: image().optional(),
-      /** YouTube video id of the recording, e.g. dQw4w9WgXcQ */
-      youtube: z.string().optional(),
-      /** Path to a slide deck in /public, e.g. /slides/2026-01-agentic-ai-in-devops.pdf */
+      /** Recording: a YouTube or Google Drive link */
+      recording: z.url().optional(),
+      /** Slides: a PDF in /public (e.g. /slides/2026-01-devops.pdf), a Google Drive or Gamma link, or any web page */
       slides: z.string().optional(),
+      /** Meeting notes, e.g. a Google Doc */
+      notes: z.url().optional(),
       /** Link to demo code, if any */
       code: z.url().optional(),
       /** Drafts show in `npm run dev` only */
