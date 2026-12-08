@@ -1,6 +1,5 @@
 import { toMedia } from '../lib/media';
 import LazyEmbed from './LazyEmbed';
-import { withTheme } from './theme';
 import { EmbedFrame, Header, HeaderLink, Heading, PdfFrame, PlaceholderText, Section } from './SlidesViewer.styles';
 
 export interface SlidesViewerProps {
@@ -39,4 +38,4 @@ function SlidesViewer({ src, title }: SlidesViewerProps) {
   );
 }
 
-export default withTheme(SlidesViewer);
+export default SlidesViewer;

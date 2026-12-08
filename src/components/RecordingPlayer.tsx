@@ -1,7 +1,6 @@
 import Button from '@mui/material/Button';
 import { toMedia } from '../lib/media';
 import LazyEmbed from './LazyEmbed';
-import { withTheme } from './theme';
 import { Caption, CenteredScreen, PlayButton, Screen } from './RecordingPlayer.styles';
 
 export interface RecordingPlayerProps {
@@ -32,4 +31,4 @@ function RecordingPlayer({ url, title }: RecordingPlayerProps) {
   );
 }
 
-export default withTheme(RecordingPlayer);
+export default RecordingPlayer;

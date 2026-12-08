@@ -1,47 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import AboutView from '../views/AboutView';
 import { SITE } from '../site';
 ---
 
 <BaseLayout title="About" description={SITE.description}>
-  <div class="container">
-    <header class="page-head">
-      <span class="eyebrow">About</span>
-      <h1>A meetup for people building with AI</h1>
-    </header>
-
-    <div class="about">
-      <div class="prose">
-        <p>
-          AI Meetup Joburg is for anyone using AI to build software and streamline how work gets done: developers,
-          engineers, data scientists, and anyone curious about AI.
-        </p>
-        <p>
-          We meet once a month, online, for a talk with a live demo, followed by questions and discussion.
-          Past sessions have covered MCP, AI agents in production, AI in DevOps, parallel coding agents and the agentic
-          enterprise. Every session gets a write-up here, and where possible a recording and the slides.
-        </p>
-        <p>The meetup started in October 2025 as Johannesburg Build &amp; Automate with AI.</p>
-      </div>
-
-      <aside class="facts">
-        <dl>
-          <dt>Members</dt><dd>{SITE.members}</dd>
-          <dt>Rating</dt><dd>★ {SITE.rating} on Meetup</dd>
-          <dt>Format</dt><dd>Monthly, online, free</dd>
-          <dt>Organisers</dt><dd>Hein, Batsirai M. and Tevin</dd>
-        </dl>
-        <a class="btn" href={SITE.meetupGroup}>Join on Meetup</a>
-      </aside>
-    </div>
-  </div>
+  <AboutView />
 </BaseLayout>
-
-<style>
-  .about { display: flex; flex-wrap: wrap; gap: 56px; }
-  .prose { flex: 2 1 520px; }
-  .facts { flex: 1 1 260px; display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
-  dl { margin: 0; display: grid; grid-template-columns: 96px 1fr; gap: 12px 16px; font-size: 16px; }
-  dt { color: var(--text-muted); }
-  dd { margin: 0; font-weight: 500; }
-</style>

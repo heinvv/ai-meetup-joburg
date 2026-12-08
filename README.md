@@ -2,7 +2,7 @@
 
 Website for **AI Meetup Joburg**, a monthly meetup for people building with AI. It will live at [aimeet.joburg](https://aimeet.joburg).
 
-Built with [Astro](https://astro.build); UI components in React + TypeScript + [MUI](https://mui.com). Static output, no database.
+Built with [Astro](https://astro.build) and React + TypeScript + [MUI](https://mui.com). Static output, no database.
 
 ## Run it locally
 
@@ -25,18 +25,17 @@ npm run check    # type-check content and pages
 | `/sponsors/` | Sponsors |
 | `/about/` | About the meetup |
 
-## Components
+## Structure
 
-Pages and layout are Astro (`src/pages`, `src/layouts`). Reusable UI lives in `src/components` as React + MUI:
+All UI is React + TypeScript + MUI; Astro handles routing, content and the HTML head.
 
-| Component | Used on |
-| --- | --- |
-| `EventCard` | Homepage, Past events |
-| `EventBanner` | Event detail (Meetup banner, or a navy title card) |
-| `RecordingPlayer`, `SlidesViewer` | Event detail; click-to-load embeds for YouTube, Google Drive and Gamma |
-| `SpeakerCard`, `EventActions` | Event detail sidebar |
+- `src/pages`: thin Astro route files that load content and render one view
+- `src/views`: one React view per page (`HomeView`, `EventView`, …)
+- `src/components`: shared React components, each with its styles in a `.styles.ts` file using MUI `styled()`
+- `src/components/theme.tsx`: the MUI theme (colours, fonts, base styles)
+- `src/lib`: content loading and mapping to view props
 
-The MUI theme is in `src/components/theme.tsx`. Components render to static HTML at build time; only `RecordingPlayer` and `SlidesViewer` load JavaScript (`client:visible`), because they're interactive.
+See `CLAUDE.md` for the code conventions.
 
 ## Content
 

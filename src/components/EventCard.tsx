@@ -1,4 +1,3 @@
-import { withTheme } from './theme';
 import { ActionArea, Content, Meta, Root, Summary, Title } from './EventCard.styles';
 
 export interface EventCardProps {
@@ -22,4 +21,4 @@ function EventCard({ href, meta, title, summary }: EventCardProps) {
   );
 }
 
-export default withTheme(EventCard);
+export default EventCard;

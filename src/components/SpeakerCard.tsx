@@ -1,4 +1,3 @@
-import { withTheme } from './theme';
 import { Initial, Name, Role, Root } from './SpeakerCard.styles';
 
 export interface SpeakerCardProps {
@@ -21,4 +20,4 @@ function SpeakerCard({ href, name, role }: SpeakerCardProps) {
   );
 }
 
-export default withTheme(SpeakerCard);
+export default SpeakerCard;

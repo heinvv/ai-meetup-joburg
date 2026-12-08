@@ -17,7 +17,6 @@ export default function LazyEmbed({ embedUrl, title, label, children }: LazyEmbe
         src={embedUrl}
         title={title}
         allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
-        allowFullScreen
       />
     );
   }
