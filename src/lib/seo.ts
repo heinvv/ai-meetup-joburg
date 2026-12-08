@@ -1,6 +1,9 @@
 import { getEntries } from 'astro:content';
+import sharp from 'sharp';
+import defaultBanner from '../assets/events/default.png';
 import { SITE } from '../site';
-import { eventUrl, formatDate, formatTime, getBannerImage, getEvents, getSpeakerProfiles, getSponsorProfiles, isUpcoming, type EventEntry } from './events';
+import { absoluteUrl } from './social';
+import { eventUrl, formatDate, formatTime, getEvents, getSpeakerProfiles, getSponsorProfiles, isUpcoming, type EventEntry } from './events';
 
 type JsonLd = Record<string, unknown>;
 
@@ -14,15 +17,32 @@ export interface SeoImage {
   url: string;
   width: number;
   height: number;
+  alt: string;
 }
 
-function absoluteUrl(path: string): string {
-  return new URL(path, SITE.url).toString();
+const SHARE_IMAGE_SIZE = { width: 1200, height: 630 };
+
+export function getShareImage(event?: EventEntry): SeoImage {
+  return {
+    url: absoluteUrl(event ? `/events/${event.id}/share.png` : '/share.png'),
+    ...SHARE_IMAGE_SIZE,
+    alt: event ? `${event.data.title} banner` : SITE.name,
+  };
 }
 
-export async function getShareImage(event?: EventEntry): Promise<SeoImage> {
-  const image = await getBannerImage(event, 1200, 'jpg');
-  return { url: absoluteUrl(image.src), width: image.width, height: image.height };
+type LocalImage = ImageMetadata & { fsPath?: string };
+
+function sourceFile(image: LocalImage): string {
+  if (!image.fsPath) throw new Error(`No source file for image ${image.src}`);
+  return image.fsPath;
+}
+
+export async function renderShareImage(event?: EventEntry): Promise<Response> {
+  const png = await sharp(sourceFile(event?.data.banner ?? defaultBanner))
+    .resize({ ...SHARE_IMAGE_SIZE, fit: 'cover', kernel: 'lanczos3' })
+    .png()
+    .toBuffer();
+  return new Response(new Uint8Array(png), { headers: { 'Content-Type': 'image/png' } });
 }
 
 export function organizationJsonLd(): JsonLd {
@@ -57,7 +77,7 @@ export async function eventJsonLd(event: EventEntry): Promise<JsonLd> {
   const online = location.toLowerCase() === 'online';
   const speakers = await getEntries(event.data.speakers);
   const sponsors = await getEntries(event.data.sponsors);
-  const image = await getShareImage(event);
+  const image = getShareImage(event);
 
   return withoutEmpty({
     '@context': 'https://schema.org',

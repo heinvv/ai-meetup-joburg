@@ -17,11 +17,17 @@ interface Props {
 const { event } = Astro.props;
 const { Content } = await render(event);
 const detail = await toEventDetail(event);
-const image = await getShareImage(event);
+const image = getShareImage(event);
 const jsonLd = [await eventJsonLd(event)];
 ---
 
-<BaseLayout title={detail.title} description={detail.summary} type="article" image={image} jsonLd={jsonLd}>
+<BaseLayout
+  title={detail.title}
+  description={`${detail.date}, ${detail.time} · ${detail.location}. ${detail.summary}`}
+  type="article"
+  image={image}
+  jsonLd={jsonLd}
+>
   <EventView client:idle event={detail}>
     <Content />
   </EventView>

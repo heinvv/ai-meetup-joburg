@@ -12,6 +12,7 @@ import FactList from '../components/FactList';
 import PageHeader from '../components/PageHeader';
 import PageLayout from '../components/PageLayout';
 import RecordingPlayer from '../components/RecordingPlayer';
+import ShareButtons from '../components/ShareButtons';
 import SlidesViewer from '../components/SlidesViewer';
 import SpeakerCard from '../components/SpeakerCard';
 import { brand, withTheme } from '../components/theme';
@@ -171,6 +172,23 @@ function DesignSystemView({ sampleBanner }: { sampleBanner: ImageData }) {
                   />
                 </Stack>
               </Grid>
+              <Grid size={{ xs: 12, md: 4 }}>
+                <Stack spacing={1.5}>
+                  <Typography variant="label">ShareButtons</Typography>
+                  <ShareButtons
+                    url="https://aimeet.joburg/events/example/"
+                    title="Building Production-Ready AI Agents"
+                    links={[
+                      { label: 'LinkedIn', href: '#linkedin' },
+                      { label: 'Facebook', href: '#facebook' },
+                      { label: 'X', href: '#x' },
+                    ]}
+                  />
+                </Stack>
+              </Grid>
+            </Grid>
+
+            <Grid container spacing={5}>
               <Grid size={{ xs: 12, md: 8 }}>
                 <Stack spacing={1.5}>
                   <Typography variant="label">RecordingPlayer</Typography>
