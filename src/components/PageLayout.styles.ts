@@ -10,13 +10,16 @@ export const Header = styled('header')(({ theme }) => ({
   borderBottom: `1px solid ${theme.palette.divider}`,
 }));
 
-export const Logo = styled('a')(({ theme }) => ({
-  ...theme.typography.h4,
-  fontWeight: 800,
-  textTransform: 'uppercase',
-  letterSpacing: '0.02em',
-  textDecoration: 'none',
-}));
+export const Logo = styled('a')({
+  display: 'block',
+  lineHeight: 0,
+});
+
+export const LogoImage = styled('img')({
+  display: 'block',
+  height: 40,
+  width: 'auto',
+});
 
 export const NavList = styled('ul')(({ theme }) => ({
   display: 'flex',
