@@ -12,6 +12,6 @@ export const Cta = styled('section')(({ theme }) => ({
   alignItems: 'center',
   justifyContent: 'space-between',
   gap: theme.spacing(3),
-  '& h2': { color: '#fff' },
-  '& p': { color: brand.lavender },
+  '&& h2': { color: '#fff' },
+  '&& p': { color: brand.lavender },
 }));
