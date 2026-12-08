@@ -1,6 +1,7 @@
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
 import Grid from '@mui/material/Grid';
+import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import type { TypographyProps } from '@mui/material/Typography';
@@ -17,13 +18,30 @@ import SlidesViewer from '../components/SlidesViewer';
 import SpeakerCard from '../components/SpeakerCard';
 import { brand, withTheme } from '../components/theme';
 import type { EventSummary, ImageData } from '../lib/types';
-import { Demo, Specimen, SwatchColour } from './DesignSystemView.styles';
+import { Demo, LogoTile, Specimen, SwatchColour } from './DesignSystemView.styles';
 
 const placeholderBanner: ImageData = { src: '', width: 0, height: 0 };
 
 const sampleEvents: EventSummary[] = [
   { href: '#', title: 'Second upcoming talk', summary: '', date: 'Tue, 16 Feb 2027', time: '19:00', location: 'Online', rsvpUrl: '#', cardMeta: '', banner: placeholderBanner },
   { href: '#a', title: 'Third upcoming talk', summary: '', date: 'Tue, 16 Mar 2027', time: '19:00', location: 'Online', rsvpUrl: '#', cardMeta: '', banner: placeholderBanner },
+];
+
+const logos: { name: string; use: string; file: string; tone: 'light' | 'dark'; png: boolean }[] = [
+  { name: 'Horizontal', use: 'Default, on light backgrounds', file: 'logo-horizontal', tone: 'light', png: true },
+  { name: 'Horizontal, dark', use: 'On navy or photos', file: 'logo-horizontal-dark', tone: 'dark', png: true },
+  { name: 'Vertical', use: 'Square spaces, on light', file: 'logo-vertical', tone: 'light', png: true },
+  { name: 'Vertical, dark', use: 'Square spaces, on navy', file: 'logo-vertical-dark', tone: 'dark', png: true },
+  { name: 'Horizontal, navy', use: 'One colour, on light', file: 'logo-horizontal-mono-navy', tone: 'light', png: true },
+  { name: 'Horizontal, white', use: 'One colour, on dark', file: 'logo-horizontal-mono-white', tone: 'dark', png: true },
+  { name: 'Vertical, navy', use: 'One colour, on light', file: 'logo-vertical-mono-navy', tone: 'light', png: true },
+  { name: 'Vertical, white', use: 'One colour, on dark', file: 'logo-vertical-mono-white', tone: 'dark', png: true },
+  { name: 'Horizontal on white', use: 'With background, for social and slides', file: 'logo-horizontal-on-white', tone: 'light', png: false },
+  { name: 'Horizontal on navy', use: 'With background, for social and slides', file: 'logo-horizontal-on-navy', tone: 'dark', png: false },
+  { name: 'Vertical on white', use: 'With background, for avatars', file: 'logo-vertical-on-white', tone: 'light', png: false },
+  { name: 'Vertical on navy', use: 'With background, for avatars', file: 'logo-vertical-on-navy', tone: 'dark', png: false },
+  { name: 'Mark', use: 'Favicon, app icon, small spaces', file: 'logo-mark', tone: 'light', png: true },
+  { name: 'Mark, dark', use: 'Small spaces on navy', file: 'logo-mark-dark', tone: 'dark', png: true },
 ];
 
 const colours = [
@@ -60,6 +78,29 @@ function DesignSystemView({ sampleBanner }: { sampleBanner: ImageData }) {
       </PageHeader>
 
       <Stack spacing={8}>
+        <section>
+          <Typography variant="h2" gutterBottom>Logo</Typography>
+          <Typography variant="body2" gutterBottom>
+            Files live in <code>/brand/</code>. The lettering is outlined, so the SVGs need no fonts. PNGs have transparent backgrounds.
+          </Typography>
+          <Grid container spacing={3}>
+            {logos.map((logo) => (
+              <Grid key={logo.file} size={{ xs: 12, sm: 6, md: 4 }}>
+                <Stack spacing={1}>
+                  <LogoTile tone={logo.tone}>
+                    <img src={`/brand/${logo.file}.svg`} alt={`AI Meetup Joburg logo, ${logo.name.toLowerCase()}`} />
+                  </LogoTile>
+                  <Typography variant="label">{logo.name}</Typography>
+                  <Typography variant="meta">
+                    {logo.use} · <Link href={`/brand/${logo.file}.svg`} download>SVG</Link>
+                    {logo.png && <> · <Link href={`/brand/${logo.file}.png`} download>PNG</Link></>}
+                  </Typography>
+                </Stack>
+              </Grid>
+            ))}
+          </Grid>
+        </section>
+
         <section>
           <Typography variant="h2" gutterBottom>Colours</Typography>
           <Grid container spacing={2}>
