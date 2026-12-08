@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EventCard from '../components/EventCard.astro';
+import { getUpcomingEvents, getPastEvents, eventUrl, formatDate, formatTime } from '../lib/events';
+import { SITE } from '../site';
+
+const [next, ...later] = await getUpcomingEvents();
+const past = (await getPastEvents()).slice(0, 4);
+---
+
+<BaseLayout>
+  <div class="container">
+    {next ? (
+      <section class="hero">
+        <div class="hero__main">
+          <span class="eyebrow">Next up</span>
+          <h1><a href={eventUrl(next)}>{next.data.title}</a></h1>
+          <p class="hero__text">{next.data.summary}</p>
+        </div>
+        <div class="hero__side">
+          <dl>
+            <dt>When</dt><dd>{formatDate(next.data.date)}, {formatTime(next.data.date)}</dd>
+            <dt>Where</dt><dd>{next.data.location}</dd>
+            <dt>Cost</dt><dd>Free</dd>
+          </dl>
+          <a class="btn" href={next.data.meetupUrl ?? SITE.meetupGroup}>RSVP on Meetup</a>
+        </div>
+      </section>
+    ) : (
+      <section class="hero">
+        <div class="hero__main">
+          <span class="eyebrow">Next up</span>
+          <h1>The next meetup is being planned</h1>
+          <p class="hero__text">{SITE.description} Join the group on Meetup to hear first.</p>
+        </div>
+        <div class="hero__side">
+          <a class="btn" href={SITE.meetupGroup}>Join on Meetup</a>
+        </div>
+      </section>
+    )}
+
+    {later.length > 0 && (
+      <section class="upcoming" aria-labelledby="upcoming-heading">
+        <h2 id="upcoming-heading" class="label">Also coming up</h2>
+        <ul>
+          {later.map((event) => (
+            <li>
+              <span class="upcoming__date">{formatDate(event.data.date)}</span>
+              <a class="upcoming__title" href={eventUrl(event)}>{event.data.title}</a>
+              <a class="btn btn--outline" href={event.data.meetupUrl ?? SITE.meetupGroup}>RSVP</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {past.length > 0 && (
+      <section aria-labelledby="past-heading">
+        <div class="section-head">
+          <h2 id="past-heading" class="section-title">Past meetups</h2>
+          <a href="/past/">All past events →</a>
+        </div>
+        <div class="grid">
+          {past.map((event) => <EventCard event={event} />)}
+        </div>
+      </section>
+    )}
+  </div>
+</BaseLayout>
+
+<style>
+  .hero { display: flex; flex-wrap: wrap; gap: 48px; padding: 88px 0 64px; }
+  .hero__main { flex: 2 1 520px; display: flex; flex-direction: column; gap: 24px; }
+  .hero h1 { font-size: clamp(36px, 6vw, 60px); line-height: 1.04; letter-spacing: -0.02em; }
+  .hero h1 a { text-decoration: none; }
+  .hero__text { margin: 0; font-size: 19px; line-height: 1.6; color: var(--text-soft); max-width: 560px; }
+  .hero__side { flex: 1 1 260px; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 18px; }
+  dl { margin: 0; display: grid; grid-template-columns: 72px 1fr; gap: 12px 16px; font-size: 16px; }
+  dt { color: var(--text-muted); }
+  dd { margin: 0; font-weight: 500; }
+
+  .upcoming { padding-bottom: 80px; }
+  .label { font-family: var(--font-sans); font-size: 14px; font-weight: 600; color: var(--text-muted); margin-bottom: 8px; }
+  .upcoming ul { margin: 0; padding: 0; list-style: none; }
+  .upcoming li {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px;
+    padding: 22px 0; border-bottom: 1px solid var(--line);
+  }
+  .upcoming__date { flex: 0 0 150px; font-size: 15px; font-weight: 600; }
+  .upcoming__title {
+    flex: 1 1 400px; font-family: var(--font-display); font-weight: 700; font-size: 20px;
+    line-height: 1.3; text-decoration: none;
+  }
+
+  .section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 24px; }
+  .section-head a { font-size: 15px; font-weight: 500; }
+</style>

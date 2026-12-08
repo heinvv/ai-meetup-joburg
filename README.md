@@ -1,1 +1,71 @@
 # ai-meetup-joburg
+
+Website for **AI Meetup Joburg**, a monthly meetup for people building with AI. It will live at [aimeet.joburg](https://aimeet.joburg).
+
+Built with [Astro](https://astro.build). Static output, no database.
+
+## Run it locally
+
+```sh
+npm install
+npm run dev      # http://localhost:4321, drafts included
+npm run build    # production build in dist/
+npm run check    # type-check content and pages
+```
+
+## Pages
+
+| Route | What it shows |
+| --- | --- |
+| `/` | Next event, other upcoming events, latest past events |
+| `/events/` | All upcoming events |
+| `/past/` | All past events |
+| `/events/<id>/` | Event detail: recording, slides and write-up, with event facts on the side |
+| `/speakers/` | Speakers and their talks |
+| `/sponsors/` | Sponsors |
+| `/about/` | About the meetup |
+
+## Content
+
+Everything lives in `src/content/`, one Markdown file per item. The schema is in `src/content.config.ts`.
+
+### Add an event
+
+Create `src/content/events/YYYY-MM-short-name.md`. The file name becomes the URL.
+
+```md
+---
+title: Building Production-Ready AI Agents
+date: 2026-03-10T19:00:00+02:00
+location: Online
+summary: One line for cards and search results.
+speakers: [simon-stewart]          # file names in src/content/speakers
+sponsors: [cyberpro-consulting]    # optional, file names in src/content/sponsors
+meetupUrl: https://www.meetup.com/johannesburg-build-automate-with-ai/events/313442544/
+attendees: 39                      # optional
+banner: ../../assets/events/2026-03-production-ready-ai-agents.png   # optional
+youtube: VIDEO_ID                  # optional, see below
+slides: /slides/2026-03-production-ready-ai-agents.pdf               # optional, see below
+draft: false                       # true = only visible in `npm run dev`
+---
+
+The description before the event, or the write-up afterwards.
+```
+
+An event is "upcoming" when its date is in the future **at build time**. Rebuild the site after each meetup (or on a daily schedule) so it moves to Past events.
+
+### Recordings
+
+Upload the recording to YouTube and put the video id (the part after `v=`) in `youtube:`. The page shows a click-to-play preview, so no YouTube scripts or cookies load until someone presses play. Video files don't belong in git: they're too large and make every clone slow.
+
+### Slides
+
+Export the deck as PDF and save it as `public/slides/<event-id>.pdf`, then set `slides: /slides/<event-id>.pdf`. The detail page shows the PDF inline with a download link. Keep PDFs under ~20 MB; for bigger decks, use a link instead.
+
+### Banners
+
+Put the Meetup banner in `src/assets/events/` and point `banner:` at it. Astro converts it to WebP at build time. Events without a banner get a navy title card instead.
+
+## Contributing
+
+Fork the repo and open a pull request against `main`. Please don't push to `main` directly.

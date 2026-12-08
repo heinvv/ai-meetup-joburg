@@ -1,0 +1,84 @@
+---
+import '../styles/global.css';
+import { SITE, NAV } from '../site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Menu item to highlight, when it can't be derived from the URL (event detail pages) */
+  activeNav?: string;
+}
+
+const { title, description = SITE.description, activeNav } = Astro.props;
+const pageTitle = title ? `${title} · ${SITE.name}` : SITE.name;
+const path = Astro.url.pathname;
+const isActive = (href: string) => (activeNav ? activeNav === href : path.startsWith(href));
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(path, Astro.site)} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content={SITE.name} />
+  </head>
+  <body>
+    <div class="container">
+      <header class="site-header">
+        <a href="/" class="logo">{SITE.name}</a>
+        <nav aria-label="Main">
+          <ul>
+            {NAV.map((item) => (
+              <li>
+                <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </header>
+    </div>
+
+    <main>
+      <slot />
+    </main>
+
+    <div class="container">
+      <footer class="site-footer">
+        <span>Johannesburg · {SITE.members} members · ★ {SITE.rating} on Meetup</span>
+        <span class="footer-links">
+          <span>aimeet.joburg</span>
+          <a href={SITE.meetupGroup}>Meetup</a>
+          {SITE.linkedin && <a href={SITE.linkedin}>LinkedIn</a>}
+          <a href={SITE.github}>GitHub</a>
+        </span>
+      </footer>
+    </div>
+  </body>
+</html>
+
+<style>
+  .site-header {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 16px; padding: 28px 0; border-bottom: 1px solid var(--line);
+  }
+  .logo {
+    font-family: var(--font-display); font-weight: 800; font-size: 17px;
+    text-transform: uppercase; letter-spacing: 0.02em; text-decoration: none;
+  }
+  nav ul { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0; padding: 0; list-style: none; font-size: 15px; }
+  nav a { text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
+  nav a[aria-current='page'] { border-bottom-color: var(--gold); }
+  .site-footer {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px;
+    margin-top: 80px; padding: 24px 0 48px; border-top: 1px solid var(--line);
+    font-size: 14px; color: var(--text-muted);
+  }
+  .site-footer a { color: var(--text-muted); }
+  .footer-links > * + *::before { content: ' · '; color: var(--text-muted); }
+</style>
