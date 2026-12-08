@@ -15,12 +15,14 @@ import RecordingPlayer from '../components/RecordingPlayer';
 import SlidesViewer from '../components/SlidesViewer';
 import SpeakerCard from '../components/SpeakerCard';
 import { brand, withTheme } from '../components/theme';
-import type { EventSummary } from '../lib/types';
+import type { EventSummary, ImageData } from '../lib/types';
 import { Demo, Specimen, SwatchColour } from './DesignSystemView.styles';
 
+const placeholderBanner: ImageData = { src: '', width: 0, height: 0 };
+
 const sampleEvents: EventSummary[] = [
-  { href: '#', title: 'Second upcoming talk', summary: '', date: 'Tue, 16 Feb 2027', time: '19:00', location: 'Online', rsvpUrl: '#', cardMeta: '' },
-  { href: '#a', title: 'Third upcoming talk', summary: '', date: 'Tue, 16 Mar 2027', time: '19:00', location: 'Online', rsvpUrl: '#', cardMeta: '' },
+  { href: '#', title: 'Second upcoming talk', summary: '', date: 'Tue, 16 Feb 2027', time: '19:00', location: 'Online', rsvpUrl: '#', cardMeta: '', banner: placeholderBanner },
+  { href: '#a', title: 'Third upcoming talk', summary: '', date: 'Tue, 16 Mar 2027', time: '19:00', location: 'Online', rsvpUrl: '#', cardMeta: '', banner: placeholderBanner },
 ];
 
 const colours = [
@@ -49,7 +51,7 @@ const textStyles: { variant: TypographyProps['variant']; use: string; sample: st
   { variant: 'meta', use: 'Dates, counts, roles', sample: 'March 2026 · 39 attendees' },
 ];
 
-function DesignSystemView() {
+function DesignSystemView({ sampleBanner }: { sampleBanner: ImageData }) {
   return (
     <PageLayout>
       <PageHeader eyebrow="Design system" title="How the site is built">
@@ -124,7 +126,7 @@ function DesignSystemView() {
                     href="#"
                     meta="March 2026 · 39 attendees · Recording · Slides"
                     title="Building Production-Ready AI Agents"
-                    summary="A demo-driven session on taking AI agents past “hello world” and into production."
+                    banner={sampleBanner}
                   />
                 </Stack>
               </Grid>
@@ -139,8 +141,8 @@ function DesignSystemView() {
             <Grid container spacing={5}>
               <Grid size={{ xs: 12, md: 4 }}>
                 <Stack spacing={1.5}>
-                  <Typography variant="label">EventBanner (no image)</Typography>
-                  <EventBanner title="Parallel AI Coding Agents" />
+                  <Typography variant="label">EventBanner (default group banner)</Typography>
+                  <EventBanner title="AI Meetup Joburg" image={sampleBanner} />
                 </Stack>
               </Grid>
               <Grid size={{ xs: 12, md: 4 }}>

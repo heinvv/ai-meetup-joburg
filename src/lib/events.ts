@@ -1,5 +1,6 @@
 import { getCollection, getEntries, type CollectionEntry } from 'astro:content';
 import { getImage } from 'astro:assets';
+import defaultBanner from '../assets/events/default.png';
 import { SITE } from '../site';
 import type { EventAction, EventDetail, EventSummary, ImageData, SpeakerProfile, SponsorProfile } from './types';
 
@@ -46,7 +47,7 @@ export function formatTime(date: Date): string {
   }).format(date);
 }
 
-export function toEventSummary(event: EventEntry): EventSummary {
+export async function toEventSummary(event: EventEntry): Promise<EventSummary> {
   const { title, summary, date, location, meetupUrl, attendees, recording, slides } = event.data;
   const cardMeta = [
     formatMonth(date),
@@ -64,12 +65,19 @@ export function toEventSummary(event: EventEntry): EventSummary {
     location,
     rsvpUrl: meetupUrl ?? SITE.meetupGroup,
     cardMeta,
+    banner: await bannerImage(event),
   };
 }
 
-async function bannerImage(event: EventEntry, width = 720): Promise<ImageData | undefined> {
-  const { banner } = event.data;
-  if (!banner) return undefined;
+export async function getDefaultBanner(width = 720): Promise<ImageData> {
+  return toImageData(defaultBanner, width);
+}
+
+async function bannerImage(event: EventEntry, width = 720): Promise<ImageData> {
+  return toImageData(event.data.banner ?? defaultBanner, width);
+}
+
+async function toImageData(banner: ImageMetadata, width: number): Promise<ImageData> {
   const img = await getImage({ src: banner, width: Math.min(width, banner.width) });
   return { src: img.src, width: Number(img.attributes.width), height: Number(img.attributes.height) };
 }
@@ -77,7 +85,7 @@ async function bannerImage(event: EventEntry, width = 720): Promise<ImageData | 
 export async function toEventDetail(event: EventEntry): Promise<EventDetail> {
   const { attendees, recording, slides, notes, code, meetupUrl } = event.data;
   const upcoming = isUpcoming(event);
-  const summary = toEventSummary(event);
+  const summary = await toEventSummary(event);
 
   const actions: EventAction[] = [
     upcoming && { label: 'RSVP on Meetup', href: summary.rsvpUrl, primary: true },
@@ -103,7 +111,6 @@ export async function toEventDetail(event: EventEntry): Promise<EventDetail> {
     ...summary,
     upcoming,
     attendees,
-    banner: await bannerImage(event),
     recording,
     slides,
     actions,

@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PastEventsView from '../views/PastEventsView';
 import { getPastEvents, toEventSummary } from '../lib/events';
 
-const events = (await getPastEvents()).map(toEventSummary);
+const events = await Promise.all((await getPastEvents()).map(toEventSummary));
 ---
 
 <BaseLayout title="Past events" description="Write-ups, recordings and slides from past AI Meetup Joburg events.">

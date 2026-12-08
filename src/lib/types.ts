@@ -13,6 +13,7 @@ export interface EventSummary {
   location: string;
   rsvpUrl: string;
   cardMeta: string;
+  banner: ImageData;
 }
 
 export interface EventAction {
@@ -35,7 +36,6 @@ export interface SponsorRef {
 export interface EventDetail extends EventSummary {
   upcoming: boolean;
   attendees?: number;
-  banner?: ImageData;
   recording?: string;
   slides?: string;
   actions: EventAction[];

@@ -1,27 +1,24 @@
-import CardContent from '@mui/material/CardContent';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { ActionArea, Root } from './EventCard.styles';
+import type { ImageData } from '../lib/types';
+import EventBanner from './EventBanner';
+import { CardLink } from './EventCard.styles';
 
 export interface EventCardProps {
   href: string;
   meta: string;
   title: string;
-  summary: string;
+  banner: ImageData;
 }
 
-export default function EventCard({ href, meta, title, summary }: EventCardProps) {
+export default function EventCard({ href, meta, title, banner }: EventCardProps) {
   return (
-    <Root>
-      <ActionArea href={href}>
-        <CardContent>
-          <Stack spacing={1.75}>
-            <Typography variant="meta">{meta}</Typography>
-            <Typography variant="h3">{title}</Typography>
-            <Typography variant="body2">{summary}</Typography>
-          </Stack>
-        </CardContent>
-      </ActionArea>
-    </Root>
+    <CardLink href={href} underline="none">
+      <Stack spacing={1.5}>
+        <EventBanner title={title} image={banner} />
+        <Typography variant="meta">{meta}</Typography>
+        <Typography variant="h3">{title}</Typography>
+      </Stack>
+    </CardLink>
   );
 }
