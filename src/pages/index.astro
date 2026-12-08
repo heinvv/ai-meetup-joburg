@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import EventCard from '../components/EventCard.astro';
-import { getUpcomingEvents, getPastEvents, eventUrl, formatDate, formatTime } from '../lib/events';
+import EventCard from '../components/EventCard';
+import { getUpcomingEvents, getPastEvents, eventUrl, eventCardProps, formatDate, formatTime } from '../lib/events';
 import { SITE } from '../site';
 
 const [next, ...later] = await getUpcomingEvents();
@@ -61,7 +61,7 @@ const past = (await getPastEvents()).slice(0, 4);
           <a href="/past/">All past events →</a>
         </div>
         <div class="grid">
-          {past.map((event) => <EventCard event={event} />)}
+          {past.map((event) => <EventCard {...eventCardProps(event)} />)}
         </div>
       </section>
     )}

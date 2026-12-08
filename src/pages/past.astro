@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import EventCard from '../components/EventCard.astro';
-import { getPastEvents } from '../lib/events';
+import EventCard from '../components/EventCard';
+import { getPastEvents, eventCardProps } from '../lib/events';
 
 const past = await getPastEvents();
 ---
@@ -14,7 +14,7 @@ const past = await getPastEvents();
       <p>Write-ups, and where we have them, recordings and slides.</p>
     </header>
     <div class="grid">
-      {past.map((event) => <EventCard event={event} />)}
+      {past.map((event) => <EventCard {...eventCardProps(event)} />)}
     </div>
   </div>
 </BaseLayout>

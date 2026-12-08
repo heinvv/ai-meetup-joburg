@@ -2,7 +2,7 @@
 
 Website for **AI Meetup Joburg**, a monthly meetup for people building with AI. It will live at [aimeet.joburg](https://aimeet.joburg).
 
-Built with [Astro](https://astro.build). Static output, no database.
+Built with [Astro](https://astro.build); UI components in React + TypeScript + [MUI](https://mui.com). Static output, no database.
 
 ## Run it locally
 
@@ -24,6 +24,19 @@ npm run check    # type-check content and pages
 | `/speakers/` | Speakers and their talks |
 | `/sponsors/` | Sponsors |
 | `/about/` | About the meetup |
+
+## Components
+
+Pages and layout are Astro (`src/pages`, `src/layouts`). Reusable UI lives in `src/components` as React + MUI:
+
+| Component | Used on |
+| --- | --- |
+| `EventCard` | Homepage, Past events |
+| `EventBanner` | Event detail (Meetup banner, or a navy title card) |
+| `RecordingPlayer`, `SlidesViewer` | Event detail; click-to-load embeds for YouTube, Google Drive and Gamma |
+| `SpeakerCard`, `EventActions` | Event detail sidebar |
+
+The MUI theme is in `src/components/theme.tsx`. Components render to static HTML at build time; only `RecordingPlayer` and `SlidesViewer` load JavaScript (`client:visible`), because they're interactive.
 
 ## Content
 
