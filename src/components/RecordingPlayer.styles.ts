@@ -33,5 +33,5 @@ export const Caption = styled('span')(({ theme }) => ({
   position: 'absolute',
   left: theme.spacing(2.5),
   bottom: theme.spacing(2),
-  '& > *': { color: '#fff' },
+  '&& > *': { color: '#fff' },
 }));

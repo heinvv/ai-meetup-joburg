@@ -23,5 +23,5 @@ export const TitleCard = styled('div')(({ theme }) => ({
   backgroundImage: `radial-gradient(${brand.dotsBright} 1.6px, transparent 1.8px)`,
   backgroundSize: '14px 14px',
   color: '#fff',
-  '& > *': { color: '#fff', backgroundColor: brand.navy, padding: theme.spacing(0.25, 0.75), textTransform: 'uppercase' },
+  '&& > *': { color: '#fff', backgroundColor: brand.navy, padding: theme.spacing(0.25, 0.75), textTransform: 'uppercase' },
 }));
