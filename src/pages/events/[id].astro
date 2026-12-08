@@ -3,6 +3,7 @@ import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import EventView from '../../views/EventView';
 import { getEvents, toEventDetail, type EventEntry } from '../../lib/events';
+import { eventJsonLd, getShareImage } from '../../lib/seo';
 
 export async function getStaticPaths() {
   const events = await getEvents();
@@ -16,9 +17,11 @@ interface Props {
 const { event } = Astro.props;
 const { Content } = await render(event);
 const detail = await toEventDetail(event);
+const image = await getShareImage(event);
+const jsonLd = [await eventJsonLd(event)];
 ---
 
-<BaseLayout title={detail.title} description={detail.summary}>
+<BaseLayout title={detail.title} description={detail.summary} type="article" image={image} jsonLd={jsonLd}>
   <EventView client:idle event={detail}>
     <Content />
   </EventView>
