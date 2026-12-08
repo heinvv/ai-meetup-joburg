@@ -47,6 +47,7 @@ const logos: { name: string; use: string; file: string; tone: 'light' | 'dark'; 
 const colours = [
   { name: 'Navy', token: 'primary.main', value: brand.navy },
   { name: 'Gold', token: 'secondary.main', value: brand.gold },
+  { name: 'Logo gold', token: 'logo and favicon only', value: brand.logoGold },
   { name: 'Violet', token: 'links on hover, focus', value: brand.violet },
   { name: 'Lavender', token: 'text on navy', value: brand.lavender },
   { name: 'Body text', token: 'body1', value: brand.textBody },

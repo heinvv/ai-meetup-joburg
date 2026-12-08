@@ -31,7 +31,8 @@ declare module '@mui/material/Typography' {
 
 export const brand = {
   navy: '#0d002b',
-  gold: '#f2b33d',
+  gold: '#e0a12e',
+  logoGold: '#f2b33d',
   violet: '#5b5be6',
   lavender: '#c9c2ff',
   dotsBright: '#6d5df5',

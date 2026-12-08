@@ -31,7 +31,7 @@ export const NavList = styled('ul')(({ theme }) => ({
 }));
 
 export const NavLink = styled('a')(({ theme }) => ({
-  ...theme.typography.body2,
+  ...theme.typography.label,
   color: theme.palette.text.primary,
   textDecoration: 'none',
   padding: theme.spacing(0.5, 0),
