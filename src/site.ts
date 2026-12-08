@@ -1,5 +1,6 @@
 export const SITE = {
   name: 'AI Meetup Joburg',
+  url: 'https://aimeet.joburg',
   description: 'A monthly meetup in Johannesburg for people building with AI: talks, live demos and write-ups.',
   meetupGroup: 'https://www.meetup.com/johannesburg-build-automate-with-ai/',
   linkedin: undefined as string | undefined,
