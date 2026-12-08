@@ -5,7 +5,7 @@ location: Online
 summary: 'Chaïm Zonnenberg on running 10 to 15 AI coding sessions in parallel with git worktrees, Kanban WIP limits and strict security guardrails.'
 speakers: [chaim-zonnenberg]
 meetupUrl: https://www.meetup.com/johannesburg-build-automate-with-ai/events/316675771/
-attendees: 39
+attendees: 50
 slides: https://www.software-assist.nl/talk/parallel-agents
 ---
 
