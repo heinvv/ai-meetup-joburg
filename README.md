@@ -35,6 +35,8 @@ All UI is React + TypeScript + MUI; Astro handles routing, content and the HTML 
 - `src/components/theme.tsx`: the MUI theme (colours, fonts, base styles)
 - `src/lib`: content loading and mapping to view props
 
+The theme's colours, text styles and every shared component are shown at [`/design-system/`](http://localhost:4321/design-system/) (not linked in the menu, hidden from search engines).
+
 See `CLAUDE.md` for the code conventions.
 
 ## Content

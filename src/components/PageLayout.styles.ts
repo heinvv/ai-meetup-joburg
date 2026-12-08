@@ -11,9 +11,8 @@ export const Header = styled('header')(({ theme }) => ({
 }));
 
 export const Logo = styled('a')(({ theme }) => ({
-  fontFamily: theme.typography.h1.fontFamily,
+  ...theme.typography.h4,
   fontWeight: 800,
-  fontSize: 17,
   textTransform: 'uppercase',
   letterSpacing: '0.02em',
   textDecoration: 'none',
@@ -26,10 +25,11 @@ export const NavList = styled('ul')(({ theme }) => ({
   margin: 0,
   padding: 0,
   listStyle: 'none',
-  fontSize: 15,
 }));
 
 export const NavLink = styled('a')(({ theme }) => ({
+  ...theme.typography.body2,
+  color: theme.palette.text.primary,
   textDecoration: 'none',
   padding: theme.spacing(0.5, 0),
   borderBottom: '2px solid transparent',
@@ -44,8 +44,7 @@ export const Footer = styled('footer')(({ theme }) => ({
   marginTop: theme.spacing(10),
   padding: theme.spacing(3, 0, 6),
   borderTop: `1px solid ${theme.palette.divider}`,
-  fontSize: 14,
-  color: theme.palette.text.secondary,
+  ...theme.typography.meta,
   '& a': { color: theme.palette.text.secondary },
 }));
 

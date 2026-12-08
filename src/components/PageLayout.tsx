@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
+import Container from '@mui/material/Container';
 import { NAV, SITE } from '../site';
-import { Container } from './common.styles';
 import { Footer, FooterLinks, Header, Logo, NavLink, NavList } from './PageLayout.styles';
 
 interface PageLayoutProps {

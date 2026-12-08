@@ -1,4 +1,5 @@
-import { Initial, Name, Role, Root } from './SpeakerCard.styles';
+import Typography from '@mui/material/Typography';
+import { Initial, Root } from './SpeakerCard.styles';
 
 export interface SpeakerCardProps {
   href: string;
@@ -6,18 +7,16 @@ export interface SpeakerCardProps {
   role?: string;
 }
 
-function SpeakerCard({ href, name, role }: SpeakerCardProps) {
+export default function SpeakerCard({ href, name, role }: SpeakerCardProps) {
   const initial = name.replace(/^Dr\.? /, '').charAt(0);
 
   return (
     <Root href={href}>
       <Initial aria-hidden>{initial}</Initial>
       <div>
-        <Name>{name}</Name>
-        {role && <Role>{role}</Role>}
+        <Typography variant="h4" component="p">{name}</Typography>
+        {role && <Typography variant="meta" component="p">{role}</Typography>}
       </div>
     </Root>
   );
 }
-
-export default SpeakerCard;

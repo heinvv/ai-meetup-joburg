@@ -1,5 +1,6 @@
 import { Fragment, type ReactNode } from 'react';
-import { List, Term, Value } from './FactList.styles';
+import Typography from '@mui/material/Typography';
+import { List } from './FactList.styles';
 
 export interface Fact {
   label: string;
@@ -16,8 +17,8 @@ export default function FactList({ facts, labelWidth = 88 }: FactListProps) {
     <List labelWidth={labelWidth}>
       {facts.map(({ label, value }) => (
         <Fragment key={label}>
-          <Term>{label}</Term>
-          <Value>{value}</Value>
+          <Typography variant="body2" component="dt" color="text.secondary">{label}</Typography>
+          <Typography variant="body2" component="dd" color="text.primary">{value}</Typography>
         </Fragment>
       ))}
     </List>

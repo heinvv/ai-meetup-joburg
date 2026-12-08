@@ -1,9 +1,10 @@
+import Stack from '@mui/material/Stack';
 import type { EventAction } from '../lib/types';
-import { ActionButton, List } from './EventActions.styles';
+import { ActionButton } from './EventActions.styles';
 
-function EventActions({ actions }: { actions: EventAction[] }) {
+export default function EventActions({ actions }: { actions: EventAction[] }) {
   return (
-    <List>
+    <Stack spacing={1.25}>
       {actions.map(({ label, href, primary }) => (
         <ActionButton
           key={href}
@@ -14,8 +15,6 @@ function EventActions({ actions }: { actions: EventAction[] }) {
           {label}
         </ActionButton>
       ))}
-    </List>
+    </Stack>
   );
 }
-
-export default EventActions;

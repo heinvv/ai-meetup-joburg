@@ -1,11 +1,16 @@
 import Button from '@mui/material/Button';
+import Card from '@mui/material/Card';
+import CardActionArea from '@mui/material/CardActionArea';
+import CardContent from '@mui/material/CardContent';
+import Grid from '@mui/material/Grid';
+import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';
 import PageHeader from '../components/PageHeader';
 import PageLayout from '../components/PageLayout';
-import { CardGrid } from '../components/common.styles';
 import { withTheme } from '../components/theme';
 import type { SponsorProfile } from '../lib/types';
 import { SITE } from '../site';
-import { Card, Cta, CtaText, CtaTitle, Description, Meta, Name } from './SponsorsView.styles';
+import { Cta } from './SponsorsView.styles';
 
 function SponsorsView({ sponsors }: { sponsors: SponsorProfile[] }) {
   return (
@@ -14,21 +19,29 @@ function SponsorsView({ sponsors }: { sponsors: SponsorProfile[] }) {
         Sponsors help us keep the meetup free, and sometimes give away prizes on the night.
       </PageHeader>
 
-      <CardGrid>
+      <Grid container spacing={2.5}>
         {sponsors.map((sponsor) => (
-          <Card key={sponsor.website} href={sponsor.website}>
-            <Meta>{sponsor.since ? `Sponsor since ${sponsor.since}` : 'Sponsor'}</Meta>
-            <Name>{sponsor.name}</Name>
-            <Description>{sponsor.description}</Description>
-          </Card>
+          <Grid key={sponsor.website} size={{ xs: 12, sm: 6, md: 4 }}>
+            <Card>
+              <CardActionArea href={sponsor.website}>
+                <CardContent>
+                  <Stack spacing={1.75}>
+                    <Typography variant="meta">{sponsor.since ? `Sponsor since ${sponsor.since}` : 'Sponsor'}</Typography>
+                    <Typography variant="h3" component="h2">{sponsor.name}</Typography>
+                    <Typography variant="body2">{sponsor.description}</Typography>
+                  </Stack>
+                </CardContent>
+              </CardActionArea>
+            </Card>
+          </Grid>
         ))}
-      </CardGrid>
+      </Grid>
 
       <Cta>
-        <div>
-          <CtaTitle>Sponsor a meetup</CtaTitle>
-          <CtaText>Reach {SITE.members} developers and builders in Johannesburg who work with AI every day.</CtaText>
-        </div>
+        <Stack spacing={1}>
+          <Typography variant="h2">Sponsor a meetup</Typography>
+          <Typography variant="body1">Reach {SITE.members} developers and builders in Johannesburg who work with AI every day.</Typography>
+        </Stack>
         <Button variant="contained" color="secondary" href={SITE.meetupGroup}>Get in touch</Button>
       </Cta>
     </PageLayout>
