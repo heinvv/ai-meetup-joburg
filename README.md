@@ -84,7 +84,7 @@ Set `recording:` to a YouTube or Google Drive link. Both play inside the page, b
 
 ### Banners
 
-Put the Meetup banner in `src/assets/events/` and point `banner:` at it. Astro converts it to WebP at build time. Events without a banner get a navy title card instead.
+Put the Meetup banner in `src/assets/events/` and point `banner:` at it. Astro converts it to WebP at build time. Events without a banner use the group banner, `src/assets/events/default.png`.
 
 ## Contributing
 

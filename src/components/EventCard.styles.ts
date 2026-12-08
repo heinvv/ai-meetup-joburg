@@ -1,13 +1,7 @@
-import Card from '@mui/material/Card';
-import CardActionArea from '@mui/material/CardActionArea';
+import Link from '@mui/material/Link';
 import { styled } from '@mui/material/styles';
 
-export const Root = styled(Card)({
-  height: '100%',
-});
-
-export const ActionArea = styled(CardActionArea)({
-  height: '100%',
-  display: 'flex',
-  alignItems: 'flex-start',
-}) as typeof CardActionArea;
+export const CardLink = styled(Link)(({ theme }) => ({
+  display: 'block',
+  '&:hover h3': { color: theme.palette.secondary.dark },
+})) as typeof Link;

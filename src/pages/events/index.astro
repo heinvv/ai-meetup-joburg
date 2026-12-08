@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import UpcomingView from '../../views/UpcomingView';
 import { getUpcomingEvents, toEventSummary } from '../../lib/events';
 
-const events = (await getUpcomingEvents()).map(toEventSummary);
+const events = await Promise.all((await getUpcomingEvents()).map(toEventSummary));
 ---
 
 <BaseLayout title="Upcoming" description="Upcoming AI Meetup Joburg events.">

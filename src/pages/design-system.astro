@@ -1,8 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import DesignSystemView from '../views/DesignSystemView';
+import { getDefaultBanner } from '../lib/events';
+
+const sampleBanner = await getDefaultBanner();
 ---
 
 <BaseLayout title="Design system" noindex>
-  <DesignSystemView />
+  <DesignSystemView sampleBanner={sampleBanner} />
 </BaseLayout>

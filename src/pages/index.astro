@@ -3,8 +3,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import HomeView from '../views/HomeView';
 import { getPastEvents, getUpcomingEvents, toEventSummary } from '../lib/events';
 
-const [next, ...later] = (await getUpcomingEvents()).map(toEventSummary);
-const past = (await getPastEvents()).slice(0, 4).map(toEventSummary);
+const [next, ...later] = await Promise.all((await getUpcomingEvents()).map(toEventSummary));
+const past = await Promise.all((await getPastEvents()).slice(0, 4).map(toEventSummary));
 ---
 
 <BaseLayout>
