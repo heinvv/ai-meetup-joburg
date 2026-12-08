@@ -46,6 +46,7 @@ export const EmbedFrame = styled('div')(({ theme }) => ({
   backgroundColor: brand.tint,
 }));
 
-export const PlaceholderText = styled('span')({
+export const PlaceholderText = styled('span')(({ theme }) => ({
+  ...theme.typography.body1,
   fontWeight: 600,
-});
+}));
