@@ -38,7 +38,7 @@ export default function PageLayout({ activeNav, children }: PageLayoutProps) {
         <Footer>
           <span>Johannesburg · {SITE.members} members · ★ {SITE.rating} on Meetup</span>
           <FooterLinks>
-            <span>aimeet.joburg</span>
+            <span>aimeetup.joburg</span>
             <a href={SITE.meetupGroup}>Meetup</a>
             {SITE.linkedin && <a href={SITE.linkedin}>LinkedIn</a>}
             <a href={SITE.github}>GitHub</a>

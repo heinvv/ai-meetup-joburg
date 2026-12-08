@@ -50,7 +50,7 @@ const bodyFont = "'Inter Variable', system-ui, sans-serif";
 export const theme = createTheme({
   palette: {
     primary: { main: brand.navy, contrastText: '#fff' },
-    secondary: { main: brand.gold, contrastText: brand.navy },
+    secondary: { main: brand.gold, dark: brand.gold, contrastText: brand.navy },
     text: { primary: brand.navy, secondary: brand.textMuted },
     divider: brand.lineStrong,
     background: { default: '#fff' },
@@ -106,6 +106,12 @@ export const theme = createTheme({
     MuiButton: {
       defaultProps: { disableElevation: true },
       styleOverrides: { root: { borderRadius: 999, padding: '12px 24px', fontSize: 15 } },
+      variants: [
+        {
+          props: { variant: 'contained', color: 'secondary' },
+          style: { '&:hover': { backgroundColor: brand.navy, color: brand.gold } },
+        },
+      ],
     },
     MuiCard: {
       defaultProps: { variant: 'outlined' },

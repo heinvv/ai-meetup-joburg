@@ -1,6 +1,6 @@
 # AI Meetup Joburg website
 
-Astro site for aimeet.joburg. All UI is React + TypeScript + MUI. Astro only handles routing, content and the HTML head.
+Astro site for aimeetup.joburg. All UI is React + TypeScript + MUI. Astro only handles routing, content and the HTML head.
 
 ## Structure
 

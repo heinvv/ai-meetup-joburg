@@ -217,7 +217,7 @@ function DesignSystemView({ sampleBanner }: { sampleBanner: ImageData }) {
                 <Stack spacing={1.5}>
                   <Typography variant="label">ShareButtons</Typography>
                   <ShareButtons
-                    url="https://aimeet.joburg/events/example/"
+                    url="https://aimeetup.joburg/events/example/"
                     title="Building Production-Ready AI Agents"
                     links={[
                       { label: 'LinkedIn', href: '#linkedin' },
