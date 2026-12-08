@@ -8,7 +8,7 @@ Astro site for aimeet.joburg. All UI is React + TypeScript + MUI. Astro only han
 - `src/layouts/BaseLayout.astro`: `<html>`, `<head>`, meta tags and font imports only.
 - `src/views/*View.tsx`: one React view per page, wrapped in `PageLayout` (header, nav, footer) and exported with `withTheme`.
 - `src/components/*.tsx`: shared React components used by the views.
-- `src/lib`: content loading and mapping to view props (`events.ts`), prop types (`types.ts`), link handling (`media.ts`).
+- `src/lib`: content loading and mapping to view props (`events.ts`), prop types (`types.ts`), link handling (`media.ts`), share buttons (`social.ts`), SEO and LLM output (`seo.ts`: share images, JSON-LD, `llms.txt`).
 - There is no global CSS. Base styles come from MUI `CssBaseline` and the theme.
 
 ## Code conventions

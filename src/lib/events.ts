@@ -66,7 +66,7 @@ export async function toEventSummary(event: EventEntry): Promise<EventSummary> {
     location,
     rsvpUrl: meetupUrl ?? SITE.meetupGroup,
     cardMeta,
-    banner: await bannerImage(event),
+    banner: await getBannerImage(event),
   };
 }
 
@@ -74,12 +74,12 @@ export async function getDefaultBanner(width = 720): Promise<ImageData> {
   return toImageData(defaultBanner, width);
 }
 
-async function bannerImage(event: EventEntry, width = 720): Promise<ImageData> {
-  return toImageData(event.data.banner ?? defaultBanner, width);
+export async function getBannerImage(event?: EventEntry, width = 720, format?: 'jpg' | 'png' | 'webp'): Promise<ImageData> {
+  return toImageData(event?.data.banner ?? defaultBanner, width, format);
 }
 
-async function toImageData(banner: ImageMetadata, width: number): Promise<ImageData> {
-  const img = await getImage({ src: banner, width: Math.min(width, banner.width) });
+async function toImageData(banner: ImageMetadata, width: number, format?: 'jpg' | 'png' | 'webp'): Promise<ImageData> {
+  const img = await getImage({ src: banner, width: Math.min(width, banner.width), format });
   return { src: img.src, width: Number(img.attributes.width), height: Number(img.attributes.height) };
 }
 
