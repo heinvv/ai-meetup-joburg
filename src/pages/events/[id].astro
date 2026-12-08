@@ -39,7 +39,6 @@ const actions: EventAction[] = [
 <BaseLayout title={title} description={summary} activeNav={upcoming ? '/events/' : '/past/'}>
   <div class="container">
     <div class="detail">
-      <!-- In the DOM first so the title leads on phones; shown on the right on wide screens. -->
       <aside class="detail__side">
         <EventBanner title={title} image={image} />
         <h1>{title}</h1>

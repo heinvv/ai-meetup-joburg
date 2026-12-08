@@ -7,26 +7,18 @@ const events = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
-      /** Start time, with offset, e.g. 2026-01-13T19:00:00+02:00 */
       date: z.coerce.date(),
       location: z.string().default('Online'),
       summary: z.string(),
       speakers: z.array(reference('speakers')).default([]),
       sponsors: z.array(reference('sponsors')).default([]),
-      /** RSVP / original event page on Meetup */
       meetupUrl: z.url().optional(),
       attendees: z.number().int().optional(),
-      /** Banner image, relative to this file */
       banner: image().optional(),
-      /** Recording: a YouTube or Google Drive link */
       recording: z.url().optional(),
-      /** Slides: a PDF in /public (e.g. /slides/2026-01-devops.pdf), a Google Drive or Gamma link, or any web page */
       slides: z.string().optional(),
-      /** Meeting notes, e.g. a Google Doc */
       notes: z.url().optional(),
-      /** Link to demo code, if any */
       code: z.url().optional(),
-      /** Drafts show in `npm run dev` only */
       draft: z.boolean().default(false),
     }),
 });
