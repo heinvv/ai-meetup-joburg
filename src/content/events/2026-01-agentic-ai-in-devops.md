@@ -5,7 +5,7 @@ location: Online
 summary: How agentic AI is changing DevOps, from writing code to deploying it, with practical CI/CD examples.
 speakers: [allan-muzeya]
 meetupUrl: https://www.meetup.com/johannesburg-build-automate-with-ai/events/311726961/
-attendees: 147
+attendees: 166
 banner: ../../assets/events/2026-01-agentic-ai-in-devops.png
 recording: https://drive.google.com/file/d/1sEdJ9BCvuOVsOp7O0V3mk-Tqq-RFvpNx/view?usp=drive_link
 ---

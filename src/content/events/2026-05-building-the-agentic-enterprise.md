@@ -5,9 +5,10 @@ location: Online
 summary: 'Dr Jan van Niekerk on AI strategy: business cases before licences, thin-slice prototypes, and what an agent needs before it reaches production.'
 speakers: [jan-van-niekerk]
 meetupUrl: https://www.meetup.com/johannesburg-build-automate-with-ai/events/313817949/
-attendees: 50
+attendees: 56
 banner: ../../assets/events/2026-05-building-the-agentic-enterprise.png
 recording: https://drive.google.com/file/d/1sWPyJzi19xZqwcOIdzP-bMm1lilOShSH/view?usp=sharing
+slides: https://drive.google.com/file/d/1wt33xUrRHMaYTqYTHQvpG0Xba-z_EQJ4/view?usp=drive_link
 notes: https://docs.google.com/document/d/1doJyVHzzFXLqA7BFKOrBm68qzKDro6xV71AaS-NkKD4/edit?usp=sharing
 ---
 
