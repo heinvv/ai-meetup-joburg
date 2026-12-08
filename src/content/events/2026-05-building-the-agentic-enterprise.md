@@ -7,6 +7,8 @@ speakers: [jan-van-niekerk]
 meetupUrl: https://www.meetup.com/johannesburg-build-automate-with-ai/events/313817949/
 attendees: 50
 banner: ../../assets/events/2026-05-building-the-agentic-enterprise.png
+recording: https://drive.google.com/file/d/1sWPyJzi19xZqwcOIdzP-bMm1lilOShSH/view?usp=sharing
+notes: https://docs.google.com/document/d/1doJyVHzzFXLqA7BFKOrBm68qzKDro6xV71AaS-NkKD4/edit?usp=sharing
 ---
 
 A forward-thinking exploration of the agentic enterprise. We're moving beyond simple chatbots into an era where AI agents don't just suggest, but carry out, coordinate and scale work across an organisation.

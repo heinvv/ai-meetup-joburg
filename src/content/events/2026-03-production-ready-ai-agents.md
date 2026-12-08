@@ -8,6 +8,8 @@ sponsors: [cyberpro-consulting]
 meetupUrl: https://www.meetup.com/johannesburg-build-automate-with-ai/events/313442544/
 attendees: 39
 banner: ../../assets/events/2026-03-production-ready-ai-agents.png
+recording: https://drive.google.com/file/d/1ChuBltB1Z8NtzPxm6kpjKc9pUOSM45Re/view?usp=sharing
+slides: https://drive.google.com/file/d/1xKGNEjZD7R6J5ez5PharGTA8ZzVtN8lr/view?usp=sharing
 ---
 
 AI agents are the talk of the town, but how do you move past the "hello world" and into actual production?

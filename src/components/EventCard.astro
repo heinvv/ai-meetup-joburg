@@ -6,8 +6,8 @@ interface Props {
 }
 
 const { event } = Astro.props;
-const { title, date, attendees, summary, youtube, slides } = event.data;
-const extras = [youtube && 'Video', slides && 'Slides'].filter(Boolean).join(' · ');
+const { title, date, attendees, summary, recording, slides } = event.data;
+const extras = [recording && 'Recording', slides && 'Slides'].filter(Boolean).join(' · ');
 ---
 
 <a href={eventUrl(event)} class="card">

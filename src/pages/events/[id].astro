@@ -17,7 +17,7 @@ interface Props {
 }
 
 const { event } = Astro.props;
-const { title, date, location, attendees, summary, youtube, slides, code, meetupUrl } = event.data;
+const { title, date, location, attendees, summary, recording, slides, notes, code, meetupUrl } = event.data;
 const { Content } = await render(event);
 const speakers = await getEntries(event.data.speakers);
 const sponsors = await getEntries(event.data.sponsors);
@@ -50,8 +50,9 @@ const upcoming = isUpcoming(event);
 
         <div class="actions">
           {upcoming && <a class="action action--primary" href={meetupUrl ?? SITE.meetupGroup}>RSVP on Meetup</a>}
-          {youtube && <a class="action action--primary" href={`https://www.youtube.com/watch?v=${youtube}`}>▶ Watch on YouTube</a>}
-          {slides && <a class="action" href={slides} download>Slides (PDF)</a>}
+          {recording && <a class="action action--primary" href={recording}>▶ Watch the recording</a>}
+          {slides && <a class="action" href={slides}>Slides</a>}
+          {notes && <a class="action" href={notes}>Meeting notes</a>}
           {code && <a class="action" href={code}>Demo code</a>}
           {!upcoming && meetupUrl && <a class="action" href={meetupUrl}>Event page on Meetup ↗</a>}
         </div>
@@ -64,7 +65,7 @@ const upcoming = isUpcoming(event);
       </aside>
 
       <div class="detail__main">
-        {youtube && <VideoEmbed id={youtube} title={title} />}
+        {recording && <VideoEmbed url={recording} title={title} />}
         {slides && <SlidesViewer src={slides} title={title} />}
         <section aria-labelledby="writeup-heading">
           <h2 id="writeup-heading">{upcoming ? 'About this event' : 'Write-up'}</h2>

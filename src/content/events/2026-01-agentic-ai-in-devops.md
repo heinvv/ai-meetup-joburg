@@ -7,6 +7,7 @@ speakers: [allan-muzeya]
 meetupUrl: https://www.meetup.com/johannesburg-build-automate-with-ai/events/311726961/
 attendees: 147
 banner: ../../assets/events/2026-01-agentic-ai-in-devops.png
+recording: https://drive.google.com/file/d/1sEdJ9BCvuOVsOp7O0V3mk-Tqq-RFvpNx/view?usp=drive_link
 ---
 
 Discover how agentic AI is transforming the DevOps landscape, from initial development through to production deployment.
