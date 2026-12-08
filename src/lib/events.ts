@@ -2,6 +2,7 @@ import { getCollection, getEntries, type CollectionEntry } from 'astro:content';
 import { getImage } from 'astro:assets';
 import defaultBanner from '../assets/events/default.png';
 import { SITE } from '../site';
+import { absoluteUrl, shareLinks } from './social';
 import type { EventAction, EventDetail, EventSummary, ImageData, SpeakerProfile, SponsorProfile } from './types';
 
 export type EventEntry = CollectionEntry<'events'>;
@@ -107,6 +108,8 @@ export async function toEventDetail(event: EventEntry): Promise<EventDetail> {
     website: s.data.website,
   }));
 
+  const shareUrl = absoluteUrl(summary.href);
+
   return {
     ...summary,
     upcoming,
@@ -116,6 +119,7 @@ export async function toEventDetail(event: EventEntry): Promise<EventDetail> {
     actions,
     speakers,
     sponsors,
+    share: { url: shareUrl, title: summary.title, links: shareLinks(shareUrl, summary.title) },
   };
 }
 

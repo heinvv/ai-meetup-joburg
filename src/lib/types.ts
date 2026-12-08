@@ -22,6 +22,17 @@ export interface EventAction {
   primary?: boolean;
 }
 
+export interface ShareLink {
+  label: string;
+  href: string;
+}
+
+export interface ShareInfo {
+  url: string;
+  title: string;
+  links: ShareLink[];
+}
+
 export interface SpeakerRef {
   href: string;
   name: string;
@@ -41,6 +52,7 @@ export interface EventDetail extends EventSummary {
   actions: EventAction[];
   speakers: SpeakerRef[];
   sponsors: SponsorRef[];
+  share: ShareInfo;
 }
 
 export interface Talk {

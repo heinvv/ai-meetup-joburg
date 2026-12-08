@@ -3,6 +3,7 @@ import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import EventView from '../../views/EventView';
 import { getEvents, toEventDetail, type EventEntry } from '../../lib/events';
+import { eventShareImagePath } from '../../lib/social';
 
 export async function getStaticPaths() {
   const events = await getEvents();
@@ -18,7 +19,13 @@ const { Content } = await render(event);
 const detail = await toEventDetail(event);
 ---
 
-<BaseLayout title={detail.title} description={detail.summary}>
+<BaseLayout
+  title={detail.title}
+  description={`${detail.date}, ${detail.time} · ${detail.location}. ${detail.summary}`}
+  shareImage={eventShareImagePath(event.id)}
+  shareImageAlt={`${detail.title} banner`}
+  type="article"
+>
   <EventView client:idle event={detail}>
     <Content />
   </EventView>

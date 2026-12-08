@@ -7,6 +7,7 @@ import EventBanner from '../components/EventBanner';
 import FactList from '../components/FactList';
 import PageLayout from '../components/PageLayout';
 import RecordingPlayer from '../components/RecordingPlayer';
+import ShareButtons from '../components/ShareButtons';
 import SlidesViewer from '../components/SlidesViewer';
 import SpeakerCard from '../components/SpeakerCard';
 import { Prose } from '../components/common.styles';
@@ -39,6 +40,7 @@ function EventView({ event, children }: EventViewProps) {
               <SpeakerCard key={speaker.href} href={speaker.href} name={speaker.name} role={speaker.role} />
             ))}
             <EventActions actions={event.actions} />
+            <ShareButtons {...event.share} />
             {event.sponsors.length > 0 && (
               <Typography variant="meta" component="p">
                 Sponsored by{' '}
