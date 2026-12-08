@@ -1,13 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import NotFoundView from '../views/NotFoundView';
 ---
 
 <BaseLayout title="Page not found">
-  <div class="container">
-    <header class="page-head">
-      <span class="eyebrow">404</span>
-      <h1>We couldn't find that page</h1>
-      <p><a href="/">Back to the homepage</a></p>
-    </header>
-  </div>
+  <NotFoundView />
 </BaseLayout>

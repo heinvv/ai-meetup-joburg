@@ -1,50 +1,11 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getUpcomingEvents, eventUrl, formatDate, formatTime } from '../../lib/events';
-import { SITE } from '../../site';
+import UpcomingView from '../../views/UpcomingView';
+import { getUpcomingEvents, toEventSummary } from '../../lib/events';
 
-const upcoming = await getUpcomingEvents();
+const events = (await getUpcomingEvents()).map(toEventSummary);
 ---
 
 <BaseLayout title="Upcoming" description="Upcoming AI Meetup Joburg events.">
-  <div class="container">
-    <header class="page-head">
-      <span class="eyebrow">Upcoming</span>
-      <h1>What's coming up</h1>
-      <p>Talks and live demos, usually on a Tuesday or Thursday evening at 19:00. Free to join.</p>
-    </header>
-
-    {upcoming.length === 0 ? (
-      <p class="empty">
-        Nothing announced yet. <a href={SITE.meetupGroup}>Join the group on Meetup</a> to hear about the next one first.
-      </p>
-    ) : (
-      <ul class="list">
-        {upcoming.map((event) => (
-          <li>
-            <div class="list__date">
-              <strong>{formatDate(event.data.date)}</strong>
-              <span>{formatTime(event.data.date)} · {event.data.location}</span>
-            </div>
-            <div class="list__body">
-              <a href={eventUrl(event)} class="list__title">{event.data.title}</a>
-              <p>{event.data.summary}</p>
-            </div>
-            <a class="btn btn--outline" href={event.data.meetupUrl ?? SITE.meetupGroup}>RSVP</a>
-          </li>
-        ))}
-      </ul>
-    )}
-  </div>
+  <UpcomingView events={events} />
 </BaseLayout>
-
-<style>
-  .empty { font-size: 18px; color: var(--text-soft); }
-  .list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
-  .list li { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; padding: 28px 0; border-bottom: 1px solid var(--line); }
-  .list__date { flex: 0 0 170px; display: flex; flex-direction: column; gap: 4px; font-size: 15px; }
-  .list__date span { color: var(--text-muted); }
-  .list__body { flex: 1 1 400px; display: flex; flex-direction: column; gap: 6px; }
-  .list__title { font-family: var(--font-display); font-weight: 700; font-size: 22px; line-height: 1.3; text-decoration: none; }
-  .list__body p { margin: 0; color: var(--text-soft); line-height: 1.6; }
-</style>

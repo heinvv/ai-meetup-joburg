@@ -1,20 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import EventCard from '../components/EventCard';
-import { getPastEvents, eventCardProps } from '../lib/events';
+import PastEventsView from '../views/PastEventsView';
+import { getPastEvents, toEventSummary } from '../lib/events';
 
-const past = await getPastEvents();
+const events = (await getPastEvents()).map(toEventSummary);
 ---
 
 <BaseLayout title="Past events" description="Write-ups, recordings and slides from past AI Meetup Joburg events.">
-  <div class="container">
-    <header class="page-head">
-      <span class="eyebrow">Past events</span>
-      <h1>Catch up on past meetups</h1>
-      <p>Write-ups, and where we have them, recordings and slides.</p>
-    </header>
-    <div class="grid">
-      {past.map((event) => <EventCard {...eventCardProps(event)} />)}
-    </div>
-  </div>
+  <PastEventsView events={events} />
 </BaseLayout>

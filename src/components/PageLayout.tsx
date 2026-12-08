@@ -1,0 +1,48 @@
+import type { ReactNode } from 'react';
+import { NAV, SITE } from '../site';
+import { Container } from './common.styles';
+import { Footer, FooterLinks, Header, Logo, NavLink, NavList } from './PageLayout.styles';
+
+interface PageLayoutProps {
+  activeNav?: string;
+  children: ReactNode;
+}
+
+export default function PageLayout({ activeNav, children }: PageLayoutProps) {
+  return (
+    <>
+      <Container>
+        <Header>
+          <Logo href="/">{SITE.name}</Logo>
+          <nav aria-label="Main">
+            <NavList>
+              {NAV.map((item) => (
+                <li key={item.href}>
+                  <NavLink href={item.href} aria-current={item.href === activeNav ? 'page' : undefined}>
+                    {item.label}
+                  </NavLink>
+                </li>
+              ))}
+            </NavList>
+          </nav>
+        </Header>
+      </Container>
+
+      <main>
+        <Container>{children}</Container>
+      </main>
+
+      <Container>
+        <Footer>
+          <span>Johannesburg · {SITE.members} members · ★ {SITE.rating} on Meetup</span>
+          <FooterLinks>
+            <span>aimeet.joburg</span>
+            <a href={SITE.meetupGroup}>Meetup</a>
+            {SITE.linkedin && <a href={SITE.linkedin}>LinkedIn</a>}
+            <a href={SITE.github}>GitHub</a>
+          </FooterLinks>
+        </Footer>
+      </Container>
+    </>
+  );
+}

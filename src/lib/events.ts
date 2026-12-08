@@ -1,5 +1,7 @@
-import { getCollection, type CollectionEntry } from 'astro:content';
+import { getCollection, getEntries, type CollectionEntry } from 'astro:content';
 import { getImage } from 'astro:assets';
+import { SITE } from '../site';
+import type { EventAction, EventDetail, EventSummary, ImageData, SpeakerProfile, SponsorProfile } from './types';
 
 export type EventEntry = CollectionEntry<'events'>;
 
@@ -28,24 +30,6 @@ export function eventUrl(event: EventEntry): string {
   return `/events/${event.id}/`;
 }
 
-export function eventCardProps(event: EventEntry) {
-  const { title, date, attendees, summary, recording, slides } = event.data;
-  const meta = [
-    formatMonth(date),
-    attendees && `${attendees} attendees`,
-    recording && 'Recording',
-    slides && 'Slides',
-  ].filter(Boolean).join(' · ');
-  return { href: eventUrl(event), meta, title, summary };
-}
-
-export async function bannerImage(event: EventEntry, width = 720) {
-  const { banner } = event.data;
-  if (!banner) return undefined;
-  const img = await getImage({ src: banner, width: Math.min(width, banner.width) });
-  return { src: img.src, width: Number(img.attributes.width), height: Number(img.attributes.height) };
-}
-
 export function formatDate(date: Date): string {
   return new Intl.DateTimeFormat('en-ZA', {
     timeZone: TZ, weekday: 'short', day: 'numeric', month: 'short', year: 'numeric',
@@ -60,4 +44,97 @@ export function formatTime(date: Date): string {
   return new Intl.DateTimeFormat('en-ZA', {
     timeZone: TZ, hour: '2-digit', minute: '2-digit', hour12: false,
   }).format(date);
+}
+
+export function toEventSummary(event: EventEntry): EventSummary {
+  const { title, summary, date, location, meetupUrl, attendees, recording, slides } = event.data;
+  const cardMeta = [
+    formatMonth(date),
+    attendees && `${attendees} attendees`,
+    recording && 'Recording',
+    slides && 'Slides',
+  ].filter(Boolean).join(' · ');
+
+  return {
+    href: eventUrl(event),
+    title,
+    summary,
+    date: formatDate(date),
+    time: formatTime(date),
+    location,
+    rsvpUrl: meetupUrl ?? SITE.meetupGroup,
+    cardMeta,
+  };
+}
+
+async function bannerImage(event: EventEntry, width = 720): Promise<ImageData | undefined> {
+  const { banner } = event.data;
+  if (!banner) return undefined;
+  const img = await getImage({ src: banner, width: Math.min(width, banner.width) });
+  return { src: img.src, width: Number(img.attributes.width), height: Number(img.attributes.height) };
+}
+
+export async function toEventDetail(event: EventEntry): Promise<EventDetail> {
+  const { attendees, recording, slides, notes, code, meetupUrl } = event.data;
+  const upcoming = isUpcoming(event);
+  const summary = toEventSummary(event);
+
+  const actions: EventAction[] = [
+    upcoming && { label: 'RSVP on Meetup', href: summary.rsvpUrl, primary: true },
+    recording && { label: '▶ Watch the recording', href: recording, primary: true },
+    slides && { label: 'Slides', href: slides },
+    notes && { label: 'Meeting notes', href: notes },
+    code && { label: 'Demo code', href: code },
+    !upcoming && meetupUrl && { label: 'Event page on Meetup ↗', href: meetupUrl },
+  ].filter((a): a is EventAction => Boolean(a));
+
+  const speakers = (await getEntries(event.data.speakers)).map((s) => ({
+    href: `/speakers/#${s.id}`,
+    name: s.data.name,
+    role: [s.data.role, s.data.company].filter(Boolean).join(', ') || undefined,
+  }));
+
+  const sponsors = (await getEntries(event.data.sponsors)).map((s) => ({
+    name: s.data.name,
+    website: s.data.website,
+  }));
+
+  return {
+    ...summary,
+    upcoming,
+    attendees,
+    banner: await bannerImage(event),
+    recording,
+    slides,
+    actions,
+    speakers,
+    sponsors,
+  };
+}
+
+export async function getSpeakerProfiles(): Promise<SpeakerProfile[]> {
+  const speakers = (await getCollection('speakers')).sort((a, b) => a.data.name.localeCompare(b.data.name));
+  const events = await getEvents();
+
+  return speakers.map((speaker) => ({
+    id: speaker.id,
+    name: speaker.data.name,
+    role: [speaker.data.role, speaker.data.company].filter(Boolean).join(', ') || undefined,
+    bio: speaker.body?.trim() ?? '',
+    linkedin: speaker.data.linkedin,
+    website: speaker.data.website,
+    talks: events
+      .filter((e) => e.data.speakers.some((s) => s.id === speaker.id))
+      .reverse()
+      .map((e) => ({ href: eventUrl(e), title: e.data.title, month: formatMonth(e.data.date) })),
+  }));
+}
+
+export async function getSponsorProfiles(): Promise<SponsorProfile[]> {
+  return (await getCollection('sponsors')).map((sponsor) => ({
+    name: sponsor.data.name,
+    website: sponsor.data.website,
+    since: sponsor.data.since,
+    description: sponsor.body?.trim() ?? '',
+  }));
 }

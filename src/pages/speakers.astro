@@ -1,49 +1,11 @@
 ---
-import { getCollection, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getEvents, eventUrl, formatMonth } from '../lib/events';
-import { SITE } from '../site';
+import SpeakersView from '../views/SpeakersView';
+import { getSpeakerProfiles } from '../lib/events';
 
-const speakers = (await getCollection('speakers')).sort((a, b) => a.data.name.localeCompare(b.data.name));
-const events = await getEvents();
-const talksBy = (id: string) => events.filter((e) => e.data.speakers.some((s) => s.id === id)).reverse();
-const bios = await Promise.all(speakers.map(async (s) => (await render(s)).Content));
+const speakers = await getSpeakerProfiles();
 ---
 
 <BaseLayout title="Speakers" description="The people who've spoken at AI Meetup Joburg.">
-  <div class="container">
-    <header class="page-head">
-      <span class="eyebrow">Speakers</span>
-      <h1>Our speakers</h1>
-      <p>Building something with AI? We'd love to have you on stage. <a href={SITE.meetupGroup}>Message us on Meetup</a>.</p>
-    </header>
-
-    <div class="grid">
-      {speakers.map((speaker, i) => {
-        const Bio = bios[i];
-        return (
-          <article id={speaker.id} class="card">
-            <h2 class="card__title">{speaker.data.name}</h2>
-            <span class="card__meta">{[speaker.data.role, speaker.data.company].filter(Boolean).join(', ')}</span>
-            <div class="card__text"><Bio /></div>
-            <ul class="talks">
-              {talksBy(speaker.id).map((e) => (
-                <li><a href={eventUrl(e)}>{e.data.title}</a> <span class="card__meta">· {formatMonth(e.data.date)}</span></li>
-              ))}
-            </ul>
-            <div class="links">
-              {speaker.data.linkedin && <a href={speaker.data.linkedin}>LinkedIn</a>}
-              {speaker.data.website && <a href={speaker.data.website}>Website</a>}
-            </div>
-          </article>
-        );
-      })}
-    </div>
-  </div>
+  <SpeakersView speakers={speakers} />
 </BaseLayout>
-
-<style>
-  .card :global(p) { margin: 0; }
-  .talks { margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.6; }
-  .links { display: flex; gap: 16px; font-size: 14px; font-weight: 600; }
-</style>

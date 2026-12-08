@@ -1,11 +1,5 @@
-import { withTheme } from './theme';
+import type { EventAction } from '../lib/types';
 import { ActionButton, List } from './EventActions.styles';
-
-export interface EventAction {
-  label: string;
-  href: string;
-  primary?: boolean;
-}
 
 function EventActions({ actions }: { actions: EventAction[] }) {
   return (
@@ -24,4 +18,4 @@ function EventActions({ actions }: { actions: EventAction[] }) {
   );
 }
 
-export default withTheme(EventActions);
+export default EventActions;

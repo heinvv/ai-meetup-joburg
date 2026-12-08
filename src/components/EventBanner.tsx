@@ -1,9 +1,9 @@
-import { withTheme } from './theme';
+import type { ImageData } from '../lib/types';
 import { BannerImage, TitleCard, TitleCardText } from './EventBanner.styles';
 
 export interface EventBannerProps {
   title: string;
-  image?: { src: string; width: number; height: number };
+  image?: ImageData;
 }
 
 function EventBanner({ title, image }: EventBannerProps) {
@@ -18,4 +18,4 @@ function EventBanner({ title, image }: EventBannerProps) {
   );
 }
 
-export default withTheme(EventBanner);
+export default EventBanner;

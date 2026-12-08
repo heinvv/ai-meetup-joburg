@@ -1,49 +1,11 @@
 ---
-import { getCollection, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE } from '../site';
+import SponsorsView from '../views/SponsorsView';
+import { getSponsorProfiles } from '../lib/events';
 
-const sponsors = await getCollection('sponsors');
-const bodies = await Promise.all(sponsors.map(async (s) => (await render(s)).Content));
+const sponsors = await getSponsorProfiles();
 ---
 
 <BaseLayout title="Sponsors" description="The companies that support AI Meetup Joburg.">
-  <div class="container">
-    <header class="page-head">
-      <span class="eyebrow">Sponsors</span>
-      <h1>Thanks to our sponsors</h1>
-      <p>Sponsors help us keep the meetup free, and sometimes give away prizes on the night.</p>
-    </header>
-
-    <div class="grid">
-      {sponsors.map((sponsor, i) => {
-        const Body = bodies[i];
-        return (
-          <a href={sponsor.data.website} class="card">
-            <span class="card__meta">{sponsor.data.since ? `Sponsor since ${sponsor.data.since}` : 'Sponsor'}</span>
-            <span class="card__title">{sponsor.data.name}</span>
-            <div class="card__text"><Body /></div>
-          </a>
-        );
-      })}
-    </div>
-
-    <section class="cta">
-      <div>
-        <h2>Sponsor a meetup</h2>
-        <p>Reach {SITE.members} developers and builders in Johannesburg who work with AI every day.</p>
-      </div>
-      <a class="btn" href={SITE.meetupGroup}>Get in touch</a>
-    </section>
-  </div>
+  <SponsorsView sponsors={sponsors} />
 </BaseLayout>
-
-<style>
-  .card :global(p) { margin: 0; }
-  .cta {
-    margin-top: 56px; padding: 40px; border-radius: 22px; background: var(--navy); color: #fff;
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px;
-  }
-  .cta h2 { font-size: 26px; }
-  .cta p { margin: 8px 0 0; color: #c9c2ff; }
-</style>
