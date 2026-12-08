@@ -1,0 +1,19 @@
+---
+import { eventUrl, formatMonth, type EventEntry } from '../lib/events';
+
+interface Props {
+  event: EventEntry;
+}
+
+const { event } = Astro.props;
+const { title, date, attendees, summary, youtube, slides } = event.data;
+const extras = [youtube && 'Video', slides && 'Slides'].filter(Boolean).join(' · ');
+---
+
+<a href={eventUrl(event)} class="card">
+  <span class="card__meta">
+    {formatMonth(date)}{attendees ? ` · ${attendees} attendees` : ''}{extras ? ` · ${extras}` : ''}
+  </span>
+  <span class="card__title">{title}</span>
+  <span class="card__text">{summary}</span>
+</a>

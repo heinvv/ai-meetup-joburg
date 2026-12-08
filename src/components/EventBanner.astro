@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import type { EventEntry } from '../lib/events';
+
+interface Props {
+  event: EventEntry;
+  /** Rendered width hint for the optimised image */
+  width?: number;
+  loading?: 'eager' | 'lazy';
+}
+
+const { event, width, loading = "lazy" } = Astro.props;
+const { banner, title } = event.data;
+---
+
+{banner ? (
+  <Image src={banner} alt={`${title} banner`} width={width} class="banner" loading={loading} />
+) : (
+  <div class="banner banner--fallback" role="img" aria-label={`${title} banner`}>
+    <span>{title}</span>
+  </div>
+)}
+
+<style>
+  .banner { width: 100%; aspect-ratio: 426 / 226; object-fit: cover; border-radius: var(--radius); }
+  .banner--fallback {
+    display: flex; align-items: flex-end; padding: 22px;
+    background-color: var(--navy);
+    background-image: radial-gradient(#6d5df5 1.6px, transparent 1.8px);
+    background-size: 14px 14px;
+  }
+  .banner--fallback span {
+    background: var(--navy); padding: 2px 6px;
+    font-family: var(--font-display); font-weight: 800; font-size: 20px; line-height: 1.15;
+    color: #fff; text-transform: uppercase;
+  }
+</style>

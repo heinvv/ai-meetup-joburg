@@ -1,0 +1,102 @@
+---
+import { render, getEntries } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EventBanner from '../../components/EventBanner.astro';
+import VideoEmbed from '../../components/VideoEmbed.astro';
+import SlidesViewer from '../../components/SlidesViewer.astro';
+import { getEvents, isUpcoming, formatDate, formatTime, type EventEntry } from '../../lib/events';
+import { SITE } from '../../site';
+
+export async function getStaticPaths() {
+  const events = await getEvents();
+  return events.map((event) => ({ params: { id: event.id }, props: { event } }));
+}
+
+interface Props {
+  event: EventEntry;
+}
+
+const { event } = Astro.props;
+const { title, date, location, attendees, summary, youtube, slides, code, meetupUrl } = event.data;
+const { Content } = await render(event);
+const speakers = await getEntries(event.data.speakers);
+const sponsors = await getEntries(event.data.sponsors);
+const upcoming = isUpcoming(event);
+---
+
+<BaseLayout title={title} description={summary} activeNav={upcoming ? '/events/' : '/past/'}>
+  <div class="container">
+    <div class="detail">
+      <!-- In the DOM first so the title leads on phones; shown on the right on wide screens. -->
+      <aside class="detail__side">
+        <EventBanner event={event} width={720} loading="eager" />
+        <h1>{title}</h1>
+        <dl>
+          <dt>Date</dt><dd>{formatDate(date)}</dd>
+          <dt>Time</dt><dd>{formatTime(date)}</dd>
+          <dt>Where</dt><dd>{location}</dd>
+          {attendees && <><dt>Attendees</dt><dd>{attendees}</dd></>}
+        </dl>
+
+        {speakers.map((speaker) => (
+          <a class="person" href={`/speakers/#${speaker.id}`}>
+            <span class="person__avatar" aria-hidden="true">{speaker.data.name.replace('Dr ', '').charAt(0)}</span>
+            <span>
+              <strong>{speaker.data.name}</strong><br />
+              <span class="muted">{[speaker.data.role, speaker.data.company].filter(Boolean).join(', ')}</span>
+            </span>
+          </a>
+        ))}
+
+        <div class="actions">
+          {upcoming && <a class="action action--primary" href={meetupUrl ?? SITE.meetupGroup}>RSVP on Meetup</a>}
+          {youtube && <a class="action action--primary" href={`https://www.youtube.com/watch?v=${youtube}`}>▶ Watch on YouTube</a>}
+          {slides && <a class="action" href={slides} download>Slides (PDF)</a>}
+          {code && <a class="action" href={code}>Demo code</a>}
+          {!upcoming && meetupUrl && <a class="action" href={meetupUrl}>Event page on Meetup ↗</a>}
+        </div>
+
+        {sponsors.length > 0 && (
+          <p class="muted sponsor">
+            Sponsored by {sponsors.map((s, i) => <>{i > 0 && ', '}<a href={s.data.website}>{s.data.name}</a></>)}
+          </p>
+        )}
+      </aside>
+
+      <div class="detail__main">
+        {youtube && <VideoEmbed id={youtube} title={title} />}
+        {slides && <SlidesViewer src={slides} title={title} />}
+        <section aria-labelledby="writeup-heading">
+          <h2 id="writeup-heading">{upcoming ? 'About this event' : 'Write-up'}</h2>
+          <div class="prose"><Content /></div>
+        </section>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .detail { display: grid; gap: 48px; padding: 48px 0 0; }
+  @media (min-width: 900px) {
+    .detail { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); grid-template-areas: 'main side'; }
+    .detail__side { grid-area: side; }
+    .detail__main { grid-area: main; }
+  }
+  .detail__side { display: flex; flex-direction: column; gap: 24px; }
+  .detail__side h1 { font-size: 30px; line-height: 1.15; }
+  dl { margin: 0; display: grid; grid-template-columns: 88px 1fr; gap: 10px 12px; font-size: 15px; }
+  dt { color: var(--text-muted); }
+  dd { margin: 0; font-weight: 500; }
+  .person { display: flex; align-items: center; gap: 14px; padding: 16px; background: var(--tint); border-radius: 14px; font-size: 15px; line-height: 1.4; text-decoration: none; }
+  .person__avatar {
+    flex: 0 0 52px; height: 52px; border-radius: 999px; background: var(--navy); color: #fff;
+    display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-weight: 800; font-size: 20px;
+  }
+  .muted { color: var(--text-muted); }
+  .actions { display: flex; flex-direction: column; gap: 10px; }
+  .action { padding: 14px 18px; border: 1px solid var(--line-strong); border-radius: 12px; font-weight: 600; text-decoration: none; }
+  .action--primary { background: var(--gold); border-color: var(--gold); }
+  .sponsor { margin: 0; font-size: 14px; }
+  .detail__main { display: flex; flex-direction: column; gap: 40px; min-width: 0; }
+  .detail__main h2 { font-size: 22px; margin-bottom: 16px; }
+</style>
