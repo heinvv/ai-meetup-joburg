@@ -47,6 +47,7 @@ const logos: { name: string; use: string; file: string; tone: 'light' | 'dark'; 
 const colours = [
   { name: 'Navy', token: 'primary.main', value: brand.navy },
   { name: 'Gold', token: 'secondary.main', value: brand.gold },
+  { name: 'Logo gold', token: 'logo and favicon only', value: brand.logoGold },
   { name: 'Violet', token: 'links on hover, focus', value: brand.violet },
   { name: 'Lavender', token: 'text on navy', value: brand.lavender },
   { name: 'Body text', token: 'body1', value: brand.textBody },
@@ -217,7 +218,7 @@ function DesignSystemView({ sampleBanner }: { sampleBanner: ImageData }) {
                 <Stack spacing={1.5}>
                   <Typography variant="label">ShareButtons</Typography>
                   <ShareButtons
-                    url="https://aimeet.joburg/events/example/"
+                    url="https://aimeetup.joburg/events/example/"
                     title="Building Production-Ready AI Agents"
                     links={[
                       { label: 'LinkedIn', href: '#linkedin' },

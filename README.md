@@ -1,6 +1,6 @@
 # ai-meetup-joburg
 
-Website for **AI Meetup Joburg**, a monthly meetup for people building with AI. It will live at [aimeet.joburg](https://aimeet.joburg).
+Website for **AI Meetup Joburg**, a monthly meetup for people building with AI. It will live at [aimeetup.joburg](https://aimeetup.joburg).
 
 Built with [Astro](https://astro.build) and React + TypeScript + [MUI](https://mui.com). Static output, no database.
 

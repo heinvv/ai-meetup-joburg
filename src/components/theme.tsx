@@ -31,7 +31,8 @@ declare module '@mui/material/Typography' {
 
 export const brand = {
   navy: '#0d002b',
-  gold: '#f2b33d',
+  gold: '#e0a12e',
+  logoGold: '#f2b33d',
   violet: '#5b5be6',
   lavender: '#c9c2ff',
   dotsBright: '#6d5df5',
@@ -50,7 +51,7 @@ const bodyFont = "'Inter Variable', system-ui, sans-serif";
 export const theme = createTheme({
   palette: {
     primary: { main: brand.navy, contrastText: '#fff' },
-    secondary: { main: brand.gold, contrastText: brand.navy },
+    secondary: { main: brand.gold, dark: brand.gold, contrastText: brand.navy },
     text: { primary: brand.navy, secondary: brand.textMuted },
     divider: brand.lineStrong,
     background: { default: '#fff' },
@@ -106,6 +107,12 @@ export const theme = createTheme({
     MuiButton: {
       defaultProps: { disableElevation: true },
       styleOverrides: { root: { borderRadius: 999, padding: '12px 24px', fontSize: 15 } },
+      variants: [
+        {
+          props: { variant: 'contained', color: 'secondary' },
+          style: { '&:hover': { backgroundColor: brand.navy, color: brand.gold } },
+        },
+      ],
     },
     MuiCard: {
       defaultProps: { variant: 'outlined' },
