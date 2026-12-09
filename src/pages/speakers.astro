@@ -7,5 +7,5 @@ const speakers = await getSpeakerProfiles();
 ---
 
 <BaseLayout title="Speakers" description="The people who've spoken at AI Meetup Joburg.">
-  <SpeakersView speakers={speakers} />
+  <SpeakersView client:idle speakers={speakers} />
 </BaseLayout>

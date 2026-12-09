@@ -3,6 +3,7 @@ import { getImage } from 'astro:assets';
 import defaultBanner from '../assets/events/default.png';
 import { SITE } from '../site';
 import { absoluteUrl, shareLinks } from './social';
+import { sortSpeakers } from './speakers';
 import type { EventAction, EventDetail, EventSummary, ImageData, SpeakerProfile, SponsorProfile } from './types';
 
 export type EventEntry = CollectionEntry<'events'>;
@@ -124,21 +125,24 @@ export async function toEventDetail(event: EventEntry): Promise<EventDetail> {
 }
 
 export async function getSpeakerProfiles(): Promise<SpeakerProfile[]> {
-  const speakers = (await getCollection('speakers')).sort((a, b) => a.data.name.localeCompare(b.data.name));
-  const events = await getEvents();
+  const speakers = await getCollection('speakers');
+  const events = (await getEvents()).reverse();
 
-  return speakers.map((speaker) => ({
-    id: speaker.id,
-    name: speaker.data.name,
-    role: [speaker.data.role, speaker.data.company].filter(Boolean).join(', ') || undefined,
-    bio: speaker.body?.trim() ?? '',
-    linkedin: speaker.data.linkedin,
-    website: speaker.data.website,
-    talks: events
-      .filter((e) => e.data.speakers.some((s) => s.id === speaker.id))
-      .reverse()
-      .map((e) => ({ href: eventUrl(e), title: e.data.title, month: formatMonth(e.data.date) })),
-  }));
+  const profiles = speakers.map((speaker) => {
+    const talks = events.filter((e) => e.data.speakers.some((s) => s.id === speaker.id));
+    return {
+      id: speaker.id,
+      name: speaker.data.name,
+      role: [speaker.data.role, speaker.data.company].filter(Boolean).join(', ') || undefined,
+      bio: speaker.body?.trim() ?? '',
+      linkedin: speaker.data.linkedin,
+      website: speaker.data.website,
+      latestTalk: talks[0]?.data.date.toISOString() ?? '',
+      talks: talks.map((e) => ({ href: eventUrl(e), title: e.data.title, month: formatMonth(e.data.date) })),
+    };
+  });
+
+  return sortSpeakers(profiles, 'date');
 }
 
 export async function getSponsorProfiles(): Promise<SponsorProfile[]> {
