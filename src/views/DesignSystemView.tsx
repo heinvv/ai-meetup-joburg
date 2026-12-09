@@ -15,8 +15,10 @@ import PageLayout from '../components/PageLayout';
 import RecordingPlayer from '../components/RecordingPlayer';
 import ShareButtons from '../components/ShareButtons';
 import SlidesViewer from '../components/SlidesViewer';
+import SortToggle from '../components/SortToggle';
 import SpeakerCard from '../components/SpeakerCard';
 import { brand, withTheme } from '../components/theme';
+import { speakerSortOptions } from '../lib/speakers';
 import type { EventSummary, ImageData } from '../lib/types';
 import { Demo, LogoTile, Specimen, SwatchColour } from './DesignSystemView.styles';
 
@@ -226,6 +228,12 @@ function DesignSystemView({ sampleBanner }: { sampleBanner: ImageData }) {
                       { label: 'X', href: '#x' },
                     ]}
                   />
+                </Stack>
+              </Grid>
+              <Grid size={{ xs: 12, md: 4 }}>
+                <Stack spacing={1.5}>
+                  <Typography variant="label">SortToggle</Typography>
+                  <SortToggle options={speakerSortOptions} defaultValue="date" />
                 </Stack>
               </Grid>
             </Grid>

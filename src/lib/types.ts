@@ -68,6 +68,7 @@ export interface SpeakerProfile {
   bio: string;
   linkedin?: string;
   website?: string;
+  latestTalk: string;
   talks: Talk[];
 }
 
