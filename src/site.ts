@@ -14,5 +14,6 @@ export const NAV = [
   { href: '/past/', label: 'Past events' },
   { href: '/speakers/', label: 'Speakers' },
   { href: '/sponsors/', label: 'Sponsors' },
+  { href: '/volunteer/', label: 'Volunteer' },
   { href: '/about/', label: 'About' },
 ];

@@ -5,6 +5,7 @@ import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import type { TypographyProps } from '@mui/material/Typography';
+import CtaBanner from '../components/CtaBanner';
 import EventActions from '../components/EventActions';
 import EventBanner from '../components/EventBanner';
 import EventCard from '../components/EventCard';
@@ -13,6 +14,7 @@ import FactList from '../components/FactList';
 import PageHeader from '../components/PageHeader';
 import PageLayout from '../components/PageLayout';
 import RecordingPlayer from '../components/RecordingPlayer';
+import RoleCard from '../components/RoleCard';
 import ShareButtons from '../components/ShareButtons';
 import SlidesViewer from '../components/SlidesViewer';
 import SortToggle from '../components/SortToggle';
@@ -234,6 +236,27 @@ function DesignSystemView({ sampleBanner }: { sampleBanner: ImageData }) {
                 <Stack spacing={1.5}>
                   <Typography variant="label">SortToggle</Typography>
                   <SortToggle options={speakerSortOptions} defaultValue="date" />
+                </Stack>
+              </Grid>
+            </Grid>
+
+            <Grid container spacing={5}>
+              <Grid size={{ xs: 12, md: 4 }}>
+                <Stack spacing={1.5}>
+                  <Typography variant="label">RoleCard</Typography>
+                  <RoleCard
+                    commitment="One evening, plus prep"
+                    title="Speak"
+                    description="Give a talk with a live demo on something you have built with AI."
+                    actionLabel="Propose a talk"
+                    actionHref="#"
+                  />
+                </Stack>
+              </Grid>
+              <Grid size={{ xs: 12, md: 8 }}>
+                <Stack spacing={1.5}>
+                  <Typography variant="label">CtaBanner</Typography>
+                  <CtaBanner title="Sponsor a meetup" body="Reach developers and builders in Johannesburg." actionLabel="Get in touch" actionHref="#" />
                 </Stack>
               </Grid>
             </Grid>
