@@ -1,5 +1,7 @@
 import { getEntries } from 'astro:content';
-import sharp from 'sharp';
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import sharp, { type OverlayOptions } from 'sharp';
 import defaultBanner from '../assets/events/default.png';
 import { SITE } from '../site';
 import { absoluteUrl } from './social';
@@ -21,10 +23,13 @@ export interface SeoImage {
 }
 
 const SHARE_IMAGE_SIZE = { width: 1200, height: 630 };
+const SHARE_LOGO_HEIGHT = 96;
+const SHARE_LOGO_INSET = 28;
+const SHARE_LOGO_FILE = join(process.cwd(), 'public/brand/logo-horizontal-on-navy.svg');
 
 export function getShareImage(event?: EventEntry): SeoImage {
   return {
-    url: absoluteUrl(event ? `/events/${event.id}/share.png` : '/share.png'),
+    url: absoluteUrl(event ? `/events/${event.id}/share.jpg` : '/share.jpg'),
     ...SHARE_IMAGE_SIZE,
     alt: event ? `${event.data.title} banner` : SITE.name,
   };
@@ -37,12 +42,25 @@ function sourceFile(image: LocalImage): string {
   return image.fsPath;
 }
 
-export async function renderShareImage(event?: EventEntry): Promise<Response> {
-  const png = await sharp(sourceFile(event?.data.banner ?? defaultBanner))
-    .resize({ ...SHARE_IMAGE_SIZE, fit: 'cover', kernel: 'lanczos3' })
+async function shareLogo(): Promise<OverlayOptions> {
+  const logo = await sharp(await readFile(SHARE_LOGO_FILE), { density: 300 })
+    .resize({ height: SHARE_LOGO_HEIGHT })
     .png()
+    .toBuffer({ resolveWithObject: true });
+  return {
+    input: logo.data,
+    left: SHARE_IMAGE_SIZE.width - logo.info.width - SHARE_LOGO_INSET,
+    top: SHARE_IMAGE_SIZE.height - logo.info.height - SHARE_LOGO_INSET,
+  };
+}
+
+export async function renderShareImage(event?: EventEntry): Promise<Response> {
+  const jpeg = await sharp(sourceFile(event?.data.banner ?? defaultBanner))
+    .resize({ ...SHARE_IMAGE_SIZE, fit: 'cover', kernel: 'lanczos3' })
+    .composite([await shareLogo()])
+    .jpeg({ quality: 88, mozjpeg: true })
     .toBuffer();
-  return new Response(new Uint8Array(png), { headers: { 'Content-Type': 'image/png' } });
+  return new Response(new Uint8Array(jpeg), { headers: { 'Content-Type': 'image/jpeg' } });
 }
 
 export function organizationJsonLd(): JsonLd {
@@ -53,7 +71,7 @@ export function organizationJsonLd(): JsonLd {
     name: SITE.name,
     url: `${SITE.url}/`,
     description: SITE.description,
-    logo: absoluteUrl('/favicon.svg'),
+    logo: absoluteUrl('/brand/logo-mark.png'),
     areaServed: { '@type': 'City', name: 'Johannesburg' },
     sameAs: [SITE.meetupGroup, SITE.linkedin, SITE.github].filter(Boolean),
   };
