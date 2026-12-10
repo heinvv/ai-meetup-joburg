@@ -1,7 +1,7 @@
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { toMedia } from '../lib/media';
+import { linkTarget, toMedia } from '../lib/media';
 import type { ImageData } from '../lib/types';
 import LazyEmbed from './LazyEmbed';
 import { EmbedFrame, Header, PdfFrame, PreviewLabel, SlideThumbnail } from './SlidesViewer.styles';
@@ -22,7 +22,7 @@ export default function SlidesViewer({ src, title, thumbnail }: SlidesViewerProp
         {media.kind === 'pdf' ? (
           <Link variant="label" color="textPrimary" href={media.src} download>Download PDF</Link>
         ) : (
-          <Link variant="label" color="textPrimary" href={media.openUrl}>Open in {media.host} ↗</Link>
+          <Link variant="label" color="textPrimary" href={media.openUrl} {...linkTarget(media.openUrl)}>Open in {media.host} ↗</Link>
         )}
       </Header>
 

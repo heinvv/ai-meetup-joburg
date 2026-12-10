@@ -7,6 +7,7 @@ import PageLayout from '../components/PageLayout';
 import { Prose } from '../components/common.styles';
 import { withTheme } from '../components/theme';
 import { SITE } from '../site';
+import { linkTarget } from '../lib/media';
 
 function AboutView() {
   return (
@@ -23,7 +24,7 @@ function AboutView() {
             <p>
               We meet once a month, online, for a talk with a live demo, followed by questions and discussion. Past
               sessions have covered MCP, AI agents in production, AI in DevOps, parallel coding agents and the agentic
-              enterprise. Every session gets a write-up here, and where possible a recording and the slides.
+              enterprise. Every session gets a recap here, and where possible a recording and the slides.
             </p>
             <p>The meetup started in October 2025 as Johannesburg Build &amp; Automate with AI.</p>
           </Prose>
@@ -41,7 +42,7 @@ function AboutView() {
               ]}
             />
             <div>
-              <Button variant="contained" color="secondary" href={SITE.meetupGroup}>Join on Meetup</Button>
+              <Button variant="contained" color="secondary" href={SITE.meetupGroup} {...linkTarget(SITE.meetupGroup)}>Join on Meetup</Button>
             </div>
           </Stack>
         </Grid>

@@ -12,6 +12,7 @@ import { withTheme } from '../components/theme';
 import type { EventSummary } from '../lib/types';
 import { SITE } from '../site';
 import { Hero, HeroSide, Upcoming } from './HomeView.styles';
+import { linkTarget } from '../lib/media';
 
 interface HomeViewProps {
   next?: EventSummary;
@@ -54,7 +55,7 @@ function HomeView({ next, later, past }: HomeViewProps) {
                   ]}
                 />
               )}
-              <Button variant="contained" color="secondary" href={next?.rsvpUrl ?? SITE.meetupGroup}>
+              <Button variant="contained" color="secondary" href={next?.rsvpUrl ?? SITE.meetupGroup} {...linkTarget(next?.rsvpUrl ?? SITE.meetupGroup)}>
                 {next ? 'RSVP on Meetup' : 'Join on Meetup'}
               </Button>
             </HeroSide>

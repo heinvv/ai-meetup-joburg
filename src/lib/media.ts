@@ -35,3 +35,7 @@ export function toThumbnailUrl(url: string): string | undefined {
 
   return undefined;
 }
+
+export function linkTarget(href: string): { target?: '_blank'; rel?: string } {
+  return /^https?:\/\//.test(href) ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+}

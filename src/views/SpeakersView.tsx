@@ -13,6 +13,7 @@ import { sortSpeakers, speakerSortOptions, type SpeakerSort } from '../lib/speak
 import type { SpeakerProfile } from '../lib/types';
 import { SITE } from '../site';
 import { SpeakerCard, SpeakerContent, SpeakerLinks } from './SpeakersView.styles';
+import { linkTarget } from '../lib/media';
 
 function SpeakersView({ speakers }: { speakers: SpeakerProfile[] }) {
   const [sort, setSort] = useState<SpeakerSort>('date');
@@ -21,7 +22,7 @@ function SpeakersView({ speakers }: { speakers: SpeakerProfile[] }) {
   return (
     <PageLayout activeNav="/speakers/">
       <PageHeader eyebrow="Speakers" title="Our speakers">
-        Building something with AI? We'd love to have you on stage. <Link href={SITE.meetupGroup}>Message us on Meetup</Link>.
+        Building something with AI? We'd love to have you on stage. <Link href={SITE.meetupGroup} {...linkTarget(SITE.meetupGroup)}>Message us on Meetup</Link>.
       </PageHeader>
 
       <SortToggle options={speakerSortOptions} defaultValue="date" onChange={setSort} />
@@ -47,8 +48,8 @@ function SpeakersView({ speakers }: { speakers: SpeakerProfile[] }) {
                     ))}
                   </List>
                   <Stack direction="row" spacing={2}>
-                    {speaker.linkedin && <Link variant="label" color="textPrimary" href={speaker.linkedin}>LinkedIn</Link>}
-                    {speaker.website && <Link variant="label" color="textPrimary" href={speaker.website}>Website</Link>}
+                    {speaker.linkedin && <Link variant="label" color="textPrimary" href={speaker.linkedin} {...linkTarget(speaker.linkedin)}>LinkedIn</Link>}
+                    {speaker.website && <Link variant="label" color="textPrimary" href={speaker.website} {...linkTarget(speaker.website)}>Website</Link>}
                   </Stack>
                 </SpeakerLinks>
               </SpeakerContent>

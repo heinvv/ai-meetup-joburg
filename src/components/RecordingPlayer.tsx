@@ -1,6 +1,6 @@
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
-import { toMedia } from '../lib/media';
+import { linkTarget, toMedia } from '../lib/media';
 import type { ImageData } from '../lib/types';
 import LazyEmbed from './LazyEmbed';
 import { Caption, CenteredScreen, PlayButton, Screen, Shade, Thumbnail } from './RecordingPlayer.styles';
@@ -17,7 +17,7 @@ export default function RecordingPlayer({ url, title, thumbnail }: RecordingPlay
   if (media.kind !== 'embed') {
     return (
       <CenteredScreen>
-        <Button variant="contained" color="secondary" href={url}>Watch the recording ↗</Button>
+        <Button variant="contained" color="secondary" href={url} {...linkTarget(url)}>Watch the recording ↗</Button>
       </CenteredScreen>
     );
   }
