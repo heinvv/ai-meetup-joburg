@@ -67,6 +67,7 @@ const textStyles: { variant: TypographyProps['variant']; use: string; sample: st
   { variant: 'h2', use: 'Event title, section titles', sample: 'Past meetups' },
   { variant: 'h3', use: 'Card titles, sub-sections', sample: 'Building Production-Ready AI Agents' },
   { variant: 'h4', use: 'List titles', sample: 'Second upcoming talk' },
+  { variant: 'h5', use: 'Small section headings in cards', sample: 'Speaker events' },
   { variant: 'lead', use: 'Intro under a title', sample: 'Talks and live demos, usually on a Tuesday evening.' },
   { variant: 'body1', use: 'Recaps, long text', sample: 'In this demo-driven session we explored the building blocks of an agent.' },
   { variant: 'body2', use: 'Summaries, bios', sample: 'A demo-driven session on taking AI agents into production.' },
