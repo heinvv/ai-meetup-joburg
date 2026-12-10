@@ -8,7 +8,7 @@ function PastEventsView({ events }: { events: EventSummary[] }) {
   return (
     <PageLayout activeNav="/past/">
       <PageHeader eyebrow="Past events" title="Catch up on past meetups">
-        Write-ups, and where we have them, recordings and slides.
+        Recaps, and where we have them, recordings and slides.
       </PageHeader>
       <EventGrid events={events} />
     </PageLayout>

@@ -1,16 +1,18 @@
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { toMedia } from '../lib/media';
+import { linkTarget, toMedia } from '../lib/media';
+import type { ImageData } from '../lib/types';
 import LazyEmbed from './LazyEmbed';
-import { EmbedFrame, Header, PdfFrame } from './SlidesViewer.styles';
+import { EmbedFrame, Header, PdfFrame, PreviewLabel, SlideThumbnail } from './SlidesViewer.styles';
 
 export interface SlidesViewerProps {
   src: string;
   title: string;
+  thumbnail?: ImageData;
 }
 
-export default function SlidesViewer({ src, title }: SlidesViewerProps) {
+export default function SlidesViewer({ src, title, thumbnail }: SlidesViewerProps) {
   const media = toMedia(src);
 
   return (
@@ -20,7 +22,7 @@ export default function SlidesViewer({ src, title }: SlidesViewerProps) {
         {media.kind === 'pdf' ? (
           <Link variant="label" color="textPrimary" href={media.src} download>Download PDF</Link>
         ) : (
-          <Link variant="label" color="textPrimary" href={media.openUrl}>Open in {media.host} ↗</Link>
+          <Link variant="label" color="textPrimary" href={media.openUrl} {...linkTarget(media.openUrl)}>Open in {media.host} ↗</Link>
         )}
       </Header>
 
@@ -33,7 +35,16 @@ export default function SlidesViewer({ src, title }: SlidesViewerProps) {
       {media.kind === 'embed' && (
         <EmbedFrame>
           <LazyEmbed embedUrl={media.embedUrl} title={`Slides: ${title}`} label={`Show the slides for ${title}`}>
-            <Typography variant="h4" component="span">Show the slides here</Typography>
+            {thumbnail ? (
+              <>
+                <SlideThumbnail src={thumbnail.src} width={thumbnail.width} height={thumbnail.height} alt="" loading="lazy" decoding="async" />
+                <PreviewLabel>
+                  <Typography variant="label" component="span">Browse the slides</Typography>
+                </PreviewLabel>
+              </>
+            ) : (
+              <Typography variant="h4" component="span">Show the slides here</Typography>
+            )}
           </LazyEmbed>
         </EmbedFrame>
       )}

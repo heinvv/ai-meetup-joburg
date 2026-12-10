@@ -38,3 +38,4 @@ Astro site for aimeetup.joburg. All UI is React + TypeScript + MUI. Astro only h
 
 - Work on a feature branch and open a pull request into `main`. Never push to `main`.
 - Before opening or updating a PR, run `npm run check` and `npm run build`; both must pass.
+- External links (anything starting with `http`) open in a new tab: spread `linkTarget(href)` from `src/lib/media.ts` onto the `Link`, `Button` or `<a>`. Markdown content gets this from the `externalLinksInNewTab` plugin in `astro.config.mjs`.

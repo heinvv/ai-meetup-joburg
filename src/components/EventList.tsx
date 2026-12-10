@@ -3,6 +3,7 @@ import List from '@mui/material/List';
 import Typography from '@mui/material/Typography';
 import type { EventSummary } from '../lib/types';
 import { Body, Item, Title, When } from './EventList.styles';
+import { linkTarget } from '../lib/media';
 
 interface EventListProps {
   events: EventSummary[];
@@ -24,7 +25,7 @@ export default function EventList({ events, showSummary = false }: EventListProp
             </Title>
             {showSummary && <Typography variant="body2">{event.summary}</Typography>}
           </Body>
-          <Button variant="outlined" size="small" href={event.rsvpUrl}>RSVP</Button>
+          <Button variant="outlined" size="small" href={event.rsvpUrl} {...linkTarget(event.rsvpUrl)}>RSVP</Button>
         </Item>
       ))}
     </List>

@@ -11,6 +11,7 @@ import { withTheme } from '../components/theme';
 import type { SponsorProfile } from '../lib/types';
 import { SITE } from '../site';
 import { Cta } from './SponsorsView.styles';
+import { linkTarget } from '../lib/media';
 
 function SponsorsView({ sponsors }: { sponsors: SponsorProfile[] }) {
   return (
@@ -23,7 +24,7 @@ function SponsorsView({ sponsors }: { sponsors: SponsorProfile[] }) {
         {sponsors.map((sponsor) => (
           <Grid key={sponsor.website} size={{ xs: 12, sm: 6, md: 4 }}>
             <Card>
-              <CardActionArea href={sponsor.website}>
+              <CardActionArea href={sponsor.website} {...linkTarget(sponsor.website)}>
                 <CardContent>
                   <Stack spacing={1.75}>
                     <Typography variant="meta">{sponsor.since ? `Sponsor since ${sponsor.since}` : 'Sponsor'}</Typography>
@@ -42,7 +43,7 @@ function SponsorsView({ sponsors }: { sponsors: SponsorProfile[] }) {
           <Typography variant="h2">Sponsor a meetup</Typography>
           <Typography variant="body1">Reach {SITE.members} developers and builders in Johannesburg who work with AI every day.</Typography>
         </Stack>
-        <Button variant="contained" color="secondary" href={SITE.meetupGroup}>Get in touch</Button>
+        <Button variant="contained" color="secondary" href={SITE.meetupGroup} {...linkTarget(SITE.meetupGroup)}>Get in touch</Button>
       </Cta>
     </PageLayout>
   );

@@ -139,7 +139,7 @@ function intro(): string[] {
     '',
     `> ${SITE.description}`,
     '',
-    `${SITE.name} is a community meetup based in Johannesburg, South Africa, with ${SITE.members} members on Meetup. Sessions are held in the evening, South African time (UTC+2), and cover practical AI engineering. Past sessions have write-ups, recordings and slides on this site.`,
+    `${SITE.name} is a community meetup based in Johannesburg, South Africa, with ${SITE.members} members on Meetup. Sessions are held in the evening, South African time (UTC+2), and cover practical AI engineering. Past sessions have recaps, recordings and slides on this site.`,
     '',
     `- Join or RSVP: ${SITE.meetupGroup}`,
     `- Website source: ${SITE.github}`,
@@ -172,23 +172,23 @@ export async function llmsTxt(): Promise<string> {
     '',
     '## Optional',
     '',
-    `- [Full content](${absoluteUrl('/llms-full.txt')}): every event write-up, speaker bio and sponsor in one Markdown file.`,
+    `- [Full content](${absoluteUrl('/llms-full.txt')}): every event recap, speaker bio and sponsor in one Markdown file.`,
     '',
   ].join('\n');
 }
 
 async function eventSection(event: EventEntry): Promise<string[]> {
-  const { title, date, location, meetupUrl, attendees, recording, slides, notes, code } = event.data;
+  const { title, date, location, meetupUrl, rsvps, recording, slides, notes, code } = event.data;
   const speakers = await getEntries(event.data.speakers);
   const sponsors = await getEntries(event.data.sponsors);
 
   const facts = [
     `Page: ${absoluteUrl(eventUrl(event))}`,
-    `Date: ${formatDate(date)}, ${formatTime(date)} (Africa/Johannesburg)`,
+    `Date: ${formatDate(date)}, ${formatTime(date)}`,
     `Location: ${location}`,
     speakers.length && `Speakers: ${speakers.map((s) => s.data.name).join(', ')}`,
     sponsors.length && `Sponsors: ${sponsors.map((s) => s.data.name).join(', ')}`,
-    attendees && `Attendees: ${attendees}`,
+    rsvps && `RSVPs on Meetup: ${rsvps}`,
     meetupUrl && `Meetup: ${meetupUrl}`,
     recording && `Recording: ${recording}`,
     slides && `Slides: ${absoluteUrl(slides)}`,

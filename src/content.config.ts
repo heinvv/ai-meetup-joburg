@@ -13,7 +13,7 @@ const events = defineCollection({
       speakers: z.array(reference('speakers')).default([]),
       sponsors: z.array(reference('sponsors')).default([]),
       meetupUrl: z.url().optional(),
-      attendees: z.number().int().optional(),
+      rsvps: z.number().int().optional(),
       banner: image().optional(),
       recording: z.url().optional(),
       slides: z.string().optional(),

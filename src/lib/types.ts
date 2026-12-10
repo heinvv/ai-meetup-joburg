@@ -46,10 +46,11 @@ export interface SponsorRef {
 
 export interface EventDetail extends EventSummary {
   upcoming: boolean;
-  attendees?: number;
+  rsvps?: number;
   recording?: string;
   recordingThumbnail?: ImageData;
   slides?: string;
+  slidesThumbnail?: ImageData;
   actions: EventAction[];
   speakers: SpeakerRef[];
   sponsors: SponsorRef[];

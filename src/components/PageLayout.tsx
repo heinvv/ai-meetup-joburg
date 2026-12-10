@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import Container from '@mui/material/Container';
 import { NAV, SITE } from '../site';
 import { Footer, FooterLinks, Header, Logo, LogoImage, NavLink, NavList } from './PageLayout.styles';
+import { linkTarget } from '../lib/media';
 
 interface PageLayoutProps {
   activeNav?: string;
@@ -39,9 +40,9 @@ export default function PageLayout({ activeNav, children }: PageLayoutProps) {
           <span>Johannesburg · {SITE.members} members · ★ {SITE.rating} on Meetup</span>
           <FooterLinks>
             <span>aimeetup.joburg</span>
-            <a href={SITE.meetupGroup}>Meetup</a>
-            {SITE.linkedin && <a href={SITE.linkedin}>LinkedIn</a>}
-            <a href={SITE.github}>GitHub</a>
+            <a href={SITE.meetupGroup} {...linkTarget(SITE.meetupGroup)}>Meetup</a>
+            {SITE.linkedin && <a href={SITE.linkedin} {...linkTarget(SITE.linkedin)}>LinkedIn</a>}
+            <a href={SITE.github} {...linkTarget(SITE.github)}>GitHub</a>
           </FooterLinks>
         </Footer>
       </Container>

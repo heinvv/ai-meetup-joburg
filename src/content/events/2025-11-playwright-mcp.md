@@ -6,7 +6,7 @@ summary: Using the Playwright MCP to automate writing end-to-end tests.
 speakers: [hein-van-vlastuin]
 meetupUrl: https://www.meetup.com/johannesburg-build-automate-with-ai/events/311760259/
 banner: ../../assets/events/2025-11-playwright-mcp.png
-attendees: 37
+rsvps: 37
 ---
 
 How do you use the Playwright MCP to automate the creation of end-to-end tests? We started by writing a test by hand, then did it again with the Playwright MCP to see how it speeds things up. Along the way we looked at other useful tools, including Cursor and the Chrome DevTools MCP.
