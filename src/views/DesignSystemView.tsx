@@ -13,6 +13,7 @@ import FactList from '../components/FactList';
 import PageHeader from '../components/PageHeader';
 import PageLayout from '../components/PageLayout';
 import RecordingPlayer from '../components/RecordingPlayer';
+import RsvpForm from '../components/RsvpForm';
 import ShareButtons from '../components/ShareButtons';
 import SlidesViewer from '../components/SlidesViewer';
 import SortToggle from '../components/SortToggle';
@@ -25,8 +26,8 @@ import { Demo, LogoTile, Specimen, SwatchColour } from './DesignSystemView.style
 const placeholderBanner: ImageData = { src: '', width: 0, height: 0 };
 
 const sampleEvents: EventSummary[] = [
-  { href: '#', title: 'Second upcoming talk', summary: '', date: 'Tue, 16 Feb 2027', time: '19:00', location: 'Online', rsvpUrl: '#', cardMeta: '', banner: placeholderBanner },
-  { href: '#a', title: 'Third upcoming talk', summary: '', date: 'Tue, 16 Mar 2027', time: '19:00', location: 'Online', rsvpUrl: '#', cardMeta: '', banner: placeholderBanner },
+  { href: '#', title: 'Second upcoming talk', summary: '', date: 'Tue, 16 Feb 2027', time: '7pm (SAST)', location: 'Online', rsvpUrl: '#', cardMeta: '', banner: placeholderBanner },
+  { href: '#a', title: 'Third upcoming talk', summary: '', date: 'Tue, 16 Mar 2027', time: '7pm (SAST)', location: 'Online', rsvpUrl: '#', cardMeta: '', banner: placeholderBanner },
 ];
 
 const logos: { name: string; use: string; file: string; tone: 'light' | 'dark'; png: boolean }[] = [
@@ -199,7 +200,7 @@ function DesignSystemView({ sampleBanner }: { sampleBanner: ImageData }) {
               <Grid size={{ xs: 12, md: 4 }}>
                 <Stack spacing={1.5}>
                   <Typography variant="label">FactList</Typography>
-                  <FactList facts={[{ label: 'Date', value: 'Tue, 10 Mar 2026' }, { label: 'Time', value: '19:00' }, { label: 'Where', value: 'Online' }]} />
+                  <FactList facts={[{ label: 'Date', value: 'Tue, 10 Mar 2026' }, { label: 'Time', value: '7pm (SAST)' }, { label: 'Where', value: 'Online' }]} />
                 </Stack>
               </Grid>
             </Grid>
@@ -234,6 +235,15 @@ function DesignSystemView({ sampleBanner }: { sampleBanner: ImageData }) {
                 <Stack spacing={1.5}>
                   <Typography variant="label">SortToggle</Typography>
                   <SortToggle options={speakerSortOptions} defaultValue="date" />
+                </Stack>
+              </Grid>
+            </Grid>
+
+            <Grid container spacing={5}>
+              <Grid size={{ xs: 12, md: 4 }}>
+                <Stack spacing={1.5}>
+                  <Typography variant="label">RsvpForm</Typography>
+                  <RsvpForm eventId="example" turnstileSiteKey="1x00000000000000000000AA" googleCalendarUrl="#google" icsUrl="#ics" />
                 </Stack>
               </Grid>
             </Grid>

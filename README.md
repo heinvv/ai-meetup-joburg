@@ -2,12 +2,14 @@
 
 Website for **AI Meetup Joburg**, a monthly meetup for people building with AI. It will live at [aimeetup.joburg](https://aimeetup.joburg).
 
-Built with [Astro](https://astro.build) and React + TypeScript + [MUI](https://mui.com). Static output, no database.
+Built with [Astro](https://astro.build) and React + TypeScript + [MUI](https://mui.com). Pages are static. RSVPs run as a Cloudflare Worker with a D1 database.
 
 ## Run it locally
 
 ```sh
 npm install
+cp .env.example .env && cp .dev.vars.example .dev.vars
+npx wrangler d1 migrations apply ai-meetup-joburg --local
 npm run dev      # http://localhost:4321, drafts included
 npm run build    # production build in dist/
 npm run check    # type-check content and pages
@@ -24,6 +26,7 @@ npm run check    # type-check content and pages
 | `/speakers/` | Speakers and their talks |
 | `/sponsors/` | Sponsors |
 | `/about/` | About the meetup |
+| `/demo/` | Localhost only: local RSVPs, Meetup counts, buttons to run the scheduled jobs, email previews |
 
 ## Structure
 
@@ -52,10 +55,12 @@ Create `src/content/events/YYYY-MM-short-name.md`. The file name becomes the URL
 title: Building Production-Ready AI Agents
 date: 2026-03-10T19:00:00+02:00
 location: Online
+videoUrl: https://meet.google.com/…  # optional, public video link shown on the page and in emails
 summary: One line for cards and search results.
 speakers: [simon-stewart]          # file names in src/content/speakers
 sponsors: [cyberpro-consulting]    # optional, file names in src/content/sponsors
 meetupUrl: https://www.meetup.com/johannesburg-build-automate-with-ai/events/313442544/
+rsvp: site                         # site (default) = RSVP form on the event page, meetup = link to Meetup
 attendees: 39                      # optional
 banner: ../../assets/events/2026-03-production-ready-ai-agents.png   # optional
 recording: https://www.youtube.com/watch?v=VIDEO_ID               # optional, see below
@@ -66,6 +71,37 @@ draft: false                       # true = only visible in `npm run dev`
 ---
 
 The description before the event, or the write-up afterwards.
+```
+
+## RSVPs
+
+Upcoming events with `rsvp: site` show an RSVP form. It posts to `/api/rsvp`, which checks [Turnstile](https://developers.cloudflare.com/turnstile/), stores the RSVP in the D1 table `rsvps` and emails a confirmation through [Resend](https://resend.com). The confirmation has Google Calendar and Apple/Outlook links and a `.ics` attachment; the event page has the same buttons, and every event has a calendar file at `/events/<id>/calendar.ics`.
+
+The "Going" number on an upcoming event is RSVPs on this site plus the last known count on Meetup.
+
+Two scheduled jobs run in the Worker (`src/worker.ts`, crons in `wrangler.jsonc`, times in UTC):
+
+| Cron | Job |
+| --- | --- |
+| `0 6 * * *` (08:00 SAST daily) | Reminder email to everyone who RSVPed for an event in the next 4 days, once per person. RSVPs made in the last 12 hours are skipped. |
+| `0 4 * * 1` (06:00 SAST Mondays) | Reads the going count from each upcoming event's `meetupUrl` into the `meetup_counts` table. If Meetup can't be read, the last count stays and `ORGANISER_EMAILS` (comma-separated, in `wrangler.jsonc`) get an email. |
+
+Try them locally on [`/demo/`](http://localhost:4321/demo/), or call the real handler with `curl "http://localhost:4321/cdn-cgi/handler/scheduled?cron=0+4+*+*+1"`. Without `RESEND_API_KEY`, emails are printed in the terminal instead of sent.
+
+Production setup:
+
+```sh
+npx wrangler d1 migrations apply ai-meetup-joburg --remote
+npx wrangler secret put TURNSTILE_SECRET_KEY
+npx wrangler secret put RESEND_API_KEY
+```
+
+Set `PUBLIC_TURNSTILE_SITE_KEY` as a build variable, and verify the sender domain in `RSVP_FROM_EMAIL` (in `wrangler.jsonc`) in Resend.
+
+See who's coming:
+
+```sh
+npx wrangler d1 execute ai-meetup-joburg --remote --command "SELECT name, email, created_at FROM rsvps WHERE event_id = '2027-01-example-upcoming' ORDER BY created_at"
 ```
 
 An event is "upcoming" when its date is in the future **at build time**. Rebuild the site after each meetup (or on a daily schedule) so it moves to Past events.

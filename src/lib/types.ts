@@ -44,8 +44,18 @@ export interface SponsorRef {
   website: string;
 }
 
+export interface RsvpFormInfo {
+  eventId: string;
+  turnstileSiteKey: string;
+  googleCalendarUrl: string;
+  icsUrl: string;
+}
+
 export interface EventDetail extends EventSummary {
   upcoming: boolean;
+  eventId: string;
+  videoUrl?: string;
+  rsvp?: RsvpFormInfo;
   attendees?: number;
   recording?: string;
   recordingThumbnail?: ImageData;
@@ -78,4 +88,43 @@ export interface SponsorProfile {
   website: string;
   since?: string;
   description: string;
+}
+
+export interface DemoRsvp {
+  id: number;
+  name: string;
+  email: string;
+  createdAt: string;
+  reminderSentAt?: string;
+}
+
+export interface DemoEvent {
+  id: string;
+  href: string;
+  title: string;
+  when: string;
+  rsvp: 'site' | 'meetup';
+  meetupUrl?: string;
+  siteCount: number;
+  meetupCount: number;
+  meetupFetchedAt?: string;
+  meetupError?: string;
+  rsvps: DemoRsvp[];
+}
+
+export interface DemoEmail {
+  label: string;
+  subject: string;
+  html: string;
+}
+
+export interface DemoData {
+  events: DemoEvent[];
+  emails: DemoEmail[];
+  emailMode: string;
+}
+
+export interface DemoJobResult {
+  lines: string[];
+  data: DemoData;
 }

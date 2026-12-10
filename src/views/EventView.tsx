@@ -5,8 +5,10 @@ import Typography from '@mui/material/Typography';
 import EventActions from '../components/EventActions';
 import EventBanner from '../components/EventBanner';
 import FactList from '../components/FactList';
+import GoingCount from '../components/GoingCount';
 import PageLayout from '../components/PageLayout';
 import RecordingPlayer from '../components/RecordingPlayer';
+import RsvpForm from '../components/RsvpForm';
 import ShareButtons from '../components/ShareButtons';
 import SlidesViewer from '../components/SlidesViewer';
 import SpeakerCard from '../components/SpeakerCard';
@@ -24,7 +26,17 @@ function EventView({ event, children }: EventViewProps) {
   const facts = [
     { label: 'Date', value: event.date },
     { label: 'Time', value: event.time },
-    { label: 'Where', value: event.location },
+    {
+      label: 'Where',
+      value: event.videoUrl && event.upcoming ? (
+        <>
+          {event.location}
+          <br />
+          <Link href={event.videoUrl} target="_blank" rel="noopener">Join the video call ↗</Link>
+        </>
+      ) : event.location,
+    },
+    ...(event.upcoming ? [{ label: 'Going', value: <GoingCount eventId={event.eventId} /> }] : []),
     ...(event.attendees ? [{ label: 'Attendees', value: event.attendees }] : []),
   ];
 
@@ -39,6 +51,7 @@ function EventView({ event, children }: EventViewProps) {
             {event.speakers.map((speaker) => (
               <SpeakerCard key={speaker.href} href={speaker.href} name={speaker.name} role={speaker.role} />
             ))}
+            {event.rsvp && <RsvpForm {...event.rsvp} />}
             <EventActions actions={event.actions} />
             <ShareButtons {...event.share} />
             {event.sponsors.length > 0 && (

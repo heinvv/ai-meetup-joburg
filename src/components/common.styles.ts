@@ -14,3 +14,9 @@ export const Prose = styled('div')(({ theme }) => ({
   '& h2, & h3': { ...theme.typography.h3, marginTop: theme.spacing(3) },
   '& ul': { paddingLeft: 22 },
 }));
+
+export const ButtonRow = styled('div')(({ theme }) => ({
+  display: 'flex',
+  flexWrap: 'wrap',
+  gap: theme.spacing(1),
+}));

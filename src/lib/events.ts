@@ -3,6 +3,7 @@ import { getImage } from 'astro:assets';
 import defaultBanner from '../assets/events/default.png';
 import { SITE } from '../site';
 import { toThumbnailUrl } from './media';
+import { googleCalendarUrl, icsPath } from './calendar';
 import { absoluteUrl, shareLinks } from './social';
 import { sortSpeakers } from './speakers';
 import type { EventAction, EventDetail, EventSummary, ImageData, SpeakerProfile, SponsorProfile } from './types';
@@ -10,6 +11,7 @@ import type { EventAction, EventDetail, EventSummary, ImageData, SpeakerProfile,
 export type EventEntry = CollectionEntry<'events'>;
 
 const TZ = 'Africa/Johannesburg';
+const TURNSTILE_SITE_KEY = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '1x00000000000000000000AA';
 
 export async function getEvents(): Promise<EventEntry[]> {
   const events = await getCollection('events', ({ data }) => import.meta.env.DEV || !data.draft);
@@ -45,13 +47,16 @@ export function formatMonth(date: Date): string {
 }
 
 export function formatTime(date: Date): string {
-  return new Intl.DateTimeFormat('en-ZA', {
-    timeZone: TZ, hour: '2-digit', minute: '2-digit', hour12: false,
-  }).format(date);
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: TZ, hour: 'numeric', minute: '2-digit', hour12: true,
+  }).formatToParts(date);
+  const part = (type: Intl.DateTimeFormatPartTypes) => parts.find((p) => p.type === type)?.value ?? '';
+  const minutes = part('minute') === '00' ? '' : `:${part('minute')}`;
+  return `${part('hour')}${minutes}${part('dayPeriod').toLowerCase()} (SAST)`;
 }
 
 export async function toEventSummary(event: EventEntry): Promise<EventSummary> {
-  const { title, summary, date, location, meetupUrl, attendees, recording, slides } = event.data;
+  const { title, summary, date, location, meetupUrl, rsvp, attendees, recording, slides } = event.data;
   const cardMeta = [
     formatMonth(date),
     attendees && `${attendees} attendees`,
@@ -66,7 +71,7 @@ export async function toEventSummary(event: EventEntry): Promise<EventSummary> {
     date: formatDate(date),
     time: formatTime(date),
     location,
-    rsvpUrl: meetupUrl ?? SITE.meetupGroup,
+    rsvpUrl: rsvp === 'site' ? `${eventUrl(event)}#rsvp` : meetupUrl ?? SITE.meetupGroup,
     cardMeta,
     banner: await getBannerImage(event),
   };
@@ -99,12 +104,13 @@ export async function getRecordingThumbnail(recording: string): Promise<ImageDat
 }
 
 export async function toEventDetail(event: EventEntry): Promise<EventDetail> {
-  const { attendees, recording, slides, notes, code, meetupUrl } = event.data;
+  const { attendees, recording, slides, notes, code, meetupUrl, rsvp, videoUrl } = event.data;
   const upcoming = isUpcoming(event);
+  const rsvpOnSite = upcoming && rsvp === 'site';
   const summary = await toEventSummary(event);
 
   const actions: EventAction[] = [
-    upcoming && { label: 'RSVP on Meetup', href: summary.rsvpUrl, primary: true },
+    upcoming && !rsvpOnSite && { label: 'RSVP on Meetup', href: summary.rsvpUrl, primary: true },
     recording && { label: '▶ Watch the recording', href: recording, primary: true },
     slides && { label: 'Slides', href: slides },
     notes && { label: 'Meeting notes', href: notes },
@@ -128,6 +134,11 @@ export async function toEventDetail(event: EventEntry): Promise<EventDetail> {
   return {
     ...summary,
     upcoming,
+    eventId: event.id,
+    videoUrl,
+    rsvp: rsvpOnSite
+      ? { eventId: event.id, turnstileSiteKey: TURNSTILE_SITE_KEY, googleCalendarUrl: googleCalendarUrl(event), icsUrl: icsPath(event) }
+      : undefined,
     attendees,
     recording,
     recordingThumbnail: recording ? await getRecordingThumbnail(recording) : undefined,

@@ -1,6 +1,6 @@
 import type { APIRoute, GetStaticPaths } from 'astro';
 import { getEvents, type EventEntry } from '../../../lib/events';
-import { renderShareImage } from '../../../lib/seo';
+import { renderShareImage } from '../../../lib/shareImage';
 
 export const getStaticPaths = (async () => {
   const events = await getEvents();

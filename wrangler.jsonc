@@ -1,8 +1,22 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "ai-meetup-joburg",
+  "main": "./src/worker.ts",
   "compatibility_date": "2026-12-09",
-  "assets": {
-    "directory": "./dist"
+  "observability": { "enabled": true },
+  "triggers": {
+    "crons": ["0 6 * * *", "0 4 * * 1"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ai-meetup-joburg",
+      "database_id": "b7845e75-6ed6-4951-ac35-931acda56932",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "RSVP_FROM_EMAIL": "AI Meetup Joburg <rsvp@aimeetup.joburg>",
+    "ORGANISER_EMAILS": ""
   }
 }

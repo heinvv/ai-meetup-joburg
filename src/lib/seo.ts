@@ -1,6 +1,4 @@
 import { getEntries } from 'astro:content';
-import sharp from 'sharp';
-import defaultBanner from '../assets/events/default.png';
 import { SITE } from '../site';
 import { absoluteUrl } from './social';
 import { eventUrl, formatDate, formatTime, getEvents, getSpeakerProfiles, getSponsorProfiles, isUpcoming, type EventEntry } from './events';
@@ -20,7 +18,7 @@ export interface SeoImage {
   alt: string;
 }
 
-const SHARE_IMAGE_SIZE = { width: 1200, height: 630 };
+export const SHARE_IMAGE_SIZE = { width: 1200, height: 630 };
 
 export function getShareImage(event?: EventEntry): SeoImage {
   return {
@@ -28,21 +26,6 @@ export function getShareImage(event?: EventEntry): SeoImage {
     ...SHARE_IMAGE_SIZE,
     alt: event ? `${event.data.title} banner` : SITE.name,
   };
-}
-
-type LocalImage = ImageMetadata & { fsPath?: string };
-
-function sourceFile(image: LocalImage): string {
-  if (!image.fsPath) throw new Error(`No source file for image ${image.src}`);
-  return image.fsPath;
-}
-
-export async function renderShareImage(event?: EventEntry): Promise<Response> {
-  const png = await sharp(sourceFile(event?.data.banner ?? defaultBanner))
-    .resize({ ...SHARE_IMAGE_SIZE, fit: 'cover', kernel: 'lanczos3' })
-    .png()
-    .toBuffer();
-  return new Response(new Uint8Array(png), { headers: { 'Content-Type': 'image/png' } });
 }
 
 export function organizationJsonLd(): JsonLd {
@@ -166,7 +149,7 @@ async function eventSection(event: EventEntry): Promise<string[]> {
 
   const facts = [
     `Page: ${absoluteUrl(eventUrl(event))}`,
-    `Date: ${formatDate(date)}, ${formatTime(date)} (Africa/Johannesburg)`,
+    `Date: ${formatDate(date)}, ${formatTime(date)}`,
     `Location: ${location}`,
     speakers.length && `Speakers: ${speakers.map((s) => s.data.name).join(', ')}`,
     sponsors.length && `Sponsors: ${sponsors.map((s) => s.data.name).join(', ')}`,
