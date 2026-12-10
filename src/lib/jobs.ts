@@ -1,3 +1,4 @@
+import { organiserEmails } from './contact';
 import { eventEmail, sendEmail, type EmailSettings } from './email';
 import { getUpcomingEvents } from './events';
 
@@ -105,7 +106,7 @@ export async function syncMeetupCounts(env: JobEnv): Promise<JobReport> {
     }
   }
 
-  const organisers = (env.ORGANISER_EMAILS ?? '').split(',').map((email) => email.trim()).filter(Boolean);
+  const organisers = organiserEmails(env.ORGANISER_EMAILS);
   if (failures.length > 0 && organisers.length > 0) {
     const text = ['The weekly Meetup count could not be read for:', '', ...failures].join('\n');
     await sendEmail(emailSettings(env), {

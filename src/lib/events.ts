@@ -5,13 +5,13 @@ import { SITE } from '../site';
 import { toThumbnailUrl } from './media';
 import { googleCalendarUrl, icsPath } from './calendar';
 import { absoluteUrl, shareLinks } from './social';
+import { TURNSTILE_SITE_KEY } from './turnstile';
 import { sortSpeakers } from './speakers';
 import type { EventAction, EventDetail, EventSummary, ImageData, SpeakerProfile, SponsorProfile } from './types';
 
 export type EventEntry = CollectionEntry<'events'>;
 
 const TZ = 'Africa/Johannesburg';
-const TURNSTILE_SITE_KEY = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '1x00000000000000000000AA';
 
 export async function getEvents(): Promise<EventEntry[]> {
   const events = await getCollection('events', ({ data }) => import.meta.env.DEV || !data.draft);
@@ -104,7 +104,7 @@ export async function getRecordingThumbnail(recording: string): Promise<ImageDat
 }
 
 export async function toEventDetail(event: EventEntry): Promise<EventDetail> {
-  const { attendees, recording, slides, notes, code, meetupUrl, rsvp, videoUrl } = event.data;
+  const { attendees, recording, slides, notes, code, rsvp, videoUrl } = event.data;
   const upcoming = isUpcoming(event);
   const rsvpOnSite = upcoming && rsvp === 'site';
   const summary = await toEventSummary(event);
@@ -115,7 +115,6 @@ export async function toEventDetail(event: EventEntry): Promise<EventDetail> {
     slides && { label: 'Slides', href: slides },
     notes && { label: 'Meeting notes', href: notes },
     code && { label: 'Demo code', href: code },
-    !upcoming && meetupUrl && { label: 'Event page on Meetup ↗', href: meetupUrl },
   ].filter((a): a is EventAction => Boolean(a));
 
   const speakers = (await getEntries(event.data.speakers)).map((s) => ({

@@ -20,3 +20,7 @@ export const ButtonRow = styled('div')(({ theme }) => ({
   flexWrap: 'wrap',
   gap: theme.spacing(1),
 }));
+
+export const TurnstileSlot = styled('div')({
+  minHeight: 65,
+});

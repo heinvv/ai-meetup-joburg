@@ -1,7 +1,8 @@
 import type { APIRoute } from 'astro';
 import { env } from 'cloudflare:workers';
 import { eventEmail, sendEmail } from '../../lib/email';
-import { createRsvp, getRsvpEvent, parseRsvpInput, verifyTurnstile } from '../../lib/rsvp';
+import { createRsvp, getRsvpEvent, parseRsvpInput } from '../../lib/rsvp';
+import { verifyTurnstile } from '../../lib/turnstile';
 
 export const prerender = false;
 

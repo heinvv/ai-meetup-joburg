@@ -1,4 +1,5 @@
 import { styled } from '@mui/material/styles';
+import Card from '@mui/material/Card';
 import { brand } from '../components/theme';
 
 export const Cta = styled('section')(({ theme }) => ({
@@ -15,3 +16,12 @@ export const Cta = styled('section')(({ theme }) => ({
   '&& h2': { color: '#fff' },
   '&& p': { color: brand.lavender },
 }));
+
+export const WaysToHelp = styled('section')(({ theme }) => ({
+  marginTop: theme.spacing(7),
+}));
+
+export const OfferCard = styled(Card)({
+  height: '100%',
+  '& > .MuiCardActionArea-root': { height: '100%', alignItems: 'flex-start' },
+});

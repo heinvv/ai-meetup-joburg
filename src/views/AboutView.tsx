@@ -4,8 +4,9 @@ import Stack from '@mui/material/Stack';
 import FactList from '../components/FactList';
 import PageHeader from '../components/PageHeader';
 import PageLayout from '../components/PageLayout';
-import { Prose } from '../components/common.styles';
+import { ButtonRow, Prose } from '../components/common.styles';
 import { withTheme } from '../components/theme';
+import { contactUrl } from '../lib/contactOptions';
 import { SITE } from '../site';
 
 function AboutView() {
@@ -40,9 +41,10 @@ function AboutView() {
                 { label: 'Organisers', value: 'Hein, Batsirai M. and Tevin' },
               ]}
             />
-            <div>
-              <Button variant="contained" color="secondary" href={SITE.meetupGroup}>Join on Meetup</Button>
-            </div>
+            <ButtonRow>
+              <Button variant="contained" color="secondary" href={contactUrl()}>Get in touch</Button>
+              <Button variant="outlined" href={contactUrl('sponsor')}>Sponsor a meetup</Button>
+            </ButtonRow>
           </Stack>
         </Grid>
       </Grid>

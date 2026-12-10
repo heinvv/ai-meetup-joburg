@@ -12,12 +12,13 @@ export interface EmailMessage {
   subject: string;
   text: string;
   html: string;
+  replyTo?: string;
   attachments?: { filename: string; content: string }[];
 }
 
 export type EventEmailKind = 'confirmation' | 'reminder';
 
-function escapeHtml(value: string): string {
+export function escapeHtml(value: string): string {
   return value.replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
 }
 
@@ -95,7 +96,15 @@ export async function sendEmail(settings: EmailSettings, message: EmailMessage):
     const response = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: `Bearer ${settings.apiKey}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ from: settings.from, ...message }),
+      body: JSON.stringify({
+        from: settings.from,
+        to: message.to,
+        subject: message.subject,
+        text: message.text,
+        html: message.html,
+        reply_to: message.replyTo,
+        attachments: message.attachments,
+      }),
     });
     if (!response.ok) console.error(`Resend failed with ${response.status}: ${await response.text()}`);
     return response.ok;

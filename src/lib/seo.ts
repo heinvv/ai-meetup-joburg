@@ -56,7 +56,7 @@ export function websiteJsonLd(): JsonLd {
 }
 
 export async function eventJsonLd(event: EventEntry): Promise<JsonLd> {
-  const { title, summary, date, location, meetupUrl, recording, slides } = event.data;
+  const { title, summary, date, location, videoUrl, recording, slides } = event.data;
   const online = location.toLowerCase() === 'online';
   const speakers = await getEntries(event.data.speakers);
   const sponsors = await getEntries(event.data.sponsors);
@@ -75,7 +75,7 @@ export async function eventJsonLd(event: EventEntry): Promise<JsonLd> {
       ? 'https://schema.org/OnlineEventAttendanceMode'
       : 'https://schema.org/OfflineEventAttendanceMode',
     location: online
-      ? { '@type': 'VirtualLocation', url: meetupUrl ?? SITE.meetupGroup }
+      ? { '@type': 'VirtualLocation', url: videoUrl ?? absoluteUrl(eventUrl(event)) }
       : { '@type': 'Place', name: location, address: location },
     organizer: { '@id': `${SITE.url}/#organization`, '@type': 'Organization', name: SITE.name, url: `${SITE.url}/` },
     performer: speakers.map((s) => withoutEmpty({
@@ -106,7 +106,8 @@ function intro(): string[] {
     '',
     `${SITE.name} is a community meetup based in Johannesburg, South Africa, with ${SITE.members} members on Meetup. Sessions are held in the evening, South African time (UTC+2), and cover practical AI engineering. Past sessions have write-ups, recordings and slides on this site.`,
     '',
-    `- Join or RSVP: ${SITE.meetupGroup}`,
+    `- RSVP: on each upcoming event's page, ${absoluteUrl('/events/')}`,
+    `- Sponsoring, speaking or other questions: ${absoluteUrl('/contact/')}`,
     `- Website source: ${SITE.github}`,
   ];
 }
@@ -126,10 +127,11 @@ export async function llmsTxt(): Promise<string> {
     `- [Speakers](${absoluteUrl('/speakers/')}): people who have spoken at the meetup and their talks.`,
     `- [Sponsors](${absoluteUrl('/sponsors/')}): companies that support the meetup.`,
     `- [About](${absoluteUrl('/about/')}): what the meetup is and how to get involved.`,
+    `- [Contact](${absoluteUrl('/contact/')}): sponsoring, speaking or anything else.`,
     '',
     '## Upcoming events',
     '',
-    ...(upcoming.length ? upcoming.map(eventLine) : ['- The next meetup is being planned. Follow the Meetup group for announcements.']),
+    ...(upcoming.length ? upcoming.map(eventLine) : [`- The next meetup is being planned. New events are announced on ${absoluteUrl('/events/')}.`]),
     '',
     '## Past events',
     '',
@@ -143,7 +145,7 @@ export async function llmsTxt(): Promise<string> {
 }
 
 async function eventSection(event: EventEntry): Promise<string[]> {
-  const { title, date, location, meetupUrl, attendees, recording, slides, notes, code } = event.data;
+  const { title, date, location, attendees, recording, slides, notes, code } = event.data;
   const speakers = await getEntries(event.data.speakers);
   const sponsors = await getEntries(event.data.sponsors);
 
@@ -154,7 +156,6 @@ async function eventSection(event: EventEntry): Promise<string[]> {
     speakers.length && `Speakers: ${speakers.map((s) => s.data.name).join(', ')}`,
     sponsors.length && `Sponsors: ${sponsors.map((s) => s.data.name).join(', ')}`,
     attendees && `Attendees: ${attendees}`,
-    meetupUrl && `Meetup: ${meetupUrl}`,
     recording && `Recording: ${recording}`,
     slides && `Slides: ${absoluteUrl(slides)}`,
     notes && `Notes: ${notes}`,

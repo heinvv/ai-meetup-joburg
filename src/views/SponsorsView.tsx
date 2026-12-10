@@ -9,8 +9,10 @@ import PageHeader from '../components/PageHeader';
 import PageLayout from '../components/PageLayout';
 import { withTheme } from '../components/theme';
 import type { SponsorProfile } from '../lib/types';
+import { SPONSOR_OFFERS, contactUrl } from '../lib/contactOptions';
 import { SITE } from '../site';
-import { Cta } from './SponsorsView.styles';
+import { SectionHead } from '../components/common.styles';
+import { Cta, OfferCard, WaysToHelp } from './SponsorsView.styles';
 
 function SponsorsView({ sponsors }: { sponsors: SponsorProfile[] }) {
   return (
@@ -37,12 +39,34 @@ function SponsorsView({ sponsors }: { sponsors: SponsorProfile[] }) {
         ))}
       </Grid>
 
+      <WaysToHelp aria-labelledby="ways-heading">
+        <SectionHead>
+          <Typography id="ways-heading" variant="h2">Ways to help</Typography>
+        </SectionHead>
+        <Grid container spacing={2.5}>
+          {SPONSOR_OFFERS.map((offer) => (
+            <Grid key={offer.id} size={{ xs: 12, sm: 6, md: 4 }}>
+              <OfferCard>
+                <CardActionArea href={contactUrl('sponsor', offer.id)}>
+                  <CardContent>
+                    <Stack spacing={1}>
+                      <Typography variant="h4" component="h3">{offer.label}</Typography>
+                      <Typography variant="body2">{offer.description}</Typography>
+                    </Stack>
+                  </CardContent>
+                </CardActionArea>
+              </OfferCard>
+            </Grid>
+          ))}
+        </Grid>
+      </WaysToHelp>
+
       <Cta>
         <Stack spacing={1}>
-          <Typography variant="h2">Sponsor a meetup</Typography>
+          <Typography variant="h2">Back the next meetup</Typography>
           <Typography variant="body1">Reach {SITE.members} developers and builders in Johannesburg who work with AI every day.</Typography>
         </Stack>
-        <Button variant="contained" color="secondary" href={SITE.meetupGroup}>Get in touch</Button>
+        <Button variant="contained" color="secondary" href={contactUrl('sponsor')}>Become a sponsor</Button>
       </Cta>
     </PageLayout>
   );

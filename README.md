@@ -26,6 +26,7 @@ npm run check    # type-check content and pages
 | `/speakers/` | Speakers and their talks |
 | `/sponsors/` | Sponsors |
 | `/about/` | About the meetup |
+| `/contact/` | Contact form for sponsoring, speaking or anything else. `?topic=sponsor&offer=speaker` pre-fills it |
 | `/demo/` | Localhost only: local RSVPs, Meetup counts, buttons to run the scheduled jobs, email previews |
 
 ## Structure
@@ -76,6 +77,8 @@ The description before the event, or the write-up afterwards.
 ## RSVPs
 
 Upcoming events with `rsvp: site` show an RSVP form. It posts to `/api/rsvp`, which checks [Turnstile](https://developers.cloudflare.com/turnstile/), stores the RSVP in the D1 table `rsvps` and emails a confirmation through [Resend](https://resend.com). The confirmation has Google Calendar and Apple/Outlook links and a `.ics` attachment; the event page has the same buttons, and every event has a calendar file at `/events/<id>/calendar.ics`.
+
+The contact form posts to `/api/contact`. It checks Turnstile, stores the message in `contact_messages`, emails it to `ORGANISER_EMAILS` (replying goes straight to the sender) and sends the sender a copy. Every link that used to go to Meetup now goes here; only the footer still links to Meetup.
 
 The "Going" number on an upcoming event is RSVPs on this site plus the last known count on Meetup.
 

@@ -13,6 +13,7 @@ import FactList from '../components/FactList';
 import PageHeader from '../components/PageHeader';
 import PageLayout from '../components/PageLayout';
 import RecordingPlayer from '../components/RecordingPlayer';
+import ContactForm from '../components/ContactForm';
 import RsvpForm from '../components/RsvpForm';
 import ShareButtons from '../components/ShareButtons';
 import SlidesViewer from '../components/SlidesViewer';
@@ -139,7 +140,7 @@ function DesignSystemView({ sampleBanner }: { sampleBanner: ImageData }) {
         <section>
           <Typography variant="h2" gutterBottom>Buttons</Typography>
           <Grid container spacing={2}>
-            <Grid size="auto"><Button variant="contained" color="secondary">RSVP on Meetup</Button></Grid>
+            <Grid size="auto"><Button variant="contained" color="secondary">RSVP</Button></Grid>
             <Grid size="auto"><Button variant="contained">Primary</Button></Grid>
             <Grid size="auto"><Button variant="outlined">Outlined</Button></Grid>
             <Grid size="auto"><Button variant="outlined" size="small">RSVP</Button></Grid>
@@ -244,6 +245,12 @@ function DesignSystemView({ sampleBanner }: { sampleBanner: ImageData }) {
                 <Stack spacing={1.5}>
                   <Typography variant="label">RsvpForm</Typography>
                   <RsvpForm eventId="example" turnstileSiteKey="1x00000000000000000000AA" googleCalendarUrl="#google" icsUrl="#ics" />
+                </Stack>
+              </Grid>
+              <Grid size={{ xs: 12, md: 8 }}>
+                <Stack spacing={1.5}>
+                  <Typography variant="label">ContactForm</Typography>
+                  <ContactForm turnstileSiteKey="1x00000000000000000000AA" />
                 </Stack>
               </Grid>
             </Grid>
