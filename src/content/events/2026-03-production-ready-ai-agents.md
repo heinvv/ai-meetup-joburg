@@ -45,4 +45,4 @@ Good fits are chatbot backends that go deeper than Q&A, such as Teams or Slack b
 
 ### Thanks to our sponsor
 
-Thanks to **CyberPro Consulting** for sponsoring the session. Five attendees each won a month of Claude Pro.
+Thanks to [**CyberPro Consulting**](https://cyberproconsulting.co.za) for sponsoring the session. Five attendees each won a month of Claude Pro.
