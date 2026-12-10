@@ -1,6 +1,7 @@
 export const CONTACT_TOPICS = [
   { id: 'sponsor', label: 'Sponsorship' },
   { id: 'speaking', label: 'Speaking' },
+  { id: 'volunteer', label: 'Volunteering' },
   { id: 'other', label: 'Something else' },
 ] as const;
 

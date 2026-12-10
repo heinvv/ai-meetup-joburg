@@ -64,6 +64,7 @@ export const theme = createTheme({
     h2: { fontFamily: displayFont, color: brand.navy, fontWeight: 800, fontSize: 28, lineHeight: 1.15 },
     h3: { fontFamily: displayFont, color: brand.navy, fontWeight: 700, fontSize: 22, lineHeight: 1.25 },
     h4: { fontFamily: displayFont, color: brand.navy, fontWeight: 700, fontSize: 18, lineHeight: 1.3 },
+    h5: { fontFamily: displayFont, color: brand.navy, fontWeight: 700, fontSize: 15, lineHeight: 1.4 },
     lead: { fontFamily: bodyFont, fontSize: 18, lineHeight: 1.6, color: brand.textSoft, maxWidth: 640 },
     body1: { fontSize: 17, lineHeight: 1.7, color: brand.textBody },
     body2: { fontSize: 15, lineHeight: 1.6, color: brand.textSoft },

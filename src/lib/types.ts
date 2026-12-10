@@ -56,10 +56,11 @@ export interface EventDetail extends EventSummary {
   eventId: string;
   videoUrl?: string;
   rsvp?: RsvpFormInfo;
-  attendees?: number;
+  rsvps?: number;
   recording?: string;
   recordingThumbnail?: ImageData;
   slides?: string;
+  slidesThumbnail?: ImageData;
   actions: EventAction[];
   speakers: SpeakerRef[];
   sponsors: SponsorRef[];
@@ -75,6 +76,8 @@ export interface Talk {
 export interface SpeakerProfile {
   id: string;
   name: string;
+  initials: string;
+  photo?: ImageData;
   role?: string;
   bio: string;
   linkedin?: string;

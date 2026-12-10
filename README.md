@@ -22,7 +22,7 @@ npm run check    # type-check content and pages
 | `/` | Next event, other upcoming events, latest past events |
 | `/events/` | All upcoming events |
 | `/past/` | All past events |
-| `/events/<id>/` | Event detail: recording, slides and write-up, with event facts on the side |
+| `/events/<id>/` | Event detail: recording, slides and recap, with event facts on the side |
 | `/speakers/` | Speakers and their talks |
 | `/sponsors/` | Sponsors |
 | `/about/` | About the meetup |
@@ -71,7 +71,7 @@ code: https://github.com/…                                           # optiona
 draft: false                       # true = only visible in `npm run dev`
 ---
 
-The description before the event, or the write-up afterwards.
+The description before the event, or the recap afterwards.
 ```
 
 ## RSVPs

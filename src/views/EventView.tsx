@@ -15,6 +15,7 @@ import SlidesViewer from '../components/SlidesViewer';
 import SpeakerCard from '../components/SpeakerCard';
 import { Prose } from '../components/common.styles';
 import { withTheme } from '../components/theme';
+import { linkTarget } from '../lib/media';
 import type { EventDetail } from '../lib/types';
 import { Detail, Main, Side } from './EventView.styles';
 
@@ -38,7 +39,7 @@ function EventView({ event, children }: EventViewProps) {
       ) : event.location,
     },
     ...(event.upcoming ? [{ label: 'Going', value: <GoingCount eventId={event.eventId} /> }] : []),
-    ...(event.attendees ? [{ label: 'Attendees', value: event.attendees }] : []),
+    ...(event.rsvps && !event.upcoming ? [{ label: 'RSVPs', value: event.rsvps }] : []),
   ];
 
   return (
@@ -57,11 +58,11 @@ function EventView({ event, children }: EventViewProps) {
             <ShareButtons {...event.share} />
             {event.sponsors.length > 0 && (
               <Typography variant="meta" component="p">
-                Sponsored by{' '}
+                Thanks to our {event.sponsors.length > 1 ? 'sponsors' : 'sponsor'}{' '}
                 {event.sponsors.map((sponsor, i) => (
                   <Fragment key={sponsor.website}>
                     {i > 0 && ', '}
-                    <Link href={sponsor.website}>{sponsor.name}</Link>
+                    <Link href={sponsor.website} {...linkTarget(sponsor.website)}>{sponsor.name}</Link>
                   </Fragment>
                 ))}
               </Typography>
@@ -72,14 +73,14 @@ function EventView({ event, children }: EventViewProps) {
         <Main>
           <Stack spacing={5}>
             {event.recording && <RecordingPlayer url={event.recording} title={event.title} thumbnail={event.recordingThumbnail} />}
-            {event.slides && <SlidesViewer src={event.slides} title={event.title} />}
-            <section aria-labelledby="writeup-heading">
-              <Typography id="writeup-heading" variant="h3" component="h2" gutterBottom>
-                {event.upcoming ? 'About this event' : 'Write-up'}
+            <section aria-labelledby="covered-heading">
+              <Typography id="covered-heading" variant="h3" component="h2" gutterBottom>
+                {event.upcoming ? 'About this event' : 'What we covered'}
               </Typography>
               <Prose>{children}</Prose>
             </section>
             {event.rsvp && <RsvpForm id="rsvp" {...event.rsvp} />}
+            {event.slides && <SlidesViewer src={event.slides} title={event.title} thumbnail={event.slidesThumbnail} />}
           </Stack>
         </Main>
       </Detail>

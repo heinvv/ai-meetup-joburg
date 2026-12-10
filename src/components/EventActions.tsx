@@ -1,6 +1,7 @@
 import Stack from '@mui/material/Stack';
 import type { EventAction } from '../lib/types';
 import { ActionButton } from './common.styles';
+import { linkTarget } from '../lib/media';
 
 export default function EventActions({ actions }: { actions: EventAction[] }) {
   return (
@@ -9,6 +10,7 @@ export default function EventActions({ actions }: { actions: EventAction[] }) {
         <ActionButton
           key={href}
           href={href}
+          {...linkTarget(href)}
           variant={primary ? 'contained' : 'outlined'}
           color={primary ? 'secondary' : 'primary'}
         >

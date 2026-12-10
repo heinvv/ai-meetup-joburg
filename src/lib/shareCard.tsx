@@ -1,0 +1,173 @@
+import type { CSSProperties, ReactNode } from 'react';
+
+export type ShareFormat = 'landscape' | 'square' | 'story';
+
+export const SHARE_SIZES: Record<ShareFormat, { width: number; height: number }> = {
+  landscape: { width: 1200, height: 630 },
+  square: { width: 1080, height: 1080 },
+  story: { width: 1080, height: 1920 },
+};
+
+export interface ShareCardSpeaker {
+  name: string;
+  role?: string;
+  initials: string;
+  photo?: string;
+}
+
+export interface ShareCardData {
+  eyebrow: string;
+  title: string;
+  date: string;
+  timeAndVenue: string;
+  speakers: ShareCardSpeaker[];
+  logo: string;
+  logoMark: string;
+}
+
+const colors = {
+  navy: '#0d002b',
+  gold: '#e0a12e',
+  lavender: '#c9c2ff',
+  dots: '#3a2e80',
+  white: '#ffffff',
+};
+
+const display = 'Montserrat';
+const body = 'Inter';
+
+function titleSize(title: string, sizes: [number, number, number]): number {
+  if (title.length > 70) return sizes[0];
+  if (title.length > 45) return sizes[1];
+  return sizes[2];
+}
+
+function Portrait({ speaker, size }: { speaker: ShareCardSpeaker; size: number }) {
+  const frame: CSSProperties = {
+    width: size,
+    height: size,
+    borderRadius: size,
+    border: `${Math.round(size / 40)}px solid ${colors.gold}`,
+    display: 'flex',
+    flexShrink: 0,
+  };
+  if (speaker.photo) return <img src={speaker.photo} width={size} height={size} style={{ ...frame, objectFit: 'cover' }} />;
+  return (
+    <div style={{ ...frame, alignItems: 'center', justifyContent: 'center', background: colors.dots, color: colors.gold, fontFamily: display, fontWeight: 800, fontSize: Math.round(size * 0.34) }}>
+      {speaker.initials}
+    </div>
+  );
+}
+
+function Portraits({ speakers, size, gap, logoMark }: { speakers: ShareCardSpeaker[]; size: number; gap: number; logoMark: string }) {
+  if (speakers.length === 0) return <img src={logoMark} width={size} height={size} style={{ borderRadius: size / 8 }} />;
+  const each = speakers.length === 1 ? size : Math.round((size * 1.3 - gap) / Math.min(speakers.length, 3));
+  return (
+    <div style={{ display: 'flex', gap }}>
+      {speakers.slice(0, 3).map((speaker) => <Portrait key={speaker.name} speaker={speaker} size={each} />)}
+    </div>
+  );
+}
+
+function SpeakerNames({ speakers, nameSize, roleSize, align }: { speakers: ShareCardSpeaker[]; nameSize: number; roleSize: number; align: 'center' | 'flex-start' }) {
+  const showRoles = speakers.length === 1;
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: align, gap: 6, textAlign: align === 'center' ? 'center' : 'left' }}>
+      {speakers.map((speaker) => (
+        <div key={speaker.name} style={{ display: 'flex', flexDirection: 'column', alignItems: align, gap: 6 }}>
+          <div style={{ fontFamily: display, fontWeight: 700, fontSize: nameSize, color: colors.white }}>{speaker.name}</div>
+          {showRoles && speaker.role && <div style={{ fontSize: roleSize, lineHeight: 1.4, color: colors.lavender }}>{speaker.role}</div>}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function Eyebrow({ children, size }: { children: ReactNode; size: number }) {
+  return <div style={{ fontSize: size, fontWeight: 600, letterSpacing: size * 0.14, textTransform: 'uppercase', color: colors.gold }}>{children}</div>;
+}
+
+function Title({ children, size, align = 'left' }: { children: string; size: number; align?: 'left' | 'center' }) {
+  return <div style={{ fontFamily: display, fontWeight: 800, fontSize: size, lineHeight: 1.08, letterSpacing: -size * 0.02, color: colors.white, textAlign: align }}>{children}</div>;
+}
+
+function When({ data, dateSize, detailSize, align }: { data: ShareCardData; dateSize: number; detailSize: number; align: 'center' | 'flex-start' }) {
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: align, gap: 6 }}>
+      <div style={{ fontSize: dateSize, fontWeight: 600, color: colors.white }}>{data.date}</div>
+      <div style={{ fontSize: detailSize, color: colors.lavender }}>{data.timeAndVenue}</div>
+    </div>
+  );
+}
+
+const canvas = (format: ShareFormat, padding: string): CSSProperties => ({
+  ...SHARE_SIZES[format],
+  boxSizing: 'border-box',
+  padding,
+  display: 'flex',
+  background: colors.navy,
+  fontFamily: body,
+});
+
+function Landscape({ data }: { data: ShareCardData }) {
+  return (
+    <div style={{ ...canvas('landscape', '64px'), gap: 56 }}>
+      <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+          <Eyebrow size={18}>{data.eyebrow}</Eyebrow>
+          <Title size={titleSize(data.title, [46, 50, 56])}>{data.title}</Title>
+        </div>
+        <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 24 }}>
+          <When data={data} dateSize={24} detailSize={20} align="flex-start" />
+          <img src={data.logo} height={52} width={166} />
+        </div>
+      </div>
+      <div style={{ width: 340, flexShrink: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 44 }}>
+        <Portraits speakers={data.speakers} size={240} gap={16} logoMark={data.logoMark} />
+        <SpeakerNames speakers={data.speakers} nameSize={28} roleSize={18} align="center" />
+      </div>
+    </div>
+  );
+}
+
+function Square({ data }: { data: ShareCardData }) {
+  return (
+    <div style={{ ...canvas('square', '80px'), flexDirection: 'column', justifyContent: 'space-between' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+        <Eyebrow size={22}>{data.eyebrow}</Eyebrow>
+        <Title size={titleSize(data.title, [58, 64, 72])}>{data.title}</Title>
+      </div>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 40 }}>
+        <Portraits speakers={data.speakers} size={220} gap={16} logoMark={data.logoMark} />
+        <SpeakerNames speakers={data.speakers} nameSize={34} roleSize={22} align="flex-start" />
+      </div>
+      <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 24 }}>
+        <When data={data} dateSize={30} detailSize={24} align="flex-start" />
+        <img src={data.logo} height={64} width={204} />
+      </div>
+    </div>
+  );
+}
+
+function Story({ data }: { data: ShareCardData }) {
+  return (
+    <div style={{ ...canvas('story', '140px 96px'), flexDirection: 'column', alignItems: 'center', justifyContent: 'space-between' }}>
+      <img src={data.logo} height={80} width={255} />
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 28 }}>
+        <Eyebrow size={28}>{data.eyebrow}</Eyebrow>
+        <Title size={titleSize(data.title, [72, 80, 92])} align="center">{data.title}</Title>
+      </div>
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 40 }}>
+        <Portraits speakers={data.speakers} size={360} gap={24} logoMark={data.logoMark} />
+        <SpeakerNames speakers={data.speakers} nameSize={44} roleSize={28} align="center" />
+      </div>
+      <When data={data} dateSize={40} detailSize={32} align="center" />
+    </div>
+  );
+}
+
+export function ShareCard({ data, format }: { data: ShareCardData; format: ShareFormat }) {
+  if (format === 'square') return <Square data={data} />;
+  if (format === 'story') return <Story data={data} />;
+  return <Landscape data={data} />;
+}

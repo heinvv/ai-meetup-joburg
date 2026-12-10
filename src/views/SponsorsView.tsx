@@ -1,10 +1,10 @@
-import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
 import CardActionArea from '@mui/material/CardActionArea';
 import CardContent from '@mui/material/CardContent';
 import Grid from '@mui/material/Grid';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
+import CtaBanner from '../components/CtaBanner';
 import PageHeader from '../components/PageHeader';
 import PageLayout from '../components/PageLayout';
 import { withTheme } from '../components/theme';
@@ -12,7 +12,8 @@ import type { SponsorProfile } from '../lib/types';
 import { SPONSOR_OFFERS, contactUrl } from '../lib/contactOptions';
 import { SITE } from '../site';
 import { SectionHead } from '../components/common.styles';
-import { Cta, OfferCard, WaysToHelp } from './SponsorsView.styles';
+import { OfferCard, WaysToHelp } from './SponsorsView.styles';
+import { linkTarget } from '../lib/media';
 
 function SponsorsView({ sponsors }: { sponsors: SponsorProfile[] }) {
   return (
@@ -25,7 +26,7 @@ function SponsorsView({ sponsors }: { sponsors: SponsorProfile[] }) {
         {sponsors.map((sponsor) => (
           <Grid key={sponsor.website} size={{ xs: 12, sm: 6, md: 4 }}>
             <Card>
-              <CardActionArea href={sponsor.website}>
+              <CardActionArea href={sponsor.website} {...linkTarget(sponsor.website)}>
                 <CardContent>
                   <Stack spacing={1.75}>
                     <Typography variant="meta">{sponsor.since ? `Sponsor since ${sponsor.since}` : 'Sponsor'}</Typography>
@@ -61,13 +62,12 @@ function SponsorsView({ sponsors }: { sponsors: SponsorProfile[] }) {
         </Grid>
       </WaysToHelp>
 
-      <Cta>
-        <Stack spacing={1}>
-          <Typography variant="h2">Back the next meetup</Typography>
-          <Typography variant="body1">Reach {SITE.members} developers and builders in Johannesburg who work with AI every day.</Typography>
-        </Stack>
-        <Button variant="contained" color="secondary" href={contactUrl('sponsor')}>Become a sponsor</Button>
-      </Cta>
+      <CtaBanner
+        title="Back the next meetup"
+        body={`Reach ${SITE.members} developers and builders in Johannesburg who work with AI every day.`}
+        actionLabel="Become a sponsor"
+        actionHref={contactUrl('sponsor')}
+      />
     </PageLayout>
   );
 }

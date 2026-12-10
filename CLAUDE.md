@@ -8,7 +8,7 @@ Astro site for aimeetup.joburg. All UI is React + TypeScript + MUI. Astro only h
 - `src/layouts/BaseLayout.astro`: `<html>`, `<head>`, meta tags and font imports only.
 - `src/views/*View.tsx`: one React view per page, wrapped in `PageLayout` (header, nav, footer) and exported with `withTheme`.
 - `src/components/*.tsx`: shared React components used by the views.
-- `src/lib`: content loading and mapping to view props (`events.ts`), prop types (`types.ts`), link handling (`media.ts`), share buttons (`social.ts`), SEO and LLM output (`seo.ts`: share images, JSON-LD, `llms.txt`).
+- `src/lib`: content loading and mapping to view props (`events.ts`), prop types (`types.ts`), link handling (`media.ts`), share buttons (`social.ts`), SEO and LLM output (`seo.ts`: JSON-LD, `llms.txt`), generated event share images (`shareImage.ts` renders `shareCard.tsx` with satori at 1200×630, 1080×1080 and 1080×1920). `shareCard.tsx` is satori markup, so it uses inline styles and is the one exception to the styling rules below.
 - There is no global CSS. Base styles come from MUI `CssBaseline` and the theme.
 
 ## Code conventions
@@ -32,9 +32,12 @@ Astro site for aimeetup.joburg. All UI is React + TypeScript + MUI. Astro only h
 ## Content
 
 - Events, speakers and sponsors are Markdown files in `src/content/`, with the schema in `src/content.config.ts`.
+- Speaker photos go in `src/assets/speakers/` and are set with `photo:` in the speaker's file. They're used on the speakers page and in event share images; without one, initials are shown.
+- Every event gets share images at `/events/<id>/share.jpg`, `share-square.jpg` and `share-story.jpg`, generated at build time. Nothing to do when adding an event.
 - Recordings and slides are links (YouTube, Google Drive, Gamma or any web page). Don't commit video files.
 
 ## Workflow
 
 - Work on a feature branch and open a pull request into `main`. Never push to `main`.
 - Before opening or updating a PR, run `npm run check` and `npm run build`; both must pass.
+- External links (anything starting with `http`) open in a new tab: spread `linkTarget(href)` from `src/lib/media.ts` onto the `Link`, `Button` or `<a>`. Markdown content gets this from the `externalLinksInNewTab` plugin in `astro.config.mjs`.

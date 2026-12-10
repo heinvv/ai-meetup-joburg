@@ -5,6 +5,7 @@ import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import type { TypographyProps } from '@mui/material/Typography';
+import CtaBanner from '../components/CtaBanner';
 import EventActions from '../components/EventActions';
 import EventBanner from '../components/EventBanner';
 import EventCard from '../components/EventCard';
@@ -15,6 +16,7 @@ import PageLayout from '../components/PageLayout';
 import RecordingPlayer from '../components/RecordingPlayer';
 import ContactForm from '../components/ContactForm';
 import RsvpForm from '../components/RsvpForm';
+import RoleCard from '../components/RoleCard';
 import ShareButtons from '../components/ShareButtons';
 import SlidesViewer from '../components/SlidesViewer';
 import SortToggle from '../components/SortToggle';
@@ -67,12 +69,13 @@ const textStyles: { variant: TypographyProps['variant']; use: string; sample: st
   { variant: 'h2', use: 'Event title, section titles', sample: 'Past meetups' },
   { variant: 'h3', use: 'Card titles, sub-sections', sample: 'Building Production-Ready AI Agents' },
   { variant: 'h4', use: 'List titles', sample: 'Second upcoming talk' },
+  { variant: 'h5', use: 'Small section headings in cards', sample: 'Speaker events' },
   { variant: 'lead', use: 'Intro under a title', sample: 'Talks and live demos, usually on a Tuesday evening.' },
-  { variant: 'body1', use: 'Write-ups, long text', sample: 'In this demo-driven session we explored the building blocks of an agent.' },
+  { variant: 'body1', use: 'Recaps, long text', sample: 'In this demo-driven session we explored the building blocks of an agent.' },
   { variant: 'body2', use: 'Summaries, bios', sample: 'A demo-driven session on taking AI agents into production.' },
   { variant: 'eyebrow', use: 'Above a page title', sample: 'Next up' },
   { variant: 'label', use: 'Small headings, list labels', sample: 'Also coming up' },
-  { variant: 'meta', use: 'Dates, counts, roles', sample: 'March 2026 · 39 attendees' },
+  { variant: 'meta', use: 'Dates, counts, roles', sample: 'March 2026 · 39 RSVPs' },
 ];
 
 function DesignSystemView({ sampleBanner }: { sampleBanner: ImageData }) {
@@ -171,7 +174,7 @@ function DesignSystemView({ sampleBanner }: { sampleBanner: ImageData }) {
                   <Typography variant="label">EventCard</Typography>
                   <EventCard
                     href="#"
-                    meta="March 2026 · 39 attendees · Recording · Slides"
+                    meta="March 2026 · 39 RSVPs · Recording · Slides"
                     title="Building Production-Ready AI Agents"
                     banner={sampleBanner}
                   />
@@ -236,6 +239,27 @@ function DesignSystemView({ sampleBanner }: { sampleBanner: ImageData }) {
                 <Stack spacing={1.5}>
                   <Typography variant="label">SortToggle</Typography>
                   <SortToggle options={speakerSortOptions} defaultValue="date" />
+                </Stack>
+              </Grid>
+            </Grid>
+
+            <Grid container spacing={5}>
+              <Grid size={{ xs: 12, md: 4 }}>
+                <Stack spacing={1.5}>
+                  <Typography variant="label">RoleCard</Typography>
+                  <RoleCard
+                    commitment="One evening, plus prep"
+                    title="Speak"
+                    description="Give a talk with a live demo on something you have built with AI."
+                    actionLabel="Propose a talk"
+                    actionHref="#"
+                  />
+                </Stack>
+              </Grid>
+              <Grid size={{ xs: 12, md: 8 }}>
+                <Stack spacing={1.5}>
+                  <Typography variant="label">CtaBanner</Typography>
+                  <CtaBanner title="Sponsor a meetup" body="Reach developers and builders in Johannesburg." actionLabel="Get in touch" actionHref="#" />
                 </Stack>
               </Grid>
             </Grid>

@@ -13,6 +13,7 @@ import type { EventSummary } from '../lib/types';
 import { contactUrl } from '../lib/contactOptions';
 import { SITE } from '../site';
 import { Hero, HeroSide, Upcoming } from './HomeView.styles';
+import { linkTarget } from '../lib/media';
 
 interface HomeViewProps {
   next?: EventSummary;
@@ -55,7 +56,7 @@ function HomeView({ next, later, past }: HomeViewProps) {
                   ]}
                 />
               )}
-              <Button variant="contained" color="secondary" href={next?.rsvpUrl ?? contactUrl()}>
+              <Button variant="contained" color="secondary" href={next?.rsvpUrl ?? contactUrl()} {...linkTarget(next?.rsvpUrl ?? contactUrl())}>
                 {next ? 'RSVP' : 'Get in touch'}
               </Button>
             </HeroSide>

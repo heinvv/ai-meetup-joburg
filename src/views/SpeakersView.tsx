@@ -1,7 +1,8 @@
 import { useState } from 'react';
+import Card from '@mui/material/Card';
+import CardContent from '@mui/material/CardContent';
 import Grid from '@mui/material/Grid';
 import Link from '@mui/material/Link';
-import List from '@mui/material/List';
 import ListItem from '@mui/material/ListItem';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
@@ -12,7 +13,8 @@ import { withTheme } from '../components/theme';
 import { sortSpeakers, speakerSortOptions, type SpeakerSort } from '../lib/speakers';
 import type { SpeakerProfile } from '../lib/types';
 import { contactUrl } from '../lib/contactOptions';
-import { SpeakerCard, SpeakerContent, SpeakerLinks } from './SpeakersView.styles';
+import { SpeakerAvatar, SpeakerEvents, SpeakerTalks } from './SpeakersView.styles';
+import { linkTarget } from '../lib/media';
 
 function SpeakersView({ speakers }: { speakers: SpeakerProfile[] }) {
   const [sort, setSort] = useState<SpeakerSort>('date');
@@ -26,36 +28,44 @@ function SpeakersView({ speakers }: { speakers: SpeakerProfile[] }) {
 
       <SortToggle options={speakerSortOptions} defaultValue="date" onChange={setSort} />
 
-      <Grid container spacing={2.5}>
+      <Stack spacing={2.5}>
         {sorted.map((speaker) => (
-          <Grid key={speaker.id} size={{ xs: 12, sm: 6, md: 4 }}>
-            <SpeakerCard id={speaker.id} component="article">
-              <SpeakerContent>
-                <Stack spacing={1.75}>
-                  <Typography variant="h3" component="h2">{speaker.name}</Typography>
-                  {speaker.role && <Typography variant="meta">{speaker.role}</Typography>}
-                  {speaker.bio && <Typography variant="body2">{speaker.bio}</Typography>}
-                </Stack>
-                <SpeakerLinks spacing={1.75}>
-                  <List disablePadding>
-                    {speaker.talks.map((talk) => (
-                      <ListItem key={talk.href} disableGutters disablePadding>
-                        <Typography variant="body2">
-                          <Link href={talk.href}>{talk.title}</Link> <Typography variant="meta">· {talk.month}</Typography>
-                        </Typography>
-                      </ListItem>
-                    ))}
-                  </List>
-                  <Stack direction="row" spacing={2}>
-                    {speaker.linkedin && <Link variant="label" color="textPrimary" href={speaker.linkedin}>LinkedIn</Link>}
-                    {speaker.website && <Link variant="label" color="textPrimary" href={speaker.website}>Website</Link>}
+          <Card key={speaker.id} id={speaker.id} component="article">
+            <CardContent>
+              <Grid container spacing={4}>
+                <Grid size={{ xs: 12, md: 3 }}>
+                  <Stack spacing={1.25}>
+                    <SpeakerAvatar src={speaker.photo?.src} alt={speaker.photo ? speaker.name : undefined}><Typography variant="h3" component="span">{speaker.initials}</Typography></SpeakerAvatar>
+                    <Typography variant="h3" component="h2">{speaker.name}</Typography>
+                    {speaker.role && <Typography variant="meta">{speaker.role}</Typography>}
+                    <Stack direction="row" spacing={2}>
+                      {speaker.linkedin && <Link variant="label" color="textPrimary" href={speaker.linkedin} {...linkTarget(speaker.linkedin)}>LinkedIn</Link>}
+                      {speaker.website && <Link variant="label" color="textPrimary" href={speaker.website} {...linkTarget(speaker.website)}>Website</Link>}
+                    </Stack>
                   </Stack>
-                </SpeakerLinks>
-              </SpeakerContent>
-            </SpeakerCard>
-          </Grid>
+                </Grid>
+                <Grid size={{ xs: 12, md: 'grow' }}>
+                  {speaker.bio && <Typography variant="body2">{speaker.bio}</Typography>}
+                </Grid>
+                <Grid size={{ xs: 12, md: 4 }}>
+                  <SpeakerEvents spacing={1}>
+                    <Typography variant="h5" component="h3">Speaker events</Typography>
+                    <SpeakerTalks disablePadding>
+                      {speaker.talks.map((talk) => (
+                        <ListItem key={talk.href} disableGutters disablePadding>
+                          <Typography variant="body2">
+                            <Link href={talk.href}>{talk.title}</Link> <Typography variant="meta">· {talk.month}</Typography>
+                          </Typography>
+                        </ListItem>
+                      ))}
+                    </SpeakerTalks>
+                  </SpeakerEvents>
+                </Grid>
+              </Grid>
+            </CardContent>
+          </Card>
         ))}
-      </Grid>
+      </Stack>
     </PageLayout>
   );
 }

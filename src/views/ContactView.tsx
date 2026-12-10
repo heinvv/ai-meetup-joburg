@@ -8,7 +8,7 @@ function ContactView({ turnstileSiteKey }: { turnstileSiteKey: string }) {
   return (
     <PageLayout>
       <PageHeader eyebrow="Contact" title="Get in touch">
-        Want to sponsor a meetup, give a talk or ask something else? Send us a message.
+        Want to sponsor a meetup, give a talk, volunteer or ask something else? Send us a message.
       </PageHeader>
 
       <Grid container spacing={7}>

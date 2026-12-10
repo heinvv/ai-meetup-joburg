@@ -27,3 +27,21 @@ export const EmbedFrame = styled('div')(({ theme }) => ({
   border: `1px solid ${theme.palette.divider}`,
   backgroundColor: brand.tint,
 }));
+
+export const SlideThumbnail = styled('img')({
+  position: 'absolute',
+  inset: 0,
+  width: '100%',
+  height: '100%',
+  objectFit: 'contain',
+});
+
+export const PreviewLabel = styled('span')(({ theme }) => ({
+  position: 'absolute',
+  right: theme.spacing(2),
+  bottom: theme.spacing(2),
+  padding: theme.spacing(0.75, 1.5),
+  borderRadius: 999,
+  backgroundColor: theme.palette.background.paper,
+  boxShadow: theme.shadows[2],
+}));

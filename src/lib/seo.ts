@@ -22,7 +22,7 @@ export const SHARE_IMAGE_SIZE = { width: 1200, height: 630 };
 
 export function getShareImage(event?: EventEntry): SeoImage {
   return {
-    url: absoluteUrl(event ? `/events/${event.id}/share.png` : '/share.png'),
+    url: absoluteUrl(event ? `/events/${event.id}/share.jpg` : '/share.jpg'),
     ...SHARE_IMAGE_SIZE,
     alt: event ? `${event.data.title} banner` : SITE.name,
   };
@@ -36,7 +36,7 @@ export function organizationJsonLd(): JsonLd {
     name: SITE.name,
     url: `${SITE.url}/`,
     description: SITE.description,
-    logo: absoluteUrl('/favicon.svg'),
+    logo: absoluteUrl('/brand/logo-mark.png'),
     areaServed: { '@type': 'City', name: 'Johannesburg' },
     sameAs: [SITE.meetupGroup, SITE.linkedin, SITE.github].filter(Boolean),
   };
@@ -104,7 +104,7 @@ function intro(): string[] {
     '',
     `> ${SITE.description}`,
     '',
-    `${SITE.name} is a community meetup based in Johannesburg, South Africa, with ${SITE.members} members on Meetup. Sessions are held in the evening, South African time (UTC+2), and cover practical AI engineering. Past sessions have write-ups, recordings and slides on this site.`,
+    `${SITE.name} is a community meetup based in Johannesburg, South Africa, with ${SITE.members} members on Meetup. Sessions are held in the evening, South African time (UTC+2), and cover practical AI engineering. Past sessions have recaps, recordings and slides on this site.`,
     '',
     `- RSVP: on each upcoming event's page, ${absoluteUrl('/events/')}`,
     `- Sponsoring, speaking or other questions: ${absoluteUrl('/contact/')}`,
@@ -126,6 +126,7 @@ export async function llmsTxt(): Promise<string> {
     `- [Past events](${absoluteUrl('/past/')}): every past session with recordings and slides.`,
     `- [Speakers](${absoluteUrl('/speakers/')}): people who have spoken at the meetup and their talks.`,
     `- [Sponsors](${absoluteUrl('/sponsors/')}): companies that support the meetup.`,
+    `- [Volunteer](${absoluteUrl('/volunteer/')}): ways to help run the meetup, from speaking to organising.`,
     `- [About](${absoluteUrl('/about/')}): what the meetup is and how to get involved.`,
     `- [Contact](${absoluteUrl('/contact/')}): sponsoring, speaking or anything else.`,
     '',
@@ -139,13 +140,13 @@ export async function llmsTxt(): Promise<string> {
     '',
     '## Optional',
     '',
-    `- [Full content](${absoluteUrl('/llms-full.txt')}): every event write-up, speaker bio and sponsor in one Markdown file.`,
+    `- [Full content](${absoluteUrl('/llms-full.txt')}): every event recap, speaker bio and sponsor in one Markdown file.`,
     '',
   ].join('\n');
 }
 
 async function eventSection(event: EventEntry): Promise<string[]> {
-  const { title, date, location, attendees, recording, slides, notes, code } = event.data;
+  const { title, date, location, rsvps, recording, slides, notes, code } = event.data;
   const speakers = await getEntries(event.data.speakers);
   const sponsors = await getEntries(event.data.sponsors);
 
@@ -155,7 +156,7 @@ async function eventSection(event: EventEntry): Promise<string[]> {
     `Location: ${location}`,
     speakers.length && `Speakers: ${speakers.map((s) => s.data.name).join(', ')}`,
     sponsors.length && `Sponsors: ${sponsors.map((s) => s.data.name).join(', ')}`,
-    attendees && `Attendees: ${attendees}`,
+    rsvps && `RSVPs on Meetup: ${rsvps}`,
     recording && `Recording: ${recording}`,
     slides && `Slides: ${absoluteUrl(slides)}`,
     notes && `Notes: ${notes}`,
