@@ -48,6 +48,7 @@ export interface EventDetail extends EventSummary {
   upcoming: boolean;
   attendees?: number;
   recording?: string;
+  recordingThumbnail?: ImageData;
   slides?: string;
   actions: EventAction[];
   speakers: SpeakerRef[];

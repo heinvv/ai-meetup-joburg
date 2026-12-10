@@ -20,3 +20,18 @@ export function toMedia(url: string): Media {
 
   return { kind: 'link', openUrl: url, host };
 }
+
+export function toThumbnailUrl(url: string): string | undefined {
+  if (url.startsWith('/')) return undefined;
+
+  const u = new URL(url);
+  const host = u.hostname.replace(/^www\./, '');
+
+  const yt = host === 'youtu.be' ? u.pathname.slice(1) : host.endsWith('youtube.com') ? u.searchParams.get('v') : null;
+  if (yt) return `https://i.ytimg.com/vi/${yt}/hqdefault.jpg`;
+
+  const drive = host === 'drive.google.com' && u.pathname.match(/\/file\/d\/([^/]+)/);
+  if (drive) return `https://lh3.googleusercontent.com/d/${drive[1]}=w1280`;
+
+  return undefined;
+}
