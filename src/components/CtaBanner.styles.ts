@@ -1,7 +1,7 @@
 import { styled } from '@mui/material/styles';
-import { brand } from '../components/theme';
+import { brand } from './theme';
 
-export const Cta = styled('section')(({ theme }) => ({
+export const Root = styled('section')(({ theme }) => ({
   marginTop: theme.spacing(7),
   padding: theme.spacing(5),
   borderRadius: 22,

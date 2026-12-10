@@ -1,16 +1,15 @@
-import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
 import CardActionArea from '@mui/material/CardActionArea';
 import CardContent from '@mui/material/CardContent';
 import Grid from '@mui/material/Grid';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
+import CtaBanner from '../components/CtaBanner';
 import PageHeader from '../components/PageHeader';
 import PageLayout from '../components/PageLayout';
 import { withTheme } from '../components/theme';
 import type { SponsorProfile } from '../lib/types';
 import { SITE } from '../site';
-import { Cta } from './SponsorsView.styles';
 import { linkTarget } from '../lib/media';
 
 function SponsorsView({ sponsors }: { sponsors: SponsorProfile[] }) {
@@ -38,13 +37,12 @@ function SponsorsView({ sponsors }: { sponsors: SponsorProfile[] }) {
         ))}
       </Grid>
 
-      <Cta>
-        <Stack spacing={1}>
-          <Typography variant="h2">Sponsor a meetup</Typography>
-          <Typography variant="body1">Reach {SITE.members} developers and builders in Johannesburg who work with AI every day.</Typography>
-        </Stack>
-        <Button variant="contained" color="secondary" href={SITE.meetupGroup} {...linkTarget(SITE.meetupGroup)}>Get in touch</Button>
-      </Cta>
+      <CtaBanner
+        title="Sponsor a meetup"
+        body={`Reach ${SITE.members} developers and builders in Johannesburg who work with AI every day.`}
+        actionLabel="Get in touch"
+        actionHref={SITE.meetupGroup}
+      />
     </PageLayout>
   );
 }

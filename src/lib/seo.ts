@@ -160,6 +160,7 @@ export async function llmsTxt(): Promise<string> {
     `- [Past events](${absoluteUrl('/past/')}): every past session with recordings and slides.`,
     `- [Speakers](${absoluteUrl('/speakers/')}): people who have spoken at the meetup and their talks.`,
     `- [Sponsors](${absoluteUrl('/sponsors/')}): companies that support the meetup.`,
+    `- [Volunteer](${absoluteUrl('/volunteer/')}): ways to help run the meetup, from speaking to organising.`,
     `- [About](${absoluteUrl('/about/')}): what the meetup is and how to get involved.`,
     '',
     '## Upcoming events',
