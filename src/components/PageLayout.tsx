@@ -1,7 +1,19 @@
 import type { ReactNode } from 'react';
 import Container from '@mui/material/Container';
 import { NAV, SITE } from '../site';
-import { Footer, FooterLinks, Header, Logo, LogoImage, NavLink, NavList } from './PageLayout.styles';
+import {
+  DesktopNav,
+  Footer,
+  FooterLinks,
+  Header,
+  Logo,
+  LogoImage,
+  MenuButton,
+  MobileMenu,
+  MobileNavList,
+  NavLink,
+  NavList,
+} from './PageLayout.styles';
 import { linkTarget } from '../lib/media';
 
 interface PageLayoutProps {
@@ -10,6 +22,14 @@ interface PageLayoutProps {
 }
 
 export default function PageLayout({ activeNav, children }: PageLayoutProps) {
+  const navItems = NAV.map((item) => (
+    <li key={item.href}>
+      <NavLink href={item.href} aria-current={item.href === activeNav ? 'page' : undefined}>
+        {item.label}
+      </NavLink>
+    </li>
+  ));
+
   return (
     <>
       <Container>
@@ -17,17 +37,19 @@ export default function PageLayout({ activeNav, children }: PageLayoutProps) {
           <Logo href="/">
             <LogoImage src="/brand/logo-horizontal.svg" alt={SITE.name} width={255} height={80} />
           </Logo>
-          <nav aria-label="Main">
-            <NavList>
-              {NAV.map((item) => (
-                <li key={item.href}>
-                  <NavLink href={item.href} aria-current={item.href === activeNav ? 'page' : undefined}>
-                    {item.label}
-                  </NavLink>
-                </li>
-              ))}
-            </NavList>
-          </nav>
+          <DesktopNav aria-label="Main">
+            <NavList>{navItems}</NavList>
+          </DesktopNav>
+          <MobileMenu>
+            <MenuButton aria-label="Menu">
+              <span />
+              <span />
+              <span />
+            </MenuButton>
+            <nav aria-label="Main">
+              <MobileNavList>{navItems}</MobileNavList>
+            </nav>
+          </MobileMenu>
         </Header>
       </Container>
 
