@@ -12,7 +12,7 @@ import { linkTarget } from '../lib/media';
 
 const PEOPLE = {
   hein: { name: 'Hein van Vlastuin', linkedin: 'https://www.linkedin.com/in/heinvanvlastuin/' },
-  batsirai: { name: 'Batsirai Muchareva', linkedin: undefined as string | undefined },
+  batsirai: { name: 'Batsirai Muchareva', linkedin: 'https://www.linkedin.com/in/batsirai-muchareva-7b0a95164/' },
   tevin: { name: 'Tevin Hendricks', linkedin: 'https://www.linkedin.com/in/tevin-hendricks-a3a1bb136/' },
 };
 
