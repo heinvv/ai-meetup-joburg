@@ -66,6 +66,8 @@ export interface Talk {
 export interface SpeakerProfile {
   id: string;
   name: string;
+  initials: string;
+  photo?: ImageData;
   role?: string;
   bio: string;
   linkedin?: string;

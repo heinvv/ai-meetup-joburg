@@ -5,6 +5,7 @@ import sharp, { type OverlayOptions } from 'sharp';
 import defaultBanner from '../assets/events/default.png';
 import { SITE } from '../site';
 import { absoluteUrl } from './social';
+import { renderEventShareImage } from './shareImage';
 import { eventUrl, formatDate, formatTime, getEvents, getSpeakerProfiles, getSponsorProfiles, isUpcoming, type EventEntry } from './events';
 
 type JsonLd = Record<string, unknown>;
@@ -55,7 +56,8 @@ async function shareLogo(): Promise<OverlayOptions> {
 }
 
 export async function renderShareImage(event?: EventEntry): Promise<Response> {
-  const jpeg = await sharp(sourceFile(event?.data.banner ?? defaultBanner))
+  if (event) return renderEventShareImage(event, 'landscape');
+  const jpeg = await sharp(sourceFile(defaultBanner))
     .resize({ ...SHARE_IMAGE_SIZE, fit: 'cover', kernel: 'lanczos3' })
     .composite([await shareLogo()])
     .jpeg({ quality: 88, mozjpeg: true })

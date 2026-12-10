@@ -25,8 +25,9 @@ const events = defineCollection({
 
 const speakers = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/speakers' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     name: z.string(),
+    photo: image().optional(),
     role: z.string().optional(),
     company: z.string().optional(),
     linkedin: z.url().optional(),
