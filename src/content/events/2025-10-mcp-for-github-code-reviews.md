@@ -5,7 +5,7 @@ location: Online
 summary: Our very first meetup, on using the Model Context Protocol (MCP) for GitHub code reviews.
 speakers: [batsirai-muchareva, hein-van-vlastuin]
 meetupUrl: https://www.meetup.com/johannesburg-build-automate-with-ai/events/310886197/
-attendees: 99
+rsvps: 99
 ---
 
 Our very first local AI meetup. Batsirai Muchareva and Hein van Vlastuin showed how the Model Context Protocol (MCP) can be used for GitHub code reviews: MCP's core concepts, and how to apply them in everyday development workflows.

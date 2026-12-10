@@ -178,17 +178,17 @@ export async function llmsTxt(): Promise<string> {
 }
 
 async function eventSection(event: EventEntry): Promise<string[]> {
-  const { title, date, location, meetupUrl, attendees, recording, slides, notes, code } = event.data;
+  const { title, date, location, meetupUrl, rsvps, recording, slides, notes, code } = event.data;
   const speakers = await getEntries(event.data.speakers);
   const sponsors = await getEntries(event.data.sponsors);
 
   const facts = [
     `Page: ${absoluteUrl(eventUrl(event))}`,
-    `Date: ${formatDate(date)}, ${formatTime(date)} (Africa/Johannesburg)`,
+    `Date: ${formatDate(date)}, ${formatTime(date)}`,
     `Location: ${location}`,
     speakers.length && `Speakers: ${speakers.map((s) => s.data.name).join(', ')}`,
     sponsors.length && `Sponsors: ${sponsors.map((s) => s.data.name).join(', ')}`,
-    attendees && `Attendees: ${attendees}`,
+    rsvps && `RSVPs on Meetup: ${rsvps}`,
     meetupUrl && `Meetup: ${meetupUrl}`,
     recording && `Recording: ${recording}`,
     slides && `Slides: ${absoluteUrl(slides)}`,

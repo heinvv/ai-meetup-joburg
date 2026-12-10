@@ -45,16 +45,19 @@ export function formatMonth(date: Date): string {
 }
 
 export function formatTime(date: Date): string {
-  return new Intl.DateTimeFormat('en-ZA', {
-    timeZone: TZ, hour: '2-digit', minute: '2-digit', hour12: false,
-  }).format(date);
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: TZ, hour: 'numeric', minute: '2-digit', hour12: true,
+  }).formatToParts(date);
+  const part = (type: Intl.DateTimeFormatPartTypes) => parts.find((p) => p.type === type)?.value ?? '';
+  const minutes = part('minute') === '00' ? '' : `:${part('minute')}`;
+  return `${part('hour')}${minutes}${part('dayPeriod').toLowerCase()} (SAST)`;
 }
 
 export async function toEventSummary(event: EventEntry): Promise<EventSummary> {
-  const { title, summary, date, location, meetupUrl, attendees, recording, slides } = event.data;
+  const { title, summary, date, location, meetupUrl, rsvps, recording, slides } = event.data;
   const cardMeta = [
     formatMonth(date),
-    attendees && `${attendees} attendees`,
+    rsvps && `${rsvps} RSVPs`,
     recording && 'Recording',
     slides && 'Slides',
   ].filter(Boolean).join(' · ');
@@ -85,21 +88,21 @@ async function toImageData(banner: ImageMetadata, width: number, format?: 'jpg' 
   return { src: img.src, width: Number(img.attributes.width), height: Number(img.attributes.height) };
 }
 
-export async function getRecordingThumbnail(recording: string): Promise<ImageData | undefined> {
-  const remoteUrl = toThumbnailUrl(recording);
+export async function getMediaThumbnail(url: string): Promise<ImageData | undefined> {
+  const remoteUrl = toThumbnailUrl(url);
   if (!remoteUrl) return undefined;
 
   try {
     const img = await getImage({ src: remoteUrl, inferSize: true, width: 1280, format: 'webp' });
     return { src: img.src, width: Number(img.attributes.width), height: Number(img.attributes.height) };
   } catch (error) {
-    console.warn(`Recording thumbnail unavailable for ${recording}: ${(error as Error).message}`);
+    console.warn(`Thumbnail unavailable for ${url}: ${(error as Error).message}`);
     return undefined;
   }
 }
 
 export async function toEventDetail(event: EventEntry): Promise<EventDetail> {
-  const { attendees, recording, slides, notes, code, meetupUrl } = event.data;
+  const { rsvps, recording, slides, notes, code, meetupUrl } = event.data;
   const upcoming = isUpcoming(event);
   const summary = await toEventSummary(event);
 
@@ -128,10 +131,11 @@ export async function toEventDetail(event: EventEntry): Promise<EventDetail> {
   return {
     ...summary,
     upcoming,
-    attendees,
+    rsvps,
     recording,
-    recordingThumbnail: recording ? await getRecordingThumbnail(recording) : undefined,
+    recordingThumbnail: recording ? await getMediaThumbnail(recording) : undefined,
     slides,
+    slidesThumbnail: slides ? await getMediaThumbnail(slides) : undefined,
     actions,
     speakers,
     sponsors,

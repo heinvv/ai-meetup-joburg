@@ -25,8 +25,8 @@ import { Demo, LogoTile, Specimen, SwatchColour } from './DesignSystemView.style
 const placeholderBanner: ImageData = { src: '', width: 0, height: 0 };
 
 const sampleEvents: EventSummary[] = [
-  { href: '#', title: 'Second upcoming talk', summary: '', date: 'Tue, 16 Feb 2027', time: '19:00', location: 'Online', rsvpUrl: '#', cardMeta: '', banner: placeholderBanner },
-  { href: '#a', title: 'Third upcoming talk', summary: '', date: 'Tue, 16 Mar 2027', time: '19:00', location: 'Online', rsvpUrl: '#', cardMeta: '', banner: placeholderBanner },
+  { href: '#', title: 'Second upcoming talk', summary: '', date: 'Tue, 16 Feb 2027', time: '7pm (SAST)', location: 'Online', rsvpUrl: '#', cardMeta: '', banner: placeholderBanner },
+  { href: '#a', title: 'Third upcoming talk', summary: '', date: 'Tue, 16 Mar 2027', time: '7pm (SAST)', location: 'Online', rsvpUrl: '#', cardMeta: '', banner: placeholderBanner },
 ];
 
 const logos: { name: string; use: string; file: string; tone: 'light' | 'dark'; png: boolean }[] = [
@@ -70,7 +70,7 @@ const textStyles: { variant: TypographyProps['variant']; use: string; sample: st
   { variant: 'body2', use: 'Summaries, bios', sample: 'A demo-driven session on taking AI agents into production.' },
   { variant: 'eyebrow', use: 'Above a page title', sample: 'Next up' },
   { variant: 'label', use: 'Small headings, list labels', sample: 'Also coming up' },
-  { variant: 'meta', use: 'Dates, counts, roles', sample: 'March 2026 · 39 attendees' },
+  { variant: 'meta', use: 'Dates, counts, roles', sample: 'March 2026 · 39 RSVPs' },
 ];
 
 function DesignSystemView({ sampleBanner }: { sampleBanner: ImageData }) {
@@ -169,7 +169,7 @@ function DesignSystemView({ sampleBanner }: { sampleBanner: ImageData }) {
                   <Typography variant="label">EventCard</Typography>
                   <EventCard
                     href="#"
-                    meta="March 2026 · 39 attendees · Recording · Slides"
+                    meta="March 2026 · 39 RSVPs · Recording · Slides"
                     title="Building Production-Ready AI Agents"
                     banner={sampleBanner}
                   />
@@ -199,7 +199,7 @@ function DesignSystemView({ sampleBanner }: { sampleBanner: ImageData }) {
               <Grid size={{ xs: 12, md: 4 }}>
                 <Stack spacing={1.5}>
                   <Typography variant="label">FactList</Typography>
-                  <FactList facts={[{ label: 'Date', value: 'Tue, 10 Mar 2026' }, { label: 'Time', value: '19:00' }, { label: 'Where', value: 'Online' }]} />
+                  <FactList facts={[{ label: 'Date', value: 'Tue, 10 Mar 2026' }, { label: 'Time', value: '7pm (SAST)' }, { label: 'Where', value: 'Online' }]} />
                 </Stack>
               </Grid>
             </Grid>

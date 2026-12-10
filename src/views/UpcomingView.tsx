@@ -11,7 +11,7 @@ function UpcomingView({ events }: { events: EventSummary[] }) {
   return (
     <PageLayout activeNav="/events/">
       <PageHeader eyebrow="Upcoming" title="What's coming up">
-        Talks and live demos, usually on a Tuesday or Thursday evening at 19:00. Free to join.
+        Talks and live demos, usually on a Tuesday or Thursday evening at 7pm (SAST). Free to join.
       </PageHeader>
 
       {events.length === 0 ? (
