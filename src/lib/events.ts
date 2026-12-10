@@ -2,6 +2,7 @@ import { getCollection, getEntries, type CollectionEntry } from 'astro:content';
 import { getImage } from 'astro:assets';
 import defaultBanner from '../assets/events/default.png';
 import { SITE } from '../site';
+import { toThumbnailUrl } from './media';
 import { absoluteUrl, shareLinks } from './social';
 import { sortSpeakers } from './speakers';
 import type { EventAction, EventDetail, EventSummary, ImageData, SpeakerProfile, SponsorProfile } from './types';
@@ -84,6 +85,19 @@ async function toImageData(banner: ImageMetadata, width: number, format?: 'jpg' 
   return { src: img.src, width: Number(img.attributes.width), height: Number(img.attributes.height) };
 }
 
+export async function getRecordingThumbnail(recording: string): Promise<ImageData | undefined> {
+  const remoteUrl = toThumbnailUrl(recording);
+  if (!remoteUrl) return undefined;
+
+  try {
+    const img = await getImage({ src: remoteUrl, inferSize: true, width: 1280, format: 'webp' });
+    return { src: img.src, width: Number(img.attributes.width), height: Number(img.attributes.height) };
+  } catch (error) {
+    console.warn(`Recording thumbnail unavailable for ${recording}: ${(error as Error).message}`);
+    return undefined;
+  }
+}
+
 export async function toEventDetail(event: EventEntry): Promise<EventDetail> {
   const { attendees, recording, slides, notes, code, meetupUrl } = event.data;
   const upcoming = isUpcoming(event);
@@ -116,6 +130,7 @@ export async function toEventDetail(event: EventEntry): Promise<EventDetail> {
     upcoming,
     attendees,
     recording,
+    recordingThumbnail: recording ? await getRecordingThumbnail(recording) : undefined,
     slides,
     actions,
     speakers,

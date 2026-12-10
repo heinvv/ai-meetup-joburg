@@ -18,7 +18,22 @@ export const CenteredScreen = styled(Screen)({
   justifyContent: 'center',
 });
 
+export const Thumbnail = styled('img')({
+  position: 'absolute',
+  inset: 0,
+  width: '100%',
+  height: '100%',
+  objectFit: 'cover',
+});
+
+export const Shade = styled('span')({
+  position: 'absolute',
+  inset: 0,
+  backgroundImage: 'linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent 45%)',
+});
+
 export const PlayButton = styled('span')(({ theme }) => ({
+  position: 'relative',
   width: 80,
   height: 80,
   borderRadius: '50%',

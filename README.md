@@ -72,7 +72,7 @@ An event is "upcoming" when its date is in the future **at build time**. Rebuild
 
 ### Recordings
 
-Set `recording:` to a YouTube or Google Drive link. Both play inside the page, behind a click-to-play placeholder, so nothing from YouTube or Google loads until someone presses play. Video files don't belong in git: GitHub refuses files over 100 MB, and large files make every clone slow.
+Set `recording:` to a YouTube or Google Drive link. Both play inside the page, behind a click-to-play placeholder, so nothing from YouTube or Google loads until someone presses play. The placeholder shows the video's thumbnail, which the build downloads and serves from the site itself as WebP. If a thumbnail can't be fetched (for example a Drive file that isn't shared publicly), the build prints a warning and the placeholder keeps the plain dotted background. Video files don't belong in git: GitHub refuses files over 100 MB, and large files make every clone slow.
 
 ### Slides
 

@@ -57,7 +57,7 @@ function EventView({ event, children }: EventViewProps) {
 
         <Main>
           <Stack spacing={5}>
-            {event.recording && <RecordingPlayer url={event.recording} title={event.title} />}
+            {event.recording && <RecordingPlayer url={event.recording} title={event.title} thumbnail={event.recordingThumbnail} />}
             {event.slides && <SlidesViewer src={event.slides} title={event.title} />}
             <section aria-labelledby="writeup-heading">
               <Typography id="writeup-heading" variant="h3" component="h2" gutterBottom>
