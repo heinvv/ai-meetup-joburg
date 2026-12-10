@@ -4,7 +4,7 @@ import defaultBanner from '../assets/events/default.png';
 import { SITE } from '../site';
 import { toThumbnailUrl } from './media';
 import { absoluteUrl, shareLinks } from './social';
-import { sortSpeakers } from './speakers';
+import { sortSpeakers, speakerInitials } from './speakers';
 import type { EventAction, EventDetail, EventSummary, ImageData, SpeakerProfile, SponsorProfile } from './types';
 
 export type EventEntry = CollectionEntry<'events'>;
@@ -38,6 +38,14 @@ export function formatDate(date: Date): string {
   return new Intl.DateTimeFormat('en-ZA', {
     timeZone: TZ, weekday: 'short', day: 'numeric', month: 'short', year: 'numeric',
   }).format(date);
+}
+
+export function formatLongDate(date: Date): string {
+  const parts = new Intl.DateTimeFormat('en-ZA', {
+    timeZone: TZ, weekday: 'short', day: 'numeric', month: 'long', year: 'numeric',
+  }).formatToParts(date);
+  const part = (type: Intl.DateTimeFormatPartTypes) => parts.find((p) => p.type === type)?.value ?? '';
+  return `${part('weekday')} ${part('day')} ${part('month')} ${part('year')}`;
 }
 
 export function formatMonth(date: Date): string {
@@ -86,6 +94,11 @@ export async function getBannerImage(event?: EventEntry, width = 720, format?: '
 async function toImageData(banner: ImageMetadata, width: number, format?: 'jpg' | 'png' | 'webp'): Promise<ImageData> {
   const img = await getImage({ src: banner, width: Math.min(width, banner.width), format });
   return { src: img.src, width: Number(img.attributes.width), height: Number(img.attributes.height) };
+}
+
+async function toSquareImageData(image: ImageMetadata, size: number): Promise<ImageData> {
+  const img = await getImage({ src: image, width: size, height: size, fit: 'cover', format: 'webp' });
+  return { src: img.src, width: size, height: size };
 }
 
 export async function getMediaThumbnail(url: string): Promise<ImageData | undefined> {
@@ -147,11 +160,13 @@ export async function getSpeakerProfiles(): Promise<SpeakerProfile[]> {
   const speakers = await getCollection('speakers');
   const events = (await getEvents()).reverse();
 
-  const profiles = speakers.map((speaker) => {
+  const profiles = await Promise.all(speakers.map(async (speaker) => {
     const talks = events.filter((e) => e.data.speakers.some((s) => s.id === speaker.id));
     return {
       id: speaker.id,
       name: speaker.data.name,
+      initials: speakerInitials(speaker.data.name),
+      photo: speaker.data.photo ? await toSquareImageData(speaker.data.photo, 160) : undefined,
       role: [speaker.data.role, speaker.data.company].filter(Boolean).join(', ') || undefined,
       bio: speaker.body?.trim() ?? '',
       linkedin: speaker.data.linkedin,
@@ -159,7 +174,7 @@ export async function getSpeakerProfiles(): Promise<SpeakerProfile[]> {
       latestTalk: talks[0]?.data.date.toISOString() ?? '',
       talks: talks.map((e) => ({ href: eventUrl(e), title: e.data.title, month: formatMonth(e.data.date) })),
     };
-  });
+  }));
 
   return sortSpeakers(profiles, 'date');
 }

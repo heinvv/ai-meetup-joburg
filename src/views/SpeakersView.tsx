@@ -12,7 +12,7 @@ import { withTheme } from '../components/theme';
 import { sortSpeakers, speakerSortOptions, type SpeakerSort } from '../lib/speakers';
 import type { SpeakerProfile } from '../lib/types';
 import { SITE } from '../site';
-import { SpeakerCard, SpeakerContent, SpeakerLinks } from './SpeakersView.styles';
+import { SpeakerAvatar, SpeakerCard, SpeakerContent, SpeakerLinks } from './SpeakersView.styles';
 import { linkTarget } from '../lib/media';
 
 function SpeakersView({ speakers }: { speakers: SpeakerProfile[] }) {
@@ -33,6 +33,7 @@ function SpeakersView({ speakers }: { speakers: SpeakerProfile[] }) {
             <SpeakerCard id={speaker.id} component="article">
               <SpeakerContent>
                 <Stack spacing={1.75}>
+                  <SpeakerAvatar src={speaker.photo?.src} alt={speaker.photo ? speaker.name : undefined}><Typography variant="h3" component="span">{speaker.initials}</Typography></SpeakerAvatar>
                   <Typography variant="h3" component="h2">{speaker.name}</Typography>
                   {speaker.role && <Typography variant="meta">{speaker.role}</Typography>}
                   {speaker.bio && <Typography variant="body2">{speaker.bio}</Typography>}

@@ -1,3 +1,4 @@
+import Avatar from '@mui/material/Avatar';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import Stack from '@mui/material/Stack';
@@ -19,3 +20,9 @@ export const SpeakerContent = styled(CardContent)(({ theme }) => ({
 export const SpeakerLinks = styled(Stack)({
   marginTop: 'auto',
 }) as typeof Stack;
+
+export const SpeakerAvatar = styled(Avatar)(({ theme }) => ({
+  width: 80,
+  height: 80,
+  backgroundColor: theme.palette.secondary.main,
+}));
