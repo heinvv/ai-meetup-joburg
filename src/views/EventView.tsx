@@ -8,6 +8,7 @@ import FactList from '../components/FactList';
 import GoingCount from '../components/GoingCount';
 import PageLayout from '../components/PageLayout';
 import RecordingPlayer from '../components/RecordingPlayer';
+import RsvpDialog from '../components/RsvpDialog';
 import RsvpForm from '../components/RsvpForm';
 import ShareButtons from '../components/ShareButtons';
 import SlidesViewer from '../components/SlidesViewer';
@@ -51,7 +52,7 @@ function EventView({ event, children }: EventViewProps) {
             {event.speakers.map((speaker) => (
               <SpeakerCard key={speaker.href} href={speaker.href} name={speaker.name} role={speaker.role} />
             ))}
-            {event.rsvp && <RsvpForm {...event.rsvp} />}
+            {event.rsvp && <RsvpDialog {...event.rsvp} />}
             <EventActions actions={event.actions} />
             <ShareButtons {...event.share} />
             {event.sponsors.length > 0 && (
@@ -78,6 +79,7 @@ function EventView({ event, children }: EventViewProps) {
               </Typography>
               <Prose>{children}</Prose>
             </section>
+            {event.rsvp && <RsvpForm id="rsvp" {...event.rsvp} />}
           </Stack>
         </Main>
       </Detail>
