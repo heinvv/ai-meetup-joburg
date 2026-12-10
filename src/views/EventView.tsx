@@ -59,9 +59,9 @@ function EventView({ event, children }: EventViewProps) {
         <Main>
           <Stack spacing={5}>
             {event.recording && <RecordingPlayer url={event.recording} title={event.title} thumbnail={event.recordingThumbnail} />}
-            <section aria-labelledby="recap-heading">
-              <Typography id="recap-heading" variant="h3" component="h2" gutterBottom>
-                {event.upcoming ? 'About this event' : 'Recap'}
+            <section aria-labelledby="covered-heading">
+              <Typography id="covered-heading" variant="h3" component="h2" gutterBottom>
+                {event.upcoming ? 'About this event' : 'What we covered'}
               </Typography>
               <Prose>{children}</Prose>
             </section>
