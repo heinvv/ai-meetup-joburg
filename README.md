@@ -99,7 +99,7 @@ npx wrangler secret put TURNSTILE_SECRET_KEY
 npx wrangler secret put RESEND_API_KEY
 ```
 
-Set `PUBLIC_TURNSTILE_SITE_KEY` as a build variable (Workers & Pages → ai-meetup-joburg → Settings → Build → Variables and secrets), and verify the sender domain in `RSVP_FROM_EMAIL` (in `wrangler.jsonc`) in Resend. Without the build variable the site falls back to Cloudflare's test key, whose tokens the real secret rejects, so every form fails with "The spam check failed". The Cloudflare build stops with an error when it is missing.
+The Turnstile site key (`0x4AAAAAAGpejsrYakUEduJ8`, widget `ai-meetup-joburg`) is public and set in `src/lib/turnstile.ts`; `npm run dev` uses Cloudflare's test key instead. `TURNSTILE_SECRET_KEY` must be the secret of that same widget. Verify the sender domain in `RSVP_FROM_EMAIL` (in `wrangler.jsonc`) in Resend.
 
 See who's coming:
 

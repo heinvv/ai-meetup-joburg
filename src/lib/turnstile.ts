@@ -1,13 +1,7 @@
+const SITE_KEY = '0x4AAAAAAGpejsrYakUEduJ8';
 const TEST_SITE_KEY = '1x00000000000000000000AA';
 
-function siteKey(): string {
-  const key = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
-  if (key) return key;
-  if (!process.env.WORKERS_CI) return TEST_SITE_KEY;
-  throw new Error('PUBLIC_TURNSTILE_SITE_KEY is not set. Add it as a build variable, or the spam check fails on every form.');
-}
-
-export const TURNSTILE_SITE_KEY: string = siteKey();
+export const TURNSTILE_SITE_KEY: string = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? (import.meta.env.DEV ? TEST_SITE_KEY : SITE_KEY);
 
 export async function verifyTurnstile(secret: string, token: string, ip?: string): Promise<boolean> {
   const form = new FormData();
