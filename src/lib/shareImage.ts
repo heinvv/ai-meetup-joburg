@@ -1,19 +1,16 @@
 import { getEntries } from 'astro:content';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { createElement } from 'react';
+import { createElement, type ReactElement } from 'react';
 import { Resvg } from '@resvg/resvg-js';
 import satori, { type Font } from 'satori';
-import sharp, { type OverlayOptions } from 'sharp';
-import defaultBanner from '../assets/events/default.png';
+import sharp from 'sharp';
 import { formatLongDate, formatTime, getEvents, type EventEntry } from './events';
-import { ShareCard, SHARE_SIZES, type ShareCardData, type ShareFormat } from './shareCard';
-import { SHARE_IMAGE_SIZE } from './seo';
+import { ShareCard, SHARE_SIZES, SiteShareCard, type ShareCardData, type ShareFormat } from './shareCard';
+import { SITE } from '../site';
 import { speakerInitials } from './speakers';
 
 const PORTRAIT_SIZE = 720;
-const SHARE_LOGO_HEIGHT = 96;
-const SHARE_LOGO_INSET = 28;
 
 const fromRoot = (...path: string[]) => join(process.cwd(), ...path);
 
@@ -67,12 +64,15 @@ async function toShareCardData(event: EventEntry): Promise<ShareCardData> {
   };
 }
 
-export async function renderEventShareImage(event: EventEntry, format: ShareFormat): Promise<Response> {
-  const size = SHARE_SIZES[format];
-  const svg = await satori(createElement(ShareCard, { data: await toShareCardData(event), format }), { ...size, fonts: await loadFonts() });
+async function toJpegResponse(card: ReactElement, size: { width: number; height: number }): Promise<Response> {
+  const svg = await satori(card, { ...size, fonts: await loadFonts() });
   const png = new Resvg(svg, { fitTo: { mode: 'width', value: size.width } }).render().asPng();
   const jpeg = await sharp(png).jpeg({ quality: 90, mozjpeg: true }).toBuffer();
   return new Response(new Uint8Array(jpeg), { headers: { 'Content-Type': 'image/jpeg' } });
+}
+
+export async function renderEventShareImage(event: EventEntry, format: ShareFormat): Promise<Response> {
+  return toJpegResponse(createElement(ShareCard, { data: await toShareCardData(event), format }), SHARE_SIZES[format]);
 }
 
 export async function eventShareImagePaths() {
@@ -80,29 +80,8 @@ export async function eventShareImagePaths() {
   return events.map((event) => ({ params: { id: event.id }, props: { event } }));
 }
 
-function sourceFile(image: LocalImage): string {
-  if (!image.fsPath) throw new Error(`No source file for image ${image.src}`);
-  return image.fsPath;
-}
-
-async function shareLogo(): Promise<OverlayOptions> {
-  const logo = await sharp(await readFile(fromRoot('public/brand/logo-horizontal-on-navy.svg')), { density: 300 })
-    .resize({ height: SHARE_LOGO_HEIGHT })
-    .png()
-    .toBuffer({ resolveWithObject: true });
-  return {
-    input: logo.data,
-    left: SHARE_IMAGE_SIZE.width - logo.info.width - SHARE_LOGO_INSET,
-    top: SHARE_IMAGE_SIZE.height - logo.info.height - SHARE_LOGO_INSET,
-  };
-}
-
 export async function renderShareImage(event?: EventEntry): Promise<Response> {
   if (event) return renderEventShareImage(event, 'landscape');
-  const jpeg = await sharp(sourceFile(defaultBanner))
-    .resize({ ...SHARE_IMAGE_SIZE, fit: 'cover', kernel: 'lanczos3' })
-    .composite([await shareLogo()])
-    .jpeg({ quality: 88, mozjpeg: true })
-    .toBuffer();
-  return new Response(new Uint8Array(jpeg), { headers: { 'Content-Type': 'image/jpeg' } });
+  const data = { logo: await svgDataUri('public/brand/logo-horizontal.svg'), domain: new URL(SITE.url).host };
+  return toJpegResponse(createElement(SiteShareCard, { data }), SHARE_SIZES.landscape);
 }
