@@ -31,6 +31,10 @@ const colors = {
   lavender: '#c9c2ff',
   dots: '#3a2e80',
   white: '#ffffff',
+  textSoft: '#4a4566',
+  textMuted: '#6b6685',
+  tint: '#f7f6fb',
+  line: '#e0ddeb',
 };
 
 const display = 'Montserrat';
@@ -170,4 +174,46 @@ export function ShareCard({ data, format }: { data: ShareCardData; format: Share
   if (format === 'square') return <Square data={data} />;
   if (format === 'story') return <Story data={data} />;
   return <Landscape data={data} />;
+}
+
+export interface SiteShareCardData {
+  logo: string;
+  domain: string;
+}
+
+const siteHighlights = [
+  { title: 'Talks', detail: 'from builders in Joburg' },
+  { title: 'Live demos', detail: 'real tools, real workflows' },
+  { title: 'Write-ups', detail: 'recordings and slides after' },
+];
+
+export function SiteShareCard({ data }: { data: SiteShareCardData }) {
+  return (
+    <div style={{ ...SHARE_SIZES.landscape, display: 'flex', background: colors.white, fontFamily: body }}>
+      <div style={{ flex: 1, minWidth: 0, padding: '72px 64px 64px 80px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 14, fontSize: 22, fontWeight: 600, color: colors.textMuted }}>
+          <div style={{ width: 56, height: 6, background: colors.gold }} />
+          Monthly meetup in Johannesburg
+        </div>
+        <div style={{ fontFamily: display, fontWeight: 800, fontSize: 68, lineHeight: 1.04, letterSpacing: -68 * 0.02, color: colors.navy }}>
+          For people building with AI
+        </div>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 24 }}>
+          <img src={data.logo} height={60} width={191} />
+          <div style={{ fontSize: 22, fontWeight: 600, color: colors.textSoft }}>{data.domain}</div>
+        </div>
+      </div>
+      <div style={{ width: 380, flexShrink: 0, padding: '72px 48px', background: colors.tint, borderLeft: `1px solid ${colors.line}`, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 28 }}>
+        {siteHighlights.map(({ title, detail }, index) => (
+          <div key={title} style={{ display: 'flex', flexDirection: 'column', gap: 28 }}>
+            {index > 0 && <div style={{ height: 1, background: colors.line }} />}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+              <div style={{ fontFamily: display, fontWeight: 800, fontSize: 34, color: colors.navy }}>{title}</div>
+              <div style={{ fontSize: 19, color: colors.textSoft }}>{detail}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
 }
