@@ -9,13 +9,16 @@ export interface EventCardProps {
   meta: string;
   title: string;
   banner: ImageData;
+  priority?: boolean;
 }
 
-export default function EventCard({ href, meta, title, banner }: EventCardProps) {
+const CARD_IMAGE_SIZES = '(min-width: 1200px) 528px, (min-width: 600px) 50vw, 100vw';
+
+export default function EventCard({ href, meta, title, banner, priority }: EventCardProps) {
   return (
     <CardLink href={href} underline="none">
       <Stack spacing={1.5}>
-        <EventBanner title={title} image={banner} />
+        <EventBanner title={title} image={banner} sizes={CARD_IMAGE_SIZES} priority={priority} />
         <Typography variant="meta">{meta}</Typography>
         <Typography variant="h3">{title}</Typography>
       </Stack>

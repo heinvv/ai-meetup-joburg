@@ -18,6 +18,7 @@ const externalLinksInNewTab = () => ({
 
 export default defineConfig({
   site: 'https://aimeetup.joburg',
+  build: { inlineStylesheets: 'always' },
   markdown: { processor: satteri({ hastPlugins: [externalLinksInNewTab] }) },
   image: { remotePatterns: [{ protocol: 'https' }] },
   integrations: [react(), sitemap({ filter: (page) => !page.includes('/design-system/') && !page.includes('/demo/') })],

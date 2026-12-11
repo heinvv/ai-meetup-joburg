@@ -4,7 +4,7 @@ import defaultBanner from '../assets/events/default.png';
 import { SITE } from '../site';
 import { toThumbnailUrl } from './media';
 import { googleCalendarUrl, icsPath } from './calendar';
-import { SHARE_SIZES } from './shareCard';
+import { CARD_IMAGE_WIDTHS, SHARE_SIZES } from './shareCard';
 import { absoluteUrl, shareLinks } from './social';
 import { TURNSTILE_SITE_KEY } from './turnstile';
 import { sortSpeakers, speakerInitials } from './speakers';
@@ -83,7 +83,19 @@ export async function toEventSummary(event: EventEntry): Promise<EventSummary> {
     rsvpUrl: rsvp === 'site' ? `${eventUrl(event)}#rsvp` : meetupUrl ?? SITE.meetupGroup,
     cardMeta,
     banner: await getBannerImage(event),
-    cardImage: { src: `${eventUrl(event)}share.jpg`, ...SHARE_SIZES.landscape },
+    cardImage: getCardImage(event),
+  };
+}
+
+function getCardImage(event: EventEntry): ImageData {
+  const { width, height } = SHARE_SIZES.landscape;
+  const largest = Math.max(...CARD_IMAGE_WIDTHS);
+  const cardUrl = (w: number) => `${eventUrl(event)}card-${w}.webp`;
+  return {
+    src: cardUrl(largest),
+    width: largest,
+    height: Math.round((largest * height) / width),
+    srcSet: CARD_IMAGE_WIDTHS.map((w) => `${cardUrl(w)} ${w}w`).join(', '),
   };
 }
 

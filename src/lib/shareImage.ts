@@ -6,7 +6,7 @@ import { Resvg } from '@resvg/resvg-js';
 import satori, { type Font } from 'satori';
 import sharp from 'sharp';
 import { formatLongDate, formatTime, getEvents, type EventEntry } from './events';
-import { ShareCard, SHARE_SIZES, SiteShareCard, type ShareCardData, type ShareFormat } from './shareCard';
+import { CARD_IMAGE_WIDTHS, ShareCard, SHARE_SIZES, SiteShareCard, type ShareCardData, type ShareFormat } from './shareCard';
 import { SITE } from '../site';
 import { speakerInitials } from './speakers';
 
@@ -64,10 +64,13 @@ async function toShareCardData(event: EventEntry): Promise<ShareCardData> {
   };
 }
 
-async function toJpegResponse(card: ReactElement, size: { width: number; height: number }): Promise<Response> {
+async function renderPng(card: ReactElement, size: { width: number; height: number }, outputWidth = size.width): Promise<Buffer> {
   const svg = await satori(card, { ...size, fonts: await loadFonts() });
-  const png = new Resvg(svg, { fitTo: { mode: 'width', value: size.width } }).render().asPng();
-  const jpeg = await sharp(png).jpeg({ quality: 90, mozjpeg: true }).toBuffer();
+  return new Resvg(svg, { fitTo: { mode: 'width', value: outputWidth } }).render().asPng();
+}
+
+async function toJpegResponse(card: ReactElement, size: { width: number; height: number }): Promise<Response> {
+  const jpeg = await sharp(await renderPng(card, size)).jpeg({ quality: 90, mozjpeg: true }).toBuffer();
   return new Response(new Uint8Array(jpeg), { headers: { 'Content-Type': 'image/jpeg' } });
 }
 
@@ -75,9 +78,20 @@ export async function renderEventShareImage(event: EventEntry, format: ShareForm
   return toJpegResponse(createElement(ShareCard, { data: await toShareCardData(event), format }), SHARE_SIZES[format]);
 }
 
+export async function renderEventCardImage(event: EventEntry, width: number): Promise<Response> {
+  const card = createElement(ShareCard, { data: await toShareCardData(event), format: 'landscape' });
+  const webp = await sharp(await renderPng(card, SHARE_SIZES.landscape, width)).webp({ quality: 80 }).toBuffer();
+  return new Response(new Uint8Array(webp), { headers: { 'Content-Type': 'image/webp' } });
+}
+
 export async function eventShareImagePaths() {
   const events = await getEvents();
   return events.map((event) => ({ params: { id: event.id }, props: { event } }));
+}
+
+export async function eventCardImagePaths() {
+  const events = await getEvents();
+  return events.flatMap((event) => CARD_IMAGE_WIDTHS.map((width) => ({ params: { id: event.id, width: String(width) }, props: { event, width } })));
 }
 
 export async function renderShareImage(event?: EventEntry): Promise<Response> {
