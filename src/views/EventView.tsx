@@ -47,7 +47,7 @@ function EventView({ event, children }: EventViewProps) {
       <Detail>
         <Side>
           <Stack spacing={3}>
-            <EventBanner title={event.title} image={event.banner} />
+            <EventBanner title={event.title} image={event.cardImage} />
             <Typography variant="h2" component="h1">{event.title}</Typography>
             <FactList facts={facts} />
             {event.speakers.map((speaker) => (
@@ -80,7 +80,7 @@ function EventView({ event, children }: EventViewProps) {
               <Prose>{children}</Prose>
             </section>
             {event.rsvp && <RsvpForm id="rsvp" {...event.rsvp} />}
-            {event.slides && <SlidesViewer src={event.slides} title={event.title} thumbnail={event.slidesThumbnail} />}
+            {event.slides && <SlidesViewer src={event.slides} title={event.title} thumbnail={event.slidesThumbnail} framable={event.slidesFramable} />}
           </Stack>
         </Main>
       </Detail>

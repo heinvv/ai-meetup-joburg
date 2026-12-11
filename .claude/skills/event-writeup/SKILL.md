@@ -34,7 +34,7 @@ summary: 'Simon Stewart on the 2027 SDLC: specs in the repo, parallel agents, ad
 
 ## Body structure
 
-Replace the pre-event body. Aim for 400 to 550 words. Use `src/content/events/2026-11-sdlc-in-2027.md` and `2026-10-parallel-ai-coding-agents.md` as the reference for tone and length.
+Replace the pre-event body. Aim for 400 to 550 words. Use `src/content/events/2026-11-what-your-software-development-life-cycle-may-look-like-in-2027-thanks-to-ai.md` and `2026-10-parallel-ai-coding-agents-build-fast-keep-control.md` as the reference for tone and length.
 
 1. **Hook.** One bold sentence or two that sum up the talk's main idea:
    `**Writing code by hand is becoming the exception. Designing what to build is now the real work.**`

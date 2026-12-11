@@ -10,10 +10,11 @@ export interface SlidesViewerProps {
   src: string;
   title: string;
   thumbnail?: ImageData;
+  framable?: boolean;
 }
 
-export default function SlidesViewer({ src, title, thumbnail }: SlidesViewerProps) {
-  const media = toMedia(src);
+export default function SlidesViewer({ src, title, thumbnail, framable = false }: SlidesViewerProps) {
+  const media = toMedia(src, framable);
 
   return (
     <Stack component="section" spacing={2} aria-labelledby="slides-heading">

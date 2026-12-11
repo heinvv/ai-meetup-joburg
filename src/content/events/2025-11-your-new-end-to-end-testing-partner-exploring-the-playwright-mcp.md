@@ -5,7 +5,7 @@ location: Online
 summary: Using the Playwright MCP to automate writing end-to-end tests.
 speakers: [hein-van-vlastuin]
 meetupUrl: https://www.meetup.com/johannesburg-build-automate-with-ai/events/311760259/
-banner: ../../assets/events/2025-11-playwright-mcp.png
+banner: ../../assets/events/2025-11-your-new-end-to-end-testing-partner-exploring-the-playwright-mcp.png
 rsvps: 37
 ---
 

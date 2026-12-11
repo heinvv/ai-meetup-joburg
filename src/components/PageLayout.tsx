@@ -65,7 +65,7 @@ export default function PageLayout({ activeNav, children }: PageLayoutProps) {
             <a href={contactUrl()}>Contact</a>
             <a href={contactUrl('sponsor')}>Sponsor us</a>
             <a href={SITE.meetupGroup} {...linkTarget(SITE.meetupGroup)}>Also on Meetup</a>
-            {SITE.linkedin && <a href={SITE.linkedin} {...linkTarget(SITE.linkedin)}>LinkedIn</a>}
+            <a href={SITE.linkedin} {...linkTarget(SITE.linkedin)}>LinkedIn</a>
             <a href={SITE.github} {...linkTarget(SITE.github)}>GitHub</a>
           </FooterLinks>
         </Footer>

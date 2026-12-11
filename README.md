@@ -49,7 +49,7 @@ Everything lives in `src/content/`, one Markdown file per item. The schema is in
 
 ### Add an event
 
-Create `src/content/events/YYYY-MM-short-name.md`. The file name becomes the URL.
+Create `src/content/events/YYYY-MM-<full-title-slug>.md`, for example `2026-10-parallel-ai-coding-agents-build-fast-keep-control.md`. The file name becomes the URL, so use the whole title in lowercase kebab case. If you rename a published event, add a 301 from the old URL in `public/_redirects`.
 
 ```md
 ---
@@ -63,9 +63,9 @@ sponsors: [cyberpro-consulting]    # optional, file names in src/content/sponsor
 meetupUrl: https://www.meetup.com/johannesburg-build-automate-with-ai/events/313442544/
 rsvp: site                         # site (default) = RSVP form on the event page, meetup = link to Meetup
 attendees: 39                      # optional
-banner: ../../assets/events/2026-03-production-ready-ai-agents.png   # optional
+banner: ../../assets/events/2026-03-building-production-ready-ai-agents.png   # optional
 recording: https://www.youtube.com/watch?v=VIDEO_ID               # optional, see below
-slides: /slides/2026-03-production-ready-ai-agents.pdf               # optional, see below
+slides: /slides/2026-03-building-production-ready-ai-agents.pdf               # optional, see below
 notes: https://docs.google.com/document/d/…                         # optional
 code: https://github.com/…                                           # optional
 draft: false                       # true = only visible in `npm run dev`
@@ -99,12 +99,12 @@ npx wrangler secret put TURNSTILE_SECRET_KEY
 npx wrangler secret put RESEND_API_KEY
 ```
 
-Set `PUBLIC_TURNSTILE_SITE_KEY` as a build variable, and verify the sender domain in `RSVP_FROM_EMAIL` (in `wrangler.jsonc`) in Resend.
+The Turnstile site key (`0x4AAAAAAGpejsrYakUEduJ8`, widget `ai-meetup-joburg`) is public and set in `src/lib/turnstile.ts`; `npm run dev` uses Cloudflare's test key instead. `TURNSTILE_SECRET_KEY` must be the secret of that same widget. Verify the sender domain in `RSVP_FROM_EMAIL` (in `wrangler.jsonc`) in Resend.
 
 See who's coming:
 
 ```sh
-npx wrangler d1 execute ai-meetup-joburg --remote --command "SELECT name, email, created_at FROM rsvps WHERE event_id = '2027-01-example-upcoming' ORDER BY created_at"
+npx wrangler d1 execute ai-meetup-joburg --remote --command "SELECT name, email, created_at FROM rsvps WHERE event_id = '2027-01-example-next-talk-title' ORDER BY created_at"
 ```
 
 An event is "upcoming" when its date is in the future **at build time**. Rebuild the site after each meetup (or on a daily schedule) so it moves to Past events.
@@ -123,7 +123,9 @@ Set `recording:` to a YouTube or Google Drive link. Both play inside the page, b
 
 ### Banners
 
-Put the Meetup banner in `src/assets/events/` and point `banner:` at it. Astro converts it to WebP at build time. Events without a banner use the group banner, `src/assets/events/default.png`.
+Put the Meetup banner in `src/assets/events/` and point `banner:` at it. Astro converts it to WebP at build time. Events without a banner use the group banner, `src/assets/events/default.png`. Event cards and event pages show the generated share image (`/events/<id>/share.jpg`) instead.
+
+The recording player shows the video's own preview frame. If Google Drive picks a poor frame, save a still as `src/assets/events/<event-id>-recording.jpg` and set `recordingPoster: ../../assets/events/<event-id>-recording.jpg`.
 
 ## Contributing
 

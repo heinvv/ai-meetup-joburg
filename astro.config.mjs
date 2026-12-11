@@ -19,7 +19,7 @@ const externalLinksInNewTab = () => ({
 export default defineConfig({
   site: 'https://aimeetup.joburg',
   markdown: { processor: satteri({ hastPlugins: [externalLinksInNewTab] }) },
-  image: { domains: ['i.ytimg.com', 'lh3.googleusercontent.com'] },
+  image: { remotePatterns: [{ protocol: 'https' }] },
   integrations: [react(), sitemap({ filter: (page) => !page.includes('/design-system/') && !page.includes('/demo/') })],
   adapter: cloudflare({ imageService: 'compile', prerenderEnvironment: 'node' }),
   vite: {

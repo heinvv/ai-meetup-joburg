@@ -4,6 +4,7 @@ import defaultBanner from '../assets/events/default.png';
 import { SITE } from '../site';
 import { toThumbnailUrl } from './media';
 import { googleCalendarUrl, icsPath } from './calendar';
+import { SHARE_SIZES } from './shareCard';
 import { absoluteUrl, shareLinks } from './social';
 import { TURNSTILE_SITE_KEY } from './turnstile';
 import { sortSpeakers, speakerInitials } from './speakers';
@@ -82,6 +83,7 @@ export async function toEventSummary(event: EventEntry): Promise<EventSummary> {
     rsvpUrl: rsvp === 'site' ? `${eventUrl(event)}#rsvp` : meetupUrl ?? SITE.meetupGroup,
     cardMeta,
     banner: await getBannerImage(event),
+    cardImage: { src: `${eventUrl(event)}share.jpg`, ...SHARE_SIZES.landscape },
   };
 }
 
@@ -103,8 +105,40 @@ async function toSquareImageData(image: ImageMetadata, size: number): Promise<Im
   return { src: img.src, width: size, height: size };
 }
 
+interface WebPage {
+  framable: boolean;
+  image?: string;
+}
+
+const webPages = new Map<string, Promise<WebPage>>();
+
+function inspectWebPage(url: string): Promise<WebPage> {
+  if (!webPages.has(url)) webPages.set(url, fetchWebPage(url));
+  return webPages.get(url)!;
+}
+
+async function fetchWebPage(url: string): Promise<WebPage> {
+  if (!/^https?:\/\//.test(url) || toThumbnailUrl(url)) return { framable: false };
+
+  try {
+    const response = await fetch(url, { redirect: 'follow' });
+    if (!response.ok) return { framable: false };
+    const frameOptions = response.headers.get('x-frame-options');
+    const frameAncestors = response.headers.get('content-security-policy')?.match(/frame-ancestors([^;]*)/)?.[1].trim();
+    const html = await response.text();
+    const ogImage = html.match(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i)?.[1];
+    return {
+      framable: !frameOptions && (!frameAncestors || frameAncestors.includes('*')),
+      image: ogImage && new URL(ogImage, response.url).href,
+    };
+  } catch (error) {
+    console.warn(`Could not inspect ${url}: ${(error as Error).message}`);
+    return { framable: false };
+  }
+}
+
 export async function getMediaThumbnail(url: string): Promise<ImageData | undefined> {
-  const remoteUrl = toThumbnailUrl(url);
+  const remoteUrl = toThumbnailUrl(url) ?? (await inspectWebPage(url)).image;
   if (!remoteUrl) return undefined;
 
   try {
@@ -114,6 +148,11 @@ export async function getMediaThumbnail(url: string): Promise<ImageData | undefi
     console.warn(`Thumbnail unavailable for ${url}: ${(error as Error).message}`);
     return undefined;
   }
+}
+
+async function getRecordingThumbnail(event: EventEntry, recording: string, fallback: ImageData): Promise<ImageData> {
+  if (event.data.recordingPoster) return toImageData(event.data.recordingPoster, 1280, 'webp');
+  return (await getMediaThumbnail(recording)) ?? fallback;
 }
 
 export async function toEventDetail(event: EventEntry): Promise<EventDetail> {
@@ -153,9 +192,10 @@ export async function toEventDetail(event: EventEntry): Promise<EventDetail> {
       : undefined,
     rsvps,
     recording,
-    recordingThumbnail: recording ? await getMediaThumbnail(recording) : undefined,
+    recordingThumbnail: recording ? await getRecordingThumbnail(event, recording, summary.cardImage) : undefined,
     slides,
-    slidesThumbnail: slides ? await getMediaThumbnail(slides) : undefined,
+    slidesThumbnail: slides ? (await getMediaThumbnail(slides)) ?? summary.cardImage : undefined,
+    slidesFramable: slides ? (await inspectWebPage(slides)).framable : false,
     actions,
     speakers,
     sponsors,

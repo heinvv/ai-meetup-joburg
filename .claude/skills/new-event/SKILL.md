@@ -5,7 +5,7 @@ description: Create an upcoming AI Meetup Joburg event from a meetup.com event U
 
 # New event from Meetup
 
-Creates `src/content/events/YYYY-MM-<slug>.md` for an upcoming event, plus any missing speaker files. The schema is in `src/content.config.ts`; read it first, because it is the source of truth for field names.
+Creates `src/content/events/YYYY-MM-<title-slug>.md` for an upcoming event, plus any missing speaker files. The schema is in `src/content.config.ts`; read it first, because it is the source of truth for field names.
 
 ## Input
 
@@ -63,7 +63,7 @@ Download the Meetup featured image to `src/assets/events/<file-slug>.<ext>`, kee
 
 ## 5. Write the event file
 
-File name: `YYYY-MM-<short-kebab-slug>.md`, using the event month.
+File name: `YYYY-MM-<title-slug>.md`, using the event month. The file name is the page URL (`/events/<file name>/`), so `<title-slug>` is the full event title in lowercase kebab case: strip accents, replace every run of other characters with one hyphen, and trim hyphens at the ends. For example, "Parallel AI Coding Agents: Build Fast, Keep Control" in October 2026 becomes `2026-10-parallel-ai-coding-agents-build-fast-keep-control.md`. Use the same name for the banner.
 
 ```md
 ---
@@ -74,7 +74,7 @@ summary: 'Speaker Name on <topic>: <what attendees will learn>.'
 speakers: [speaker-slug]
 sponsors: [sponsor-slug]
 meetupUrl: https://www.meetup.com/johannesburg-build-automate-with-ai/events/123/
-banner: ../../assets/events/2027-01-short-slug.jpg
+banner: ../../assets/events/2027-01-talk-title.jpg
 draft: true
 ---
 
