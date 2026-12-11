@@ -99,12 +99,12 @@ npx wrangler secret put TURNSTILE_SECRET_KEY
 npx wrangler secret put RESEND_API_KEY
 ```
 
-Set `PUBLIC_TURNSTILE_SITE_KEY` as a build variable, and verify the sender domain in `RSVP_FROM_EMAIL` (in `wrangler.jsonc`) in Resend.
+Set `PUBLIC_TURNSTILE_SITE_KEY` as a build variable (Workers & Pages → ai-meetup-joburg → Settings → Build → Variables and secrets), and verify the sender domain in `RSVP_FROM_EMAIL` (in `wrangler.jsonc`) in Resend. Without the build variable the site falls back to Cloudflare's test key, whose tokens the real secret rejects, so every form fails with "The spam check failed". The Cloudflare build stops with an error when it is missing.
 
 See who's coming:
 
 ```sh
-npx wrangler d1 execute ai-meetup-joburg --remote --command "SELECT name, email, created_at FROM rsvps WHERE event_id = '2027-01-example-upcoming' ORDER BY created_at"
+npx wrangler d1 execute ai-meetup-joburg --remote --command "SELECT name, email, created_at FROM rsvps WHERE event_id = '2027-01-example-next-talk-title' ORDER BY created_at"
 ```
 
 An event is "upcoming" when its date is in the future **at build time**. Rebuild the site after each meetup (or on a daily schedule) so it moves to Past events.
