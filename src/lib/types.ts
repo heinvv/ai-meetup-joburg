@@ -14,6 +14,7 @@ export interface EventSummary {
   rsvpUrl: string;
   cardMeta: string;
   banner: ImageData;
+  cardImage: ImageData;
 }
 
 export interface EventAction {
@@ -61,6 +62,7 @@ export interface EventDetail extends EventSummary {
   recordingThumbnail?: ImageData;
   slides?: string;
   slidesThumbnail?: ImageData;
+  slidesFramable: boolean;
   actions: EventAction[];
   speakers: SpeakerRef[];
   sponsors: SponsorRef[];

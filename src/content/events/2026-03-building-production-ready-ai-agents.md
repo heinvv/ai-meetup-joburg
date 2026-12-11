@@ -7,7 +7,7 @@ speakers: [simon-stewart]
 sponsors: [cyberpro-consulting]
 meetupUrl: https://www.meetup.com/johannesburg-build-automate-with-ai/events/313442544/
 rsvps: 43
-banner: ../../assets/events/2026-03-production-ready-ai-agents.png
+banner: ../../assets/events/2026-03-building-production-ready-ai-agents.png
 recording: https://drive.google.com/file/d/1ChuBltB1Z8NtzPxm6kpjKc9pUOSM45Re/view?usp=sharing
 slides: https://drive.google.com/file/d/1xKGNEjZD7R6J5ez5PharGTA8ZzVtN8lr/view?usp=sharing
 ---

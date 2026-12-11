@@ -18,6 +18,7 @@ const events = defineCollection({
       rsvps: z.number().int().optional(),
       banner: image().optional(),
       recording: z.url().optional(),
+      recordingPoster: image().optional(),
       slides: z.string().optional(),
       notes: z.url().optional(),
       code: z.url().optional(),

@@ -3,7 +3,7 @@ export type Media =
   | { kind: 'pdf'; src: string }
   | { kind: 'link'; openUrl: string; host: string };
 
-export function toMedia(url: string): Media {
+export function toMedia(url: string, framable = false): Media {
   if (url.startsWith('/')) return { kind: 'pdf', src: url };
 
   const u = new URL(url);
@@ -18,7 +18,15 @@ export function toMedia(url: string): Media {
   const gamma = host === 'gamma.app' && u.pathname.match(/\/docs\/(?:.*-)?([a-z0-9]+)$/i);
   if (gamma) return { kind: 'embed', embedUrl: `https://gamma.app/embed/${gamma[1]}`, openUrl: url, host: 'Gamma' };
 
+  if (framable) return { kind: 'embed', embedUrl: url, openUrl: url, host };
+
   return { kind: 'link', openUrl: url, host };
+}
+
+export function isYouTube(url: string): boolean {
+  if (url.startsWith('/')) return false;
+  const host = new URL(url).hostname.replace(/^www\./, '');
+  return host === 'youtu.be' || host.endsWith('youtube.com');
 }
 
 export function toThumbnailUrl(url: string): string | undefined {

@@ -80,7 +80,7 @@ function EventView({ event, children }: EventViewProps) {
               <Prose>{children}</Prose>
             </section>
             {event.rsvp && <RsvpForm id="rsvp" {...event.rsvp} />}
-            {event.slides && <SlidesViewer src={event.slides} title={event.title} thumbnail={event.slidesThumbnail} />}
+            {event.slides && <SlidesViewer src={event.slides} title={event.title} thumbnail={event.slidesThumbnail} framable={event.slidesFramable} />}
           </Stack>
         </Main>
       </Detail>

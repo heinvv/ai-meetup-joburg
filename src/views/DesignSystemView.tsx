@@ -29,8 +29,8 @@ import { Demo, LogoTile, Specimen, SwatchColour } from './DesignSystemView.style
 const placeholderBanner: ImageData = { src: '', width: 0, height: 0 };
 
 const sampleEvents: EventSummary[] = [
-  { href: '#', title: 'Second upcoming talk', summary: '', date: 'Tue, 16 Feb 2027', time: '7pm (SAST)', location: 'Online', rsvpUrl: '#', cardMeta: '', banner: placeholderBanner },
-  { href: '#a', title: 'Third upcoming talk', summary: '', date: 'Tue, 16 Mar 2027', time: '7pm (SAST)', location: 'Online', rsvpUrl: '#', cardMeta: '', banner: placeholderBanner },
+  { href: '#', title: 'Second upcoming talk', summary: '', date: 'Tue, 16 Feb 2027', time: '7pm (SAST)', location: 'Online', rsvpUrl: '#', cardMeta: '', banner: placeholderBanner, cardImage: placeholderBanner },
+  { href: '#a', title: 'Third upcoming talk', summary: '', date: 'Tue, 16 Mar 2027', time: '7pm (SAST)', location: 'Online', rsvpUrl: '#', cardMeta: '', banner: placeholderBanner, cardImage: placeholderBanner },
 ];
 
 const logos: { name: string; use: string; file: string; tone: 'light' | 'dark'; png: boolean }[] = [

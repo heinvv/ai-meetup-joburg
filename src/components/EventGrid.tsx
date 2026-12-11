@@ -7,7 +7,7 @@ export default function EventGrid({ events }: { events: EventSummary[] }) {
     <Grid container spacing={{ xs: 4, md: 3 }} rowSpacing={5}>
       {events.map((event) => (
         <Grid key={event.href} size={{ xs: 12, sm: 6 }}>
-          <EventCard href={event.href} meta={event.cardMeta} title={event.title} banner={event.banner} />
+          <EventCard href={event.href} meta={event.cardMeta} title={event.title} banner={event.cardImage} />
         </Grid>
       ))}
     </Grid>
