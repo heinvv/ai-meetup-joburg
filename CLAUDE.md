@@ -33,7 +33,8 @@ Astro site for aimeetup.joburg. All UI is React + TypeScript + MUI. Astro only h
 
 - Events, speakers and sponsors are Markdown files in `src/content/`, with the schema in `src/content.config.ts`.
 - Event files are named `YYYY-MM-<full-title-slug>.md` (the whole title in lowercase kebab case, accents stripped), because the file name is the URL `/events/<file name>/`. The banner in `src/assets/events/` uses the same name. When a published event's file is renamed, add a 301 from the old URL in `public/_redirects`.
-- Event cards show the generated share image (`/events/<id>/share.jpg`, the same one used for link previews). The Meetup banner is only shown on the event page.
+- Event cards and the event page show the generated share image (`/events/<id>/share.jpg`, the same one used for link previews), not the Meetup banner.
+- The recording player shows the video's own preview frame (YouTube, or the frame Google Drive picks). When that frame is poor, set `recordingPoster:` to a still saved in `src/assets/events/<event-id>-recording.jpg`.
 - Speaker photos go in `src/assets/speakers/` and are set with `photo:` in the speaker's file. They're used on the speakers page and in event share images; without one, initials are shown.
 - Every event gets share images at `/events/<id>/share.jpg`, `share-square.jpg` and `share-story.jpg`, generated at build time. Nothing to do when adding an event.
 - Recordings and slides are links (YouTube, Google Drive, Gamma or any web page). Don't commit video files.

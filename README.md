@@ -123,7 +123,9 @@ Set `recording:` to a YouTube or Google Drive link. Both play inside the page, b
 
 ### Banners
 
-Put the Meetup banner in `src/assets/events/` and point `banner:` at it. Astro converts it to WebP at build time. Events without a banner use the group banner, `src/assets/events/default.png`.
+Put the Meetup banner in `src/assets/events/` and point `banner:` at it. Astro converts it to WebP at build time. Events without a banner use the group banner, `src/assets/events/default.png`. Event cards and event pages show the generated share image (`/events/<id>/share.jpg`) instead.
+
+The recording player shows the video's own preview frame. If Google Drive picks a poor frame, save a still as `src/assets/events/<event-id>-recording.jpg` and set `recordingPoster: ../../assets/events/<event-id>-recording.jpg`.
 
 ## Contributing
 

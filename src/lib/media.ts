@@ -23,12 +23,6 @@ export function toMedia(url: string, framable = false): Media {
   return { kind: 'link', openUrl: url, host };
 }
 
-export function isYouTube(url: string): boolean {
-  if (url.startsWith('/')) return false;
-  const host = new URL(url).hostname.replace(/^www\./, '');
-  return host === 'youtu.be' || host.endsWith('youtube.com');
-}
-
 export function toThumbnailUrl(url: string): string | undefined {
   if (url.startsWith('/')) return undefined;
 

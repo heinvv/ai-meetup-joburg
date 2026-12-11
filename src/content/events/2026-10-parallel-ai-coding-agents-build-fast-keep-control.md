@@ -6,6 +6,7 @@ summary: 'Chaïm Zonnenberg on running 10 to 15 AI coding sessions in parallel w
 speakers: [chaim-zonnenberg]
 meetupUrl: https://www.meetup.com/johannesburg-build-automate-with-ai/events/316675771/
 rsvps: 50
+recording: https://drive.google.com/file/d/1X_QgKDpEh5il48YXaCdMC9vyZ3Q3RJVg/view?usp=sharing
 slides: https://www.software-assist.nl/talk/parallel-agents
 ---
 

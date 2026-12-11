@@ -2,7 +2,7 @@ import { getCollection, getEntries, type CollectionEntry } from 'astro:content';
 import { getImage } from 'astro:assets';
 import defaultBanner from '../assets/events/default.png';
 import { SITE } from '../site';
-import { isYouTube, toThumbnailUrl } from './media';
+import { toThumbnailUrl } from './media';
 import { googleCalendarUrl, icsPath } from './calendar';
 import { SHARE_SIZES } from './shareCard';
 import { absoluteUrl, shareLinks } from './social';
@@ -152,8 +152,7 @@ export async function getMediaThumbnail(url: string): Promise<ImageData | undefi
 
 async function getRecordingThumbnail(event: EventEntry, recording: string, fallback: ImageData): Promise<ImageData> {
   if (event.data.recordingPoster) return toImageData(event.data.recordingPoster, 1280, 'webp');
-  if (isYouTube(recording)) return (await getMediaThumbnail(recording)) ?? fallback;
-  return fallback;
+  return (await getMediaThumbnail(recording)) ?? fallback;
 }
 
 export async function toEventDetail(event: EventEntry): Promise<EventDetail> {
@@ -195,7 +194,7 @@ export async function toEventDetail(event: EventEntry): Promise<EventDetail> {
     recording,
     recordingThumbnail: recording ? await getRecordingThumbnail(event, recording, summary.cardImage) : undefined,
     slides,
-    slidesThumbnail: slides ? await getMediaThumbnail(slides) : undefined,
+    slidesThumbnail: slides ? (await getMediaThumbnail(slides)) ?? summary.cardImage : undefined,
     slidesFramable: slides ? (await inspectWebPage(slides)).framable : false,
     actions,
     speakers,
