@@ -17,7 +17,7 @@ import { Prose } from '../components/common.styles';
 import { withTheme } from '../components/theme';
 import { linkTarget } from '../lib/media';
 import type { EventDetail } from '../lib/types';
-import { Detail, Main, Side } from './EventView.styles';
+import { Detail, Main, Side, SideExtras } from './EventView.styles';
 
 interface EventViewProps {
   event: EventDetail;
@@ -60,18 +60,6 @@ function EventView({ event, children }: EventViewProps) {
             ))}
             {event.rsvp && <RsvpDialog {...event.rsvp} />}
             <EventActions actions={event.actions} />
-            <ShareButtons {...event.share} />
-            {event.sponsors.length > 0 && (
-              <Typography variant="meta" component="p">
-                Thanks to our {event.sponsors.length > 1 ? 'sponsors' : 'sponsor'}{' '}
-                {event.sponsors.map((sponsor, i) => (
-                  <Fragment key={sponsor.website}>
-                    {i > 0 && ', '}
-                    <Link href={sponsor.website} {...linkTarget(sponsor.website)}>{sponsor.name}</Link>
-                  </Fragment>
-                ))}
-              </Typography>
-            )}
           </Stack>
         </Side>
 
@@ -88,6 +76,23 @@ function EventView({ event, children }: EventViewProps) {
             {event.slides && <SlidesViewer src={event.slides} title={event.title} thumbnail={event.slidesThumbnail} framable={event.slidesFramable} />}
           </Stack>
         </Main>
+
+        <SideExtras>
+          <Stack spacing={3}>
+            <ShareButtons {...event.share} />
+            {event.sponsors.length > 0 && (
+              <Typography variant="meta" component="p">
+                Thanks to our {event.sponsors.length > 1 ? 'sponsors' : 'sponsor'}{' '}
+                {event.sponsors.map((sponsor, i) => (
+                  <Fragment key={sponsor.website}>
+                    {i > 0 && ', '}
+                    <Link href={sponsor.website} {...linkTarget(sponsor.website)}>{sponsor.name}</Link>
+                  </Fragment>
+                ))}
+              </Typography>
+            )}
+          </Stack>
+        </SideExtras>
       </Detail>
     </PageLayout>
   );
