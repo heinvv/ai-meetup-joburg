@@ -1,6 +1,6 @@
 import Stack from '@mui/material/Stack';
 import type { EventAction } from '../lib/types';
-import { ActionButton } from './EventActions.styles';
+import { ActionButton } from './common.styles';
 import { linkTarget } from '../lib/media';
 
 export default function EventActions({ actions }: { actions: EventAction[] }) {

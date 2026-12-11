@@ -3,7 +3,9 @@ import { getImage } from 'astro:assets';
 import defaultBanner from '../assets/events/default.png';
 import { SITE } from '../site';
 import { toThumbnailUrl } from './media';
+import { googleCalendarUrl, icsPath } from './calendar';
 import { absoluteUrl, shareLinks } from './social';
+import { TURNSTILE_SITE_KEY } from './turnstile';
 import { sortSpeakers, speakerInitials } from './speakers';
 import type { EventAction, EventDetail, EventSummary, ImageData, SpeakerProfile, SponsorProfile } from './types';
 
@@ -62,7 +64,7 @@ export function formatTime(date: Date): string {
 }
 
 export async function toEventSummary(event: EventEntry): Promise<EventSummary> {
-  const { title, summary, date, location, meetupUrl, rsvps, recording, slides } = event.data;
+  const { title, summary, date, location, meetupUrl, rsvp, rsvps, recording, slides } = event.data;
   const cardMeta = [
     formatMonth(date),
     rsvps && `${rsvps} RSVPs`,
@@ -77,7 +79,7 @@ export async function toEventSummary(event: EventEntry): Promise<EventSummary> {
     date: formatDate(date),
     time: formatTime(date),
     location,
-    rsvpUrl: meetupUrl ?? SITE.meetupGroup,
+    rsvpUrl: rsvp === 'site' ? `${eventUrl(event)}#rsvp` : meetupUrl ?? SITE.meetupGroup,
     cardMeta,
     banner: await getBannerImage(event),
   };
@@ -115,17 +117,17 @@ export async function getMediaThumbnail(url: string): Promise<ImageData | undefi
 }
 
 export async function toEventDetail(event: EventEntry): Promise<EventDetail> {
-  const { rsvps, recording, slides, notes, code, meetupUrl } = event.data;
+  const { rsvps, recording, slides, notes, code, rsvp, videoUrl } = event.data;
   const upcoming = isUpcoming(event);
+  const rsvpOnSite = upcoming && rsvp === 'site';
   const summary = await toEventSummary(event);
 
   const actions: EventAction[] = [
-    upcoming && { label: 'RSVP on Meetup', href: summary.rsvpUrl, primary: true },
+    upcoming && !rsvpOnSite && { label: 'RSVP on Meetup', href: summary.rsvpUrl, primary: true },
     recording && { label: '▶ Watch the recording', href: recording, primary: true },
     slides && { label: 'Slides', href: slides },
     notes && { label: 'Meeting notes', href: notes },
     code && { label: 'Demo code', href: code },
-    !upcoming && meetupUrl && { label: 'Event page on Meetup ↗', href: meetupUrl },
   ].filter((a): a is EventAction => Boolean(a));
 
   const speakers = (await getEntries(event.data.speakers)).map((s) => ({
@@ -144,6 +146,11 @@ export async function toEventDetail(event: EventEntry): Promise<EventDetail> {
   return {
     ...summary,
     upcoming,
+    eventId: event.id,
+    videoUrl,
+    rsvp: rsvpOnSite
+      ? { eventId: event.id, turnstileSiteKey: TURNSTILE_SITE_KEY, googleCalendarUrl: googleCalendarUrl(event), icsUrl: icsPath(event) }
+      : undefined,
     rsvps,
     recording,
     recordingThumbnail: recording ? await getMediaThumbnail(recording) : undefined,

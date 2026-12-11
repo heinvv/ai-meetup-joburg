@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactView from '../views/ContactView';
+import { TURNSTILE_SITE_KEY } from '../lib/turnstile';
+---
+
+<BaseLayout title="Contact" description="Get in touch about sponsoring, speaking at or anything else to do with AI Meetup Joburg.">
+  <ContactView client:load turnstileSiteKey={TURNSTILE_SITE_KEY} />
+</BaseLayout>

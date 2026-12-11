@@ -1,0 +1,18 @@
+---
+import { env } from 'cloudflare:workers';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DemoView from '../views/DemoView';
+import { getDemoData } from '../lib/demo';
+
+export const prerender = false;
+
+if (import.meta.env.PROD) {
+  return new Response('Not found', { status: 404 });
+}
+
+const data = await getDemoData(env);
+---
+
+<BaseLayout title="RSVP demo" noindex>
+  <DemoView client:load data={data} />
+</BaseLayout>

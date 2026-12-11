@@ -5,8 +5,7 @@ import PageHeader from '../components/PageHeader';
 import PageLayout from '../components/PageLayout';
 import { withTheme } from '../components/theme';
 import type { EventSummary } from '../lib/types';
-import { SITE } from '../site';
-import { linkTarget } from '../lib/media';
+import { contactUrl } from '../lib/contactOptions';
 
 function UpcomingView({ events }: { events: EventSummary[] }) {
   return (
@@ -17,7 +16,7 @@ function UpcomingView({ events }: { events: EventSummary[] }) {
 
       {events.length === 0 ? (
         <Typography variant="lead">
-          Nothing announced yet. <Link href={SITE.meetupGroup} {...linkTarget(SITE.meetupGroup)}>Join the group on Meetup</Link> to hear about the next one first.
+          Nothing announced yet. Want to give a talk at the next one? <Link href={contactUrl('speaking')}>Get in touch</Link>.
         </Typography>
       ) : (
         <EventList events={events} showSummary />

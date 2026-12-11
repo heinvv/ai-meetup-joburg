@@ -1,3 +1,4 @@
+import Button from '@mui/material/Button';
 import { styled } from '@mui/material/styles';
 
 export const SectionHead = styled('div')(({ theme }) => ({
@@ -14,3 +15,21 @@ export const Prose = styled('div')(({ theme }) => ({
   '& h2, & h3': { ...theme.typography.h3, marginTop: theme.spacing(3) },
   '& ul': { paddingLeft: 22 },
 }));
+
+export const ButtonRow = styled('div')(({ theme }) => ({
+  display: 'flex',
+  flexWrap: 'wrap',
+  gap: theme.spacing(1),
+}));
+
+export const TurnstileSlot = styled('div')({
+  minHeight: 65,
+});
+
+export const ActionButton = styled(Button)(({ theme }) => ({
+  justifyContent: 'flex-start',
+  borderRadius: 12,
+  padding: theme.spacing(1.75, 2.25),
+  fontSize: 16,
+  '&.MuiButton-outlined': { borderColor: theme.palette.divider },
+})) as typeof Button;

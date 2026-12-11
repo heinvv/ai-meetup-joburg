@@ -10,6 +10,7 @@ import PageLayout from '../components/PageLayout';
 import { SectionHead } from '../components/common.styles';
 import { withTheme } from '../components/theme';
 import type { EventSummary } from '../lib/types';
+import { contactUrl } from '../lib/contactOptions';
 import { SITE } from '../site';
 import { Hero, HeroSide, Upcoming } from './HomeView.styles';
 import { linkTarget } from '../lib/media';
@@ -38,7 +39,7 @@ function HomeView({ next, later, past }: HomeViewProps) {
               ) : (
                 <>
                   <Typography variant="display">The next meetup is being planned</Typography>
-                  <Typography variant="lead">{SITE.description} Join the group on Meetup to hear first.</Typography>
+                  <Typography variant="lead">{SITE.description} Want to speak or sponsor the next one? Get in touch.</Typography>
                 </>
               )}
             </Stack>
@@ -55,8 +56,8 @@ function HomeView({ next, later, past }: HomeViewProps) {
                   ]}
                 />
               )}
-              <Button variant="contained" color="secondary" href={next?.rsvpUrl ?? SITE.meetupGroup} {...linkTarget(next?.rsvpUrl ?? SITE.meetupGroup)}>
-                {next ? 'RSVP on Meetup' : 'Join on Meetup'}
+              <Button variant="contained" color="secondary" href={next?.rsvpUrl ?? contactUrl()} {...linkTarget(next?.rsvpUrl ?? contactUrl())}>
+                {next ? 'RSVP' : 'Get in touch'}
               </Button>
             </HeroSide>
           </Grid>

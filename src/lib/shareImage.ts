@@ -4,12 +4,16 @@ import { join } from 'node:path';
 import { createElement } from 'react';
 import { Resvg } from '@resvg/resvg-js';
 import satori, { type Font } from 'satori';
-import sharp from 'sharp';
+import sharp, { type OverlayOptions } from 'sharp';
+import defaultBanner from '../assets/events/default.png';
 import { formatLongDate, formatTime, getEvents, type EventEntry } from './events';
 import { ShareCard, SHARE_SIZES, type ShareCardData, type ShareFormat } from './shareCard';
+import { SHARE_IMAGE_SIZE } from './seo';
 import { speakerInitials } from './speakers';
 
 const PORTRAIT_SIZE = 720;
+const SHARE_LOGO_HEIGHT = 96;
+const SHARE_LOGO_INSET = 28;
 
 const fromRoot = (...path: string[]) => join(process.cwd(), ...path);
 
@@ -74,4 +78,31 @@ export async function renderEventShareImage(event: EventEntry, format: ShareForm
 export async function eventShareImagePaths() {
   const events = await getEvents();
   return events.map((event) => ({ params: { id: event.id }, props: { event } }));
+}
+
+function sourceFile(image: LocalImage): string {
+  if (!image.fsPath) throw new Error(`No source file for image ${image.src}`);
+  return image.fsPath;
+}
+
+async function shareLogo(): Promise<OverlayOptions> {
+  const logo = await sharp(await readFile(fromRoot('public/brand/logo-horizontal-on-navy.svg')), { density: 300 })
+    .resize({ height: SHARE_LOGO_HEIGHT })
+    .png()
+    .toBuffer({ resolveWithObject: true });
+  return {
+    input: logo.data,
+    left: SHARE_IMAGE_SIZE.width - logo.info.width - SHARE_LOGO_INSET,
+    top: SHARE_IMAGE_SIZE.height - logo.info.height - SHARE_LOGO_INSET,
+  };
+}
+
+export async function renderShareImage(event?: EventEntry): Promise<Response> {
+  if (event) return renderEventShareImage(event, 'landscape');
+  const jpeg = await sharp(sourceFile(defaultBanner))
+    .resize({ ...SHARE_IMAGE_SIZE, fit: 'cover', kernel: 'lanczos3' })
+    .composite([await shareLogo()])
+    .jpeg({ quality: 88, mozjpeg: true })
+    .toBuffer();
+  return new Response(new Uint8Array(jpeg), { headers: { 'Content-Type': 'image/jpeg' } });
 }

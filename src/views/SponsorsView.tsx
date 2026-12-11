@@ -9,7 +9,10 @@ import PageHeader from '../components/PageHeader';
 import PageLayout from '../components/PageLayout';
 import { withTheme } from '../components/theme';
 import type { SponsorProfile } from '../lib/types';
+import { SPONSOR_OFFERS, contactUrl } from '../lib/contactOptions';
 import { SITE } from '../site';
+import { SectionHead } from '../components/common.styles';
+import { OfferCard, WaysToHelp } from './SponsorsView.styles';
 import { linkTarget } from '../lib/media';
 
 function SponsorsView({ sponsors }: { sponsors: SponsorProfile[] }) {
@@ -37,11 +40,33 @@ function SponsorsView({ sponsors }: { sponsors: SponsorProfile[] }) {
         ))}
       </Grid>
 
+      <WaysToHelp aria-labelledby="ways-heading">
+        <SectionHead>
+          <Typography id="ways-heading" variant="h2">Ways to help</Typography>
+        </SectionHead>
+        <Grid container spacing={2.5}>
+          {SPONSOR_OFFERS.map((offer) => (
+            <Grid key={offer.id} size={{ xs: 12, sm: 6, md: 4 }}>
+              <OfferCard>
+                <CardActionArea href={contactUrl('sponsor', offer.id)}>
+                  <CardContent>
+                    <Stack spacing={1}>
+                      <Typography variant="h4" component="h3">{offer.label}</Typography>
+                      <Typography variant="body2">{offer.description}</Typography>
+                    </Stack>
+                  </CardContent>
+                </CardActionArea>
+              </OfferCard>
+            </Grid>
+          ))}
+        </Grid>
+      </WaysToHelp>
+
       <CtaBanner
-        title="Sponsor a meetup"
+        title="Back the next meetup"
         body={`Reach ${SITE.members} developers and builders in Johannesburg who work with AI every day.`}
-        actionLabel="Get in touch"
-        actionHref={SITE.meetupGroup}
+        actionLabel="Become a sponsor"
+        actionHref={contactUrl('sponsor')}
       />
     </PageLayout>
   );

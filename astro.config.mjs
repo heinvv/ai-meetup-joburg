@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
+import cloudflare from '@astrojs/cloudflare';
 import { satteri } from '@astrojs/markdown-satteri';
 
 const externalLinksInNewTab = () => ({
@@ -19,8 +20,12 @@ export default defineConfig({
   site: 'https://aimeetup.joburg',
   markdown: { processor: satteri({ hastPlugins: [externalLinksInNewTab] }) },
   image: { domains: ['i.ytimg.com', 'lh3.googleusercontent.com'] },
-  integrations: [react(), sitemap({ filter: (page) => !page.includes('/design-system/') })],
+  integrations: [react(), sitemap({ filter: (page) => !page.includes('/design-system/') && !page.includes('/demo/') })],
+  adapter: cloudflare({ imageService: 'compile', prerenderEnvironment: 'node' }),
   vite: {
-    ssr: { noExternal: ['@mui/material', '@mui/system', '@mui/utils', '@mui/styled-engine'] },
+    ssr: {
+      noExternal: ['@mui/material', '@mui/system', '@mui/utils', '@mui/styled-engine'],
+      optimizeDeps: { exclude: ['@resvg/resvg-js', 'satori', 'sharp'] },
+    },
   },
 });

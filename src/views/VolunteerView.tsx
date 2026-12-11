@@ -4,6 +4,7 @@ import PageHeader from '../components/PageHeader';
 import PageLayout from '../components/PageLayout';
 import RoleCard from '../components/RoleCard';
 import { withTheme } from '../components/theme';
+import { contactUrl } from '../lib/contactOptions';
 import { SITE } from '../site';
 
 const ROLES = [
@@ -13,7 +14,7 @@ const ROLES = [
     description:
       'Give a 20 to 40 minute talk with a live demo on something you have built or learned with AI. First-time speakers are welcome, and we are happy to help you shape the talk.',
     actionLabel: 'Propose a talk',
-    actionHref: SITE.meetupGroup,
+    actionHref: contactUrl('speaking'),
   },
   {
     commitment: 'A few hours a month',
@@ -21,7 +22,7 @@ const ROLES = [
     description:
       'Join the organising team: plan upcoming sessions, find and brief speakers, and look after the Meetup group.',
     actionLabel: 'Join the team',
-    actionHref: SITE.meetupGroup,
+    actionHref: contactUrl('volunteer'),
   },
   {
     commitment: 'One evening',
@@ -29,7 +30,7 @@ const ROLES = [
     description:
       'Be the MC on the night: welcome everyone, introduce the speaker, keep time and run the questions from the chat.',
     actionLabel: 'Offer to host',
-    actionHref: SITE.meetupGroup,
+    actionHref: contactUrl('volunteer'),
   },
   {
     commitment: 'An hour after a session',
@@ -37,7 +38,7 @@ const ROLES = [
     description:
       'Turn a session into a short recap for this site, with the key ideas, links and timestamps for the recording.',
     actionLabel: 'Offer to write',
-    actionHref: SITE.meetupGroup,
+    actionHref: contactUrl('volunteer'),
   },
   {
     commitment: 'Whenever suits you',
@@ -75,9 +76,9 @@ function VolunteerView() {
 
       <CtaBanner
         title="Not sure where to start?"
-        body="Message the organisers on Meetup and tell us what you'd like to do. We'll find a good fit."
-        actionLabel="Message us on Meetup"
-        actionHref={SITE.meetupGroup}
+        body="Send the organisers a message and tell us what you'd like to do. We'll find a good fit."
+        actionLabel="Send us a message"
+        actionHref={contactUrl('volunteer')}
       />
     </PageLayout>
   );

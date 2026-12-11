@@ -12,7 +12,7 @@ import SortToggle from '../components/SortToggle';
 import { withTheme } from '../components/theme';
 import { sortSpeakers, speakerSortOptions, type SpeakerSort } from '../lib/speakers';
 import type { SpeakerProfile } from '../lib/types';
-import { SITE } from '../site';
+import { contactUrl } from '../lib/contactOptions';
 import { SpeakerAvatar, SpeakerEvents, SpeakerTalks } from './SpeakersView.styles';
 import { linkTarget } from '../lib/media';
 
@@ -23,7 +23,7 @@ function SpeakersView({ speakers }: { speakers: SpeakerProfile[] }) {
   return (
     <PageLayout activeNav="/speakers/">
       <PageHeader eyebrow="Speakers" title="Our speakers">
-        Building something with AI? We'd love to have you on stage. <Link href={SITE.meetupGroup} {...linkTarget(SITE.meetupGroup)}>Message us on Meetup</Link>.
+        Building something with AI? We'd love to have you on stage. <Link href={contactUrl('speaking')}>Send us a message</Link>.
       </PageHeader>
 
       <SortToggle options={speakerSortOptions} defaultValue="date" onChange={setSort} />
