@@ -47,7 +47,12 @@ function EventView({ event, children }: EventViewProps) {
       <Detail>
         <Side>
           <Stack spacing={3}>
-            <EventBanner title={event.title} image={event.cardImage} />
+            <EventBanner
+              title={event.title}
+              image={event.cardImage}
+              sizes="(min-width: 1200px) 344px, (min-width: 900px) 33vw, 100vw"
+              priority
+            />
             <Typography variant="h2" component="h1">{event.title}</Typography>
             <FactList facts={facts} />
             {event.speakers.map((speaker) => (
