@@ -36,7 +36,7 @@ export default function PageLayout({ activeNav, children }: PageLayoutProps) {
       <Container>
         <Header>
           <Logo href="/">
-            <LogoImage src="/brand/logo-horizontal.svg" alt={SITE.name} width={255} height={80} />
+            <LogoImage src="/brand/logo-horizontal.svg" alt={SITE.name} width={311} height={136} />
           </Logo>
           <DesktopNav aria-label="Main">
             <NavList>{navItems}</NavList>

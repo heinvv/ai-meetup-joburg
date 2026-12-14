@@ -10,7 +10,7 @@
     "check": "astro check",
     "astro": "astro",
     "generate-types": "wrangler types",
-    "media-kit": "node scripts/build-media-kit.mjs"
+    "brand": "node scripts/build-brand.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.10",

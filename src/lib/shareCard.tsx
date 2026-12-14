@@ -1,4 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
+import { paddedLogoBox } from './brand';
+import type { LogoLayout } from './brand';
 
 export type ShareFormat = 'landscape' | 'square' | 'story';
 
@@ -65,8 +67,13 @@ function Portrait({ speaker, size }: { speaker: ShareCardSpeaker; size: number }
   );
 }
 
+function BrandLogo({ src, layout, artworkHeight }: { src: string; layout: LogoLayout; artworkHeight: number }) {
+  const box = paddedLogoBox(layout, artworkHeight);
+  return <img src={src} width={box.width} height={box.height} style={{ margin: -box.clearSpace }} />;
+}
+
 function Portraits({ speakers, size, gap, logoMark }: { speakers: ShareCardSpeaker[]; size: number; gap: number; logoMark: string }) {
-  if (speakers.length === 0) return <img src={logoMark} width={size} height={size} style={{ borderRadius: size / 8 }} />;
+  if (speakers.length === 0) return <BrandLogo src={logoMark} layout="mark" artworkHeight={size} />;
   const each = speakers.length === 1 ? size : Math.round((size * 1.3 - gap) / Math.min(speakers.length, 3));
   return (
     <div style={{ display: 'flex', gap }}>
@@ -125,7 +132,7 @@ function Landscape({ data }: { data: ShareCardData }) {
         </div>
         <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 24 }}>
           <When data={data} dateSize={24} detailSize={20} align="flex-start" />
-          <img src={data.logo} height={52} width={166} />
+          <BrandLogo src={data.logo} layout="horizontal" artworkHeight={52} />
         </div>
       </div>
       <div style={{ width: 340, flexShrink: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 44 }}>
@@ -149,7 +156,7 @@ function Square({ data }: { data: ShareCardData }) {
       </div>
       <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 24 }}>
         <When data={data} dateSize={30} detailSize={24} align="flex-start" />
-        <img src={data.logo} height={64} width={204} />
+        <BrandLogo src={data.logo} layout="horizontal" artworkHeight={64} />
       </div>
     </div>
   );
@@ -158,7 +165,7 @@ function Square({ data }: { data: ShareCardData }) {
 function Story({ data }: { data: ShareCardData }) {
   return (
     <div style={{ ...canvas('story', '140px 96px'), flexDirection: 'column', alignItems: 'center', justifyContent: 'space-between' }}>
-      <img src={data.logo} height={80} width={255} />
+      <BrandLogo src={data.logo} layout="horizontal" artworkHeight={80} />
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 28 }}>
         <Eyebrow size={28}>{data.eyebrow}</Eyebrow>
         <Title size={titleSize(data.title, [72, 80, 92])} align="center">{data.title}</Title>
@@ -201,7 +208,7 @@ export function SiteShareCard({ data }: { data: SiteShareCardData }) {
           For people building with AI
         </div>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 24 }}>
-          <img src={data.logo} height={60} width={191} />
+          <BrandLogo src={data.logo} layout="horizontal" artworkHeight={60} />
           <div style={{ fontSize: 22, fontWeight: 600, color: colors.textSoft }}>{data.domain}</div>
         </div>
       </div>

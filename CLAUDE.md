@@ -37,7 +37,7 @@ Astro site for aimeetup.joburg. All UI is React + TypeScript + MUI. Astro only h
 - The recording player shows the video's own preview frame (YouTube, or the frame Google Drive picks). When that frame is poor, set `recordingPoster:` to a still saved in `src/assets/events/<event-id>-recording.jpg`.
 - Speaker photos go in `src/assets/speakers/` and are set with `photo:` in the speaker's file. They're used on the speakers page and in event share images; without one, initials are shown.
 - Every event gets share images at `/events/<id>/share.jpg`, `share-square.jpg` and `share-story.jpg`, generated at build time. Nothing to do when adding an event.
-- Logos: `public/brand/` holds the tight-cropped files the site uses. `public/media-kit/` holds the files we hand out, padded with the clear space (x = the height of the A in the AI tile), plus the ZIP. They're generated from `public/brand/` by `npm run media-kit`: rerun it and commit the output whenever a brand file changes. The `/media-kit/` page lists them.
+- Logos: the tight-cropped masters live in `src/assets/brand/`. `npm run brand` generates every file in `public/brand/` from them (SVG and PNG of each variant, padded with the clear space: x = the height of the A in the AI tile), plus the clear-space diagram and the media kit ZIP. Never edit `public/brand/` by hand: change a master, rerun it and commit the output. The site, share images and the `/media-kit/` page all use the padded files. To place one, size it with `paddedLogoBox` from `src/lib/brand.ts` so the artwork keeps its height and lines up with the layout. `public/favicon.svg` is separate and stays as it is.
 - Recordings and slides are links (YouTube, Google Drive, Gamma or any web page). Don't commit video files.
 
 ## Workflow

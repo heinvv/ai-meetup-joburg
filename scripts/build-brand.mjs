@@ -2,8 +2,8 @@ import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { Resvg } from '@resvg/resvg-js';
 import { zipSync } from 'fflate';
 
-const sourceDir = 'public/brand';
-const outputDir = 'public/media-kit';
+const sourceDir = 'src/assets/brand';
+const outputDir = 'public/brand';
 const zipName = 'ai-meetup-joburg-media-kit.zip';
 
 const navy = '#0d002b';
@@ -17,25 +17,25 @@ const layouts = {
 
 const variants = [
   { layout: 'horizontal', source: 'logo-horizontal', name: 'logo-horizontal', folder: 'full-colour', background: null },
-  { layout: 'horizontal', source: 'logo-horizontal-dark', name: 'logo-horizontal-reversed', folder: 'full-colour', background: null },
+  { layout: 'horizontal', source: 'logo-horizontal-dark', name: 'logo-horizontal-dark', folder: 'full-colour', background: null },
   { layout: 'horizontal', source: 'logo-horizontal', name: 'logo-horizontal-on-white', folder: 'with-background', background: white },
   { layout: 'horizontal', source: 'logo-horizontal-dark', name: 'logo-horizontal-on-navy', folder: 'with-background', background: navy },
-  { layout: 'horizontal', source: 'logo-horizontal-mono-navy', name: 'logo-horizontal-navy', folder: 'one-colour', background: null },
-  { layout: 'horizontal', source: 'logo-horizontal-mono-white', name: 'logo-horizontal-white', folder: 'one-colour', background: null },
+  { layout: 'horizontal', source: 'logo-horizontal-mono-navy', name: 'logo-horizontal-mono-navy', folder: 'one-colour', background: null },
+  { layout: 'horizontal', source: 'logo-horizontal-mono-white', name: 'logo-horizontal-mono-white', folder: 'one-colour', background: null },
   { layout: 'vertical', source: 'logo-vertical', name: 'logo-vertical', folder: 'full-colour', background: null },
-  { layout: 'vertical', source: 'logo-vertical-dark', name: 'logo-vertical-reversed', folder: 'full-colour', background: null },
+  { layout: 'vertical', source: 'logo-vertical-dark', name: 'logo-vertical-dark', folder: 'full-colour', background: null },
   { layout: 'vertical', source: 'logo-vertical', name: 'logo-vertical-on-white', folder: 'with-background', background: white },
   { layout: 'vertical', source: 'logo-vertical-dark', name: 'logo-vertical-on-navy', folder: 'with-background', background: navy },
-  { layout: 'vertical', source: 'logo-vertical-mono-navy', name: 'logo-vertical-navy', folder: 'one-colour', background: null },
-  { layout: 'vertical', source: 'logo-vertical-mono-white', name: 'logo-vertical-white', folder: 'one-colour', background: null },
+  { layout: 'vertical', source: 'logo-vertical-mono-navy', name: 'logo-vertical-mono-navy', folder: 'one-colour', background: null },
+  { layout: 'vertical', source: 'logo-vertical-mono-white', name: 'logo-vertical-mono-white', folder: 'one-colour', background: null },
   { layout: 'mark', source: 'logo-mark', name: 'logo-mark', folder: 'full-colour', background: null },
-  { layout: 'mark', source: 'logo-mark-dark', name: 'logo-mark-reversed', folder: 'full-colour', background: null },
+  { layout: 'mark', source: 'logo-mark-dark', name: 'logo-mark-dark', folder: 'full-colour', background: null },
   { layout: 'mark', source: 'logo-mark', name: 'logo-mark-on-white', folder: 'with-background', background: white },
   { layout: 'mark', source: 'logo-mark-dark', name: 'logo-mark-on-navy', folder: 'with-background', background: navy },
 ];
 
 const socialFiles = [
-  { source: 'linkedin-logo.png', name: 'social/avatar-400.png' },
+  { source: 'linkedin-logo.png', name: 'social/linkedin-logo.png' },
   { source: 'linkedin-banner.png', name: 'social/linkedin-banner.png' },
 ];
 
@@ -101,7 +101,7 @@ Every logo file already includes the minimum clear space, so you can
 place it as is. Please don't crop the files tighter.
 
 FOLDERS
-  full-colour/      Navy and gold. "reversed" is for dark backgrounds and photos.
+  full-colour/      Navy and gold. "dark" is for dark backgrounds and photos.
   with-background/  Logo on a solid white or navy panel, for slides and social.
   one-colour/       All navy or all white, for one-colour print.
   social/           Square avatar and LinkedIn banner.
@@ -147,7 +147,6 @@ await rm(outputDir, { recursive: true, force: true });
 await mkdir(outputDir, { recursive: true });
 
 const zipEntries = { 'README.txt': new TextEncoder().encode(readme) };
-const manifest = [];
 
 for (const variant of variants) {
   const layout = layouts[variant.layout];
@@ -158,11 +157,12 @@ for (const variant of variants) {
   await writeFile(`${outputDir}/${variant.name}.png`, png);
   zipEntries[`${variant.folder}/${variant.name}.svg`] = new TextEncoder().encode(padded.svg);
   zipEntries[`${variant.folder}/${variant.name}.png`] = png;
-  manifest.push({ name: variant.name, layout: variant.layout, folder: variant.folder, background: variant.background });
 }
 
 for (const file of socialFiles) {
-  zipEntries[file.name] = await readFile(`${sourceDir}/${file.source}`);
+  const image = await readFile(`${sourceDir}/${file.source}`);
+  await writeFile(`${outputDir}/${file.source}`, image);
+  zipEntries[file.name] = image;
 }
 
 const diagram = clearSpaceDiagram(await readFile(`${sourceDir}/logo-horizontal.svg`, 'utf8'), layouts.horizontal.clearSpace, 26);
@@ -172,4 +172,4 @@ zipEntries['guidelines/clear-space.png'] = renderPng(diagram, 2000);
 
 await writeFile(`${outputDir}/${zipName}`, zipSync(zipEntries, { level: 9, mtime: new Date('2026-01-01T00:00:00Z') }));
 
-console.log(`Wrote ${manifest.length} logos, clear-space.svg and ${zipName} to ${outputDir}`);
+console.log(`Wrote ${variants.length} logos, clear-space.svg and ${zipName} to ${outputDir}`);

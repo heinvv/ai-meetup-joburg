@@ -1,4 +1,7 @@
 import { styled } from '@mui/material/styles';
+import { paddedLogoBox } from '../lib/brand';
+
+const headerLogo = paddedLogoBox('horizontal', 40);
 
 export const Header = styled('header')(({ theme }) => ({
   display: 'flex',
@@ -18,8 +21,10 @@ export const Logo = styled('a')({
 
 export const LogoImage = styled('img')({
   display: 'block',
-  height: 40,
-  width: 'auto',
+  height: headerLogo.height,
+  width: headerLogo.width,
+  maxWidth: 'none',
+  margin: -headerLogo.clearSpace,
 });
 
 export const DesktopNav = styled('nav')(({ theme }) => ({

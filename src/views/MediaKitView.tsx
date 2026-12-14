@@ -6,29 +6,29 @@ import Typography from '@mui/material/Typography';
 import FactList from '../components/FactList';
 import PageHeader from '../components/PageHeader';
 import PageLayout from '../components/PageLayout';
-import { ButtonRow, LogoTile, Prose, SwatchColour } from '../components/common.styles';
+import { ButtonRow, Prose, SwatchColour } from '../components/common.styles';
 import { brand, withTheme } from '../components/theme';
 import { contactUrl } from '../lib/contactOptions';
-import { Diagram } from './MediaKitView.styles';
+import { Diagram, LogoTile } from './MediaKitView.styles';
 
-const kitPath = '/media-kit/';
+const kitPath = '/brand/';
 const zipFile = `${kitPath}ai-meetup-joburg-media-kit.zip`;
 
 const logos: { name: string; use: string; file: string; tone: 'light' | 'dark' }[] = [
   { name: 'Horizontal', use: 'The default, on light backgrounds', file: 'logo-horizontal', tone: 'light' },
-  { name: 'Horizontal, reversed', use: 'On navy, dark colours or photos', file: 'logo-horizontal-reversed', tone: 'dark' },
+  { name: 'Horizontal, reversed', use: 'On navy, dark colours or photos', file: 'logo-horizontal-dark', tone: 'dark' },
   { name: 'Horizontal on white', use: 'Slides and social posts', file: 'logo-horizontal-on-white', tone: 'light' },
   { name: 'Horizontal on navy', use: 'Slides and social posts', file: 'logo-horizontal-on-navy', tone: 'dark' },
   { name: 'Vertical', use: 'Square or tall spaces, on light', file: 'logo-vertical', tone: 'light' },
-  { name: 'Vertical, reversed', use: 'Square or tall spaces, on dark', file: 'logo-vertical-reversed', tone: 'dark' },
+  { name: 'Vertical, reversed', use: 'Square or tall spaces, on dark', file: 'logo-vertical-dark', tone: 'dark' },
   { name: 'Vertical on white', use: 'Avatars and square posts', file: 'logo-vertical-on-white', tone: 'light' },
   { name: 'Vertical on navy', use: 'Avatars and square posts', file: 'logo-vertical-on-navy', tone: 'dark' },
-  { name: 'Horizontal, navy', use: 'One-colour print, on light', file: 'logo-horizontal-navy', tone: 'light' },
-  { name: 'Horizontal, white', use: 'One-colour print, on dark', file: 'logo-horizontal-white', tone: 'dark' },
-  { name: 'Vertical, navy', use: 'One-colour print, on light', file: 'logo-vertical-navy', tone: 'light' },
-  { name: 'Vertical, white', use: 'One-colour print, on dark', file: 'logo-vertical-white', tone: 'dark' },
+  { name: 'Horizontal, navy', use: 'One-colour print, on light', file: 'logo-horizontal-mono-navy', tone: 'light' },
+  { name: 'Horizontal, white', use: 'One-colour print, on dark', file: 'logo-horizontal-mono-white', tone: 'dark' },
+  { name: 'Vertical, navy', use: 'One-colour print, on light', file: 'logo-vertical-mono-navy', tone: 'light' },
+  { name: 'Vertical, white', use: 'One-colour print, on dark', file: 'logo-vertical-mono-white', tone: 'dark' },
   { name: 'Mark', use: 'Small spaces only, on light', file: 'logo-mark', tone: 'light' },
-  { name: 'Mark, reversed', use: 'Small spaces only, on dark', file: 'logo-mark-reversed', tone: 'dark' },
+  { name: 'Mark, reversed', use: 'Small spaces only, on dark', file: 'logo-mark-dark', tone: 'dark' },
   { name: 'Mark on white', use: 'Profile pictures and app icons', file: 'logo-mark-on-white', tone: 'light' },
   { name: 'Mark on navy', use: 'Profile pictures and app icons', file: 'logo-mark-on-navy', tone: 'dark' },
 ];
@@ -43,8 +43,8 @@ function MediaKitView() {
   return (
     <PageLayout>
       <PageHeader eyebrow="Media kit" title="Our logo, ready to use">
-        For sponsors, partners, speakers and press. Every file already includes the clear space it needs, so you can
-        place it as it is.
+        For sponsors, partners, speakers and press. Every file, including the ones on this website, already includes the
+        clear space it needs, so you can place it as it is.
       </PageHeader>
 
       <Stack spacing={8}>
