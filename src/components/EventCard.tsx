@@ -12,7 +12,7 @@ export interface EventCardProps {
   priority?: boolean;
 }
 
-const CARD_IMAGE_SIZES = '(min-width: 1200px) 528px, (min-width: 600px) 50vw, 100vw';
+const CARD_IMAGE_SIZES = '(min-width: 1200px) 528px, (min-width: 600px) calc(50vw - 36px), calc(100vw - 32px)';
 
 export default function EventCard({ href, meta, title, banner, priority }: EventCardProps) {
   return (

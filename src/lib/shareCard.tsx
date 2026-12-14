@@ -10,7 +10,7 @@ export const SHARE_SIZES: Record<ShareFormat, { width: number; height: number }>
   story: { width: 1080, height: 1920 },
 };
 
-export const CARD_IMAGE_WIDTHS = [480, 960];
+export const CARD_IMAGE_WIDTHS = [480, 720, 960];
 
 export interface ShareCardSpeaker {
   name: string;
