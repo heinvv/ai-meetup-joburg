@@ -18,5 +18,19 @@
   "vars": {
     "RSVP_FROM_EMAIL": "AI Meetup Joburg <rsvp@aimeetup.joburg>",
     "ORGANISER_EMAILS": "heinvanvlastuin@gmail.com"
+  },
+  "previews": {
+    "observability": { "enabled": true },
+    "d1_databases": [
+      {
+        "binding": "DB",
+        "database_name": "ai-meetup-joburg-preview",
+        "migrations_dir": "migrations"
+      }
+    ],
+    "vars": {
+      "RSVP_FROM_EMAIL": "AI Meetup Joburg Preview <rsvp@aimeetup.joburg>",
+      "ORGANISER_EMAILS": "heinvanvlastuin@gmail.com"
+    }
   }
 }
