@@ -33,3 +33,26 @@ export const ActionButton = styled(Button)(({ theme }) => ({
   fontSize: 16,
   '&.MuiButton-outlined': { borderColor: theme.palette.divider },
 })) as typeof Button;
+
+export const SwatchColour = styled('div', { shouldForwardProp: (prop) => prop !== 'colour' })<{ colour: string }>(
+  ({ theme, colour }) => ({
+    height: 72,
+    borderRadius: 12,
+    backgroundColor: colour,
+    border: `1px solid ${theme.palette.divider}`,
+  }),
+);
+
+export const LogoTile = styled('div', { shouldForwardProp: (prop) => prop !== 'tone' })<{ tone: 'light' | 'dark' }>(
+  ({ theme, tone }) => ({
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: 200,
+    padding: theme.spacing(4),
+    borderRadius: theme.shape.borderRadius,
+    border: `1px solid ${theme.palette.divider}`,
+    backgroundColor: tone === 'dark' ? theme.palette.primary.main : theme.palette.background.paper,
+    '& img': { display: 'block', maxWidth: '100%', maxHeight: '100%' },
+  }),
+);

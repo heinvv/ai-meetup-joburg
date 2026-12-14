@@ -24,7 +24,8 @@ import SpeakerCard from '../components/SpeakerCard';
 import { brand, withTheme } from '../components/theme';
 import { speakerSortOptions } from '../lib/speakers';
 import type { EventSummary, ImageData } from '../lib/types';
-import { Demo, LogoTile, Specimen, SwatchColour } from './DesignSystemView.styles';
+import { LogoTile, SwatchColour } from '../components/common.styles';
+import { Demo, Specimen } from './DesignSystemView.styles';
 
 const placeholderBanner: ImageData = { src: '', width: 0, height: 0 };
 
@@ -89,7 +90,7 @@ function DesignSystemView({ sampleBanner }: { sampleBanner: ImageData }) {
         <section>
           <Typography variant="h2" gutterBottom>Logo</Typography>
           <Typography variant="body2" gutterBottom>
-            Files live in <code>/brand/</code>. The lettering is outlined, so the SVGs need no fonts. PNGs have transparent backgrounds.
+            Files live in <code>/brand/</code>, cropped tight to the logo for use in the site's own layouts. The lettering is outlined, so the SVGs need no fonts. PNGs have transparent backgrounds. To share the logo with anyone else, use the <Link href="/media-kit/">media kit</Link>: its files include the clear space.
           </Typography>
           <Grid container spacing={3}>
             {logos.map((logo) => (
