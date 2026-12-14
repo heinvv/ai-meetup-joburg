@@ -2,6 +2,9 @@
 import '@fontsource-variable/inter';
 import '@fontsource/montserrat/700.css';
 import '@fontsource/montserrat/800.css';
+import interLatinUrl from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import montserrat700LatinUrl from '@fontsource/montserrat/files/montserrat-latin-700-normal.woff2?url';
+import montserrat800LatinUrl from '@fontsource/montserrat/files/montserrat-latin-800-normal.woff2?url';
 import { SITE } from '../site';
 import { getShareImage, organizationJsonLd, websiteJsonLd, type SeoImage } from '../lib/seo';
 
@@ -18,6 +21,7 @@ const { title, description = SITE.description, noindex = false, type = 'website'
 const pageTitle = title ? `${title} · ${SITE.name}` : SITE.name;
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 const image = Astro.props.image ?? getShareImage();
+const preloadFonts = [interLatinUrl, montserrat800LatinUrl, montserrat700LatinUrl];
 const structuredData = [organizationJsonLd(), websiteJsonLd(), ...jsonLd];
 ---
 
@@ -26,6 +30,7 @@ const structuredData = [organizationJsonLd(), websiteJsonLd(), ...jsonLd];
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {preloadFonts.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'} />
