@@ -13,7 +13,7 @@ slides: https://drive.google.com/file/d/1ql5Vdv9dVBtxj6Xmaqej7H0WUSFLWfEN/view?u
 
 **Writing code by hand is becoming the exception. Designing what to build is now the real work.**
 
-In November, **Simon Stewart** of **CyberPro Consulting** came back with a look at how software teams are likely to work in 2027. More than 90% of the code he writes is now AI-generated, up from a small share 18 months ago. He has also spoken to computer science students at Nelson Mandela University who are anxious about what that means for their degrees. His message to them was that this is an opportunity, not a threat.
+In November, **Simon Stewart** of [**CyberPro Consulting**](https://cpconsulting.co.za/) came back with a look at how software teams are likely to work in 2027. More than 90% of the code he writes is now AI-generated, up from a small share 18 months ago. He has also spoken to computer science students at Nelson Mandela University who are anxious about what that means for their degrees. His message to them was that this is an opportunity, not a threat.
 
 ### Design moves to the front
 
