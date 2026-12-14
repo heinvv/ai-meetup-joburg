@@ -1,6 +1,6 @@
 ---
 name: CyberPro Consulting
-website: https://cyberproconsulting.co.za
+website: https://cpconsulting.co.za/
 since: '2026'
 ---
 
