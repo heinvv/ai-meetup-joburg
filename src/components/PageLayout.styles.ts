@@ -117,4 +117,11 @@ export const FooterLinks = styled('span')(({ theme }) => ({
     margin: '0 0.4em',
     color: theme.palette.text.secondary,
   },
+  [theme.breakpoints.down('sm')]: {
+    display: 'flex',
+    flexDirection: 'column',
+    width: '100%',
+    '& > *': { padding: theme.spacing(1.5, 0) },
+    '& > * + *::before': { display: 'none' },
+  },
 }));
