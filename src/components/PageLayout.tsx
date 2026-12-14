@@ -36,7 +36,7 @@ export default function PageLayout({ activeNav, children }: PageLayoutProps) {
       <Container>
         <Header>
           <Logo href="/">
-            <LogoImage src="/brand/logo-horizontal.svg" alt={SITE.name} width={255} height={80} />
+            <LogoImage src="/brand/logo-horizontal.svg" alt={SITE.name} width={311} height={136} />
           </Logo>
           <DesktopNav aria-label="Main">
             <NavList>{navItems}</NavList>
@@ -64,6 +64,7 @@ export default function PageLayout({ activeNav, children }: PageLayoutProps) {
           <FooterLinks>
             <a href={contactUrl()}>Contact</a>
             <a href={contactUrl('sponsor')}>Sponsor us</a>
+            <a href="/media-kit/">Media kit</a>
             <a href={SITE.meetupGroup} {...linkTarget(SITE.meetupGroup)}>Also on Meetup</a>
             <a href={SITE.linkedin} {...linkTarget(SITE.linkedin)}>LinkedIn</a>
             <a href={SITE.github} {...linkTarget(SITE.github)}>GitHub</a>
