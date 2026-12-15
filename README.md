@@ -103,6 +103,25 @@ openssl rand -base64 32 | npx wrangler secret put BETTER_AUTH_SECRET
 
 The Turnstile site key (`0x4AAAAAAGpejsrYakUEduJ8`, widget `ai-meetup-joburg`) is public and set in `src/lib/turnstile.ts`; `npm run dev` uses Cloudflare's test key instead. `TURNSTILE_SECRET_KEY` must be the secret of that same widget. Verify the sender domain in `RSVP_FROM_EMAIL` (in `wrangler.jsonc`) in Resend.
 
+Pull request previews:
+
+Every branch pushed to this repo gets a [Worker Preview](https://developers.cloudflare.com/workers/previews/) through Workers Builds, and Cloudflare comments its URL on the pull request. The URL stays the same for the whole branch and serves the latest push. Previews use the `previews` block in `wrangler.jsonc`, not the production settings:
+
+- `DB` points at a separate D1 database, `ai-meetup-joburg-preview`, so test RSVPs and contact messages never reach production.
+- No `RESEND_API_KEY` is set for previews, so emails are written to the Preview's logs instead of being sent.
+- Cron triggers only run on production.
+- `workers.dev` Preview URLs send `X-Robots-Tag: noindex`, so search engines skip them.
+
+One-time setup:
+
+```sh
+npx wrangler d1 create ai-meetup-joburg-preview
+npx wrangler d1 migrations apply ai-meetup-joburg-preview --remote
+npx wrangler preview base-config secret put TURNSTILE_SECRET_KEY
+```
+
+Then add the account's `workers.dev` subdomain to the hostnames of the `ai-meetup-joburg` Turnstile widget, and turn on preview builds under **Settings > Build** for the Worker. When a migration is added, also apply it to `ai-meetup-joburg-preview`. Delete a Preview by hand with `npx wrangler preview delete --name <branch>`.
+
 See who's coming:
 
 ```sh
