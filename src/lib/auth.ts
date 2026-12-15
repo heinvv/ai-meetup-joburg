@@ -19,6 +19,7 @@ export interface AuthEnv {
 
 const DAY_SECONDS = 86_400;
 const SEND_CODE_PATH = '/email-otp/send-verification-otp';
+const CHECK_CODE_PATH = '/sign-in/email-otp';
 
 async function withShortName<T extends { name?: string }>(user: T) {
   return { data: user.name === undefined ? user : { ...user, name: user.name.trim().slice(0, MAX_NAME_LENGTH) } };
@@ -57,7 +58,10 @@ export function createAuth(env: AuthEnv, origin: string) {
     rateLimit: {
       enabled: true,
       storage: 'database',
-      customRules: { [SEND_CODE_PATH]: { window: 600, max: 5 } },
+      customRules: {
+        [SEND_CODE_PATH]: { window: 600, max: 20 },
+        [CHECK_CODE_PATH]: { window: 60, max: 20 },
+      },
     },
     advanced: { ipAddress: { ipAddressHeaders: ['cf-connecting-ip'] } },
     plugins: [

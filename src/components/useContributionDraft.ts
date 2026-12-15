@@ -7,12 +7,13 @@ export interface ContributionDraft {
   kind?: ContributionKind;
   comment: string;
   replyTo?: { id: number; author: string };
-  useful?: Useful;
+  rating: number | null;
+  useful: Useful | null;
   improve: string;
   topic: string;
 }
 
-const emptyDraft: ContributionDraft = { comment: '', improve: '', topic: '' };
+const emptyDraft: ContributionDraft = { comment: '', rating: null, useful: null, improve: '', topic: '' };
 
 function readDraft(key: string): ContributionDraft | undefined {
   try {

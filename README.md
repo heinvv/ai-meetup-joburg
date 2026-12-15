@@ -116,7 +116,7 @@ An event is "upcoming" when its date is in the future **at build time**. Rebuild
 
 People sign up and sign in at `/account/` with a 6-digit code sent by email, or with GitHub or Google once those are set up. There are no passwords. An account has a name, an email address and a choice to hear about new meetups (off by default). RSVPs don't need an account, and existing RSVP emails aren't turned into accounts.
 
-[Better Auth](https://better-auth.com) handles codes, sessions and rate limits. The server setup is in `src/lib/auth.ts`, served from `/api/auth/*`, with its tables in `migrations/0004_accounts.sql`. Sending a code needs a Turnstile check and is limited to 5 requests per 10 minutes per IP address. A code works for 10 minutes and 3 attempts. Every code is one email on the Resend plan.
+[Better Auth](https://better-auth.com) handles codes, sessions and rate limits. The server setup is in `src/lib/auth.ts`, served from `/api/auth/*`, with its tables in `migrations/0004_accounts.sql`. Sending a code needs a Turnstile check and is limited to 20 requests per 10 minutes per IP address, so people on the same Wi-Fi can all sign in. A code works for 10 minutes and 3 attempts. Every code is one email on the Resend plan.
 
 Before the first deploy with accounts, apply the migration and set `BETTER_AUTH_SECRET` (see Production setup above). Changing that secret later signs everyone out.
 
@@ -128,14 +128,14 @@ npx wrangler d1 execute ai-meetup-joburg --remote --command "SELECT name, email 
 
 ### Comments and session feedback
 
-Every past event page ends with "Comments and feedback". People first choose what they want to do:
+Every event page ends with "Comments and feedback". It opens by itself when the session starts, so people can rate it during or right after the meetup, without a rebuild. The RSVP form hides at the same moment. People first choose what they want to do:
 
 - **Comment:** public, with their name. One level of replies. People can edit and delete their own comments, and code owners can delete any comment. Comments by code owners show an "Organiser" label. Limited to 5 comments per 10 minutes per person.
-- **Leave session feedback:** private. One answer per person per event, which they can change later. It is only shown on `/dashboard/`.
+- **Leave session feedback:** private. A rating from 1 to 5 stars, plus optional questions. One answer per person per event, which they can change later. It is only shown on `/dashboard/`.
 
 Both need an account. The text is kept in the browser tab while someone signs in. Deleting an account deletes that person's comments and feedback.
 
-The tables are in `migrations/0005_comments_and_feedback.sql`.
+The tables are in `migrations/0005_comments_and_feedback.sql` and `migrations/0006_feedback_rating.sql`.
 
 ### Code owners
 

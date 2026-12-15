@@ -33,7 +33,7 @@ export function isUpcoming(event: EventEntry): boolean {
   return event.data.date.valueOf() > Date.now();
 }
 
-export async function getPublishedPastEvent(id: string | undefined): Promise<EventEntry | undefined> {
+export async function getStartedEvent(id: string | undefined): Promise<EventEntry | undefined> {
   const event = id ? await getEntry('events', id) : undefined;
   if (!event || (event.data.draft && !import.meta.env.DEV) || isUpcoming(event)) return undefined;
   return event;
@@ -221,7 +221,8 @@ export async function toEventDetail(event: EventEntry): Promise<EventDetail> {
     actions,
     speakers,
     sponsors,
-    discussion: upcoming ? undefined : { eventId: event.id, turnstileSiteKey: TURNSTILE_SITE_KEY },
+    startsAt: event.data.date.toISOString(),
+    turnstileSiteKey: TURNSTILE_SITE_KEY,
     share: { url: shareUrl, title: summary.title, links: shareLinks(shareUrl, summary.title) },
   };
 }

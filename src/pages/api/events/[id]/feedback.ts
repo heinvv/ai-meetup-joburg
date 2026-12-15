@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { env } from 'cloudflare:workers';
-import { getPublishedPastEvent } from '../../../../lib/events';
+import { getStartedEvent } from '../../../../lib/events';
 import { getOwnFeedback, parseFeedback, saveFeedback } from '../../../../lib/feedback';
 import { privateJson, readJsonObject } from '../../../../lib/json';
 import { getViewer } from '../../../../lib/viewer';
@@ -19,8 +19,8 @@ export const PUT: APIRoute = async ({ params, request }) => {
   const viewer = await getViewer(env, request);
   if (!viewer) return signInFirst();
 
-  const event = await getPublishedPastEvent(params.id);
-  if (!event) return privateJson({ error: 'Feedback is closed for this event.' }, 404);
+  const event = await getStartedEvent(params.id);
+  if (!event) return privateJson({ error: 'Feedback opens when the session starts.' }, 404);
 
   const feedback = parseFeedback(await readJsonObject(request));
   if ('error' in feedback) return privateJson(feedback, 400);

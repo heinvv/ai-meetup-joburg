@@ -1,14 +1,14 @@
 import type { APIRoute } from 'astro';
 import { env } from 'cloudflare:workers';
 import { createComment, findThreadId, listComments, parseCommentBody, postedTooManyComments } from '../../../../lib/comments';
-import { getPublishedPastEvent } from '../../../../lib/events';
+import { getStartedEvent } from '../../../../lib/events';
 import { privateJson, readJsonObject } from '../../../../lib/json';
 import { getViewer } from '../../../../lib/viewer';
 
 export const prerender = false;
 
 export const GET: APIRoute = async ({ params, request }) => {
-  const event = await getPublishedPastEvent(params.id);
+  const event = await getStartedEvent(params.id);
   if (!event) return privateJson({ error: 'This event has no comments.' }, 404);
   return privateJson({ threads: await listComments(env.DB, event.id, await getViewer(env, request), env.CODE_OWNER_EMAILS) });
 };
@@ -18,8 +18,8 @@ export const POST: APIRoute = async ({ params, request }) => {
   if (!viewer) return privateJson({ error: 'Please sign in to comment.' }, 401);
   if (!viewer.name) return privateJson({ error: 'Please add your name first.' }, 400);
 
-  const event = await getPublishedPastEvent(params.id);
-  if (!event) return privateJson({ error: 'Comments are closed for this event.' }, 404);
+  const event = await getStartedEvent(params.id);
+  if (!event) return privateJson({ error: 'Comments open when the session starts.' }, 404);
 
   const data = await readJsonObject(request);
   const comment = parseCommentBody(data.body);

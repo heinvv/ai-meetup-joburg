@@ -4,7 +4,7 @@ import MenuItem from '@mui/material/MenuItem';
 import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
-import { USEFUL_OPTIONS, type FeedbackSession } from '../lib/discussionOptions';
+import { USEFUL_OPTIONS, averageRatingLabel, type FeedbackSession } from '../lib/discussionOptions';
 import FactList from './FactList';
 import FeedbackCard from './FeedbackCard';
 
@@ -25,13 +25,20 @@ export default function FeedbackOverview({ sessions }: { sessions: FeedbackSessi
         {sessions.map(({ id, title, date }) => <MenuItem key={id} value={id}>{title} ({date})</MenuItem>)}
       </TextField>
 
+      <section aria-labelledby="rating-heading">
+        <Typography id="rating-heading" variant="h3" component="h2" gutterBottom>Rating</Typography>
+        <FactList
+          facts={[
+            { label: 'Average', value: averageRatingLabel(entries) ?? 'No ratings yet' },
+            { label: 'Answers', value: entries.length },
+          ]}
+        />
+      </section>
+
       <section aria-labelledby="useful-heading">
         <Typography id="useful-heading" variant="h3" component="h2" gutterBottom>Was it useful?</Typography>
         <FactList
-          facts={[
-            ...USEFUL_OPTIONS.map(({ id, label }) => ({ label, value: entries.filter(({ useful }) => useful === id).length })),
-            { label: 'Total', value: entries.length },
-          ]}
+          facts={USEFUL_OPTIONS.map(({ id, label }) => ({ label, value: entries.filter(({ useful }) => useful === id).length }))}
         />
       </section>
 
@@ -39,7 +46,7 @@ export default function FeedbackOverview({ sessions }: { sessions: FeedbackSessi
         <Stack key={session.id} component="section" spacing={2}>
           <div>
             <Typography variant="h3" component="h2"><Link href={session.href}>{session.title}</Link></Typography>
-            <Typography variant="meta">{session.date}</Typography>
+            <Typography variant="meta">{[session.date, averageRatingLabel(session.entries)].filter(Boolean).join(' · ')}</Typography>
           </div>
           {session.entries.map((entry) => <FeedbackCard key={entry.id} entry={entry} />)}
         </Stack>

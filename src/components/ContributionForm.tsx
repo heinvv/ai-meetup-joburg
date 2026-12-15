@@ -9,9 +9,10 @@ import Typography from '@mui/material/Typography';
 import { MAX_NAME_LENGTH } from '../lib/accountOptions';
 import { failureMessage, requestJson } from '../lib/apiClient';
 import { authClient, authErrorMessage } from '../lib/authClient';
-import { MAX_COMMENT_LENGTH, MAX_IMPROVE_LENGTH, MAX_TOPIC_LENGTH, USEFUL_OPTIONS, type FeedbackAnswers, type Useful } from '../lib/discussionOptions';
+import { MAX_COMMENT_LENGTH, MAX_IMPROVE_LENGTH, MAX_TOPIC_LENGTH, USEFUL_OPTIONS, type FeedbackAnswers } from '../lib/discussionOptions';
 import ChoiceChips from './ChoiceChips';
 import SignInForm from './SignInForm';
+import StarRating from './StarRating';
 import { ButtonRow, InlineRow } from './common.styles';
 import type { ContributionDraft, ContributionKind } from './useContributionDraft';
 
@@ -31,7 +32,7 @@ interface ContributionFormProps {
 }
 
 export default function ContributionForm({ eventId, turnstileSiteKey, viewerName, draft, onChange, onClear, onCommentPosted }: ContributionFormProps) {
-  const { kind, comment, replyTo, useful, improve, topic } = draft;
+  const { kind, comment, replyTo, rating, useful, improve, topic } = draft;
   const signedIn = viewerName !== undefined;
   const [newName, setNewName] = useState('');
   const [signingIn, setSigningIn] = useState(() => Boolean(kind) && new URLSearchParams(window.location.search).has('error'));
@@ -41,7 +42,7 @@ export default function ContributionForm({ eventId, turnstileSiteKey, viewerName
   const eventPath = `/api/events/${encodeURIComponent(eventId)}`;
 
   useEffect(() => {
-    if (!signedIn || kind !== 'feedback' || useful) return;
+    if (!signedIn || kind !== 'feedback' || rating) return;
     let cancelled = false;
     requestJson<{ feedback: FeedbackAnswers | null }>(`${eventPath}/feedback`)
       .then(({ feedback }) => {
@@ -51,7 +52,7 @@ export default function ContributionForm({ eventId, turnstileSiteKey, viewerName
     return () => {
       cancelled = true;
     };
-  }, [signedIn, kind, useful, eventPath, onChange]);
+  }, [signedIn, kind, rating, eventPath, onChange]);
 
   const choose = (next: ContributionKind) => {
     setSent(undefined);
@@ -59,9 +60,9 @@ export default function ContributionForm({ eventId, turnstileSiteKey, viewerName
     onChange({ kind: next, replyTo: undefined });
   };
 
-  const chooseUseful = (next: Useful) => {
+  const chooseRating = (next: number | null) => {
     setError('');
-    onChange({ useful: next });
+    onChange({ rating: next });
   };
 
   const send = async (name: string) => {
@@ -76,7 +77,7 @@ export default function ContributionForm({ eventId, turnstileSiteKey, viewerName
         }
       }
       if (kind === 'feedback') {
-        await requestJson(`${eventPath}/feedback`, 'PUT', { useful, improve, topic });
+        await requestJson(`${eventPath}/feedback`, 'PUT', { rating, useful, improve, topic });
       } else {
         await requestJson(`${eventPath}/comments`, 'POST', { body: comment, replyTo: replyTo?.id });
         onCommentPosted();
@@ -92,8 +93,8 @@ export default function ContributionForm({ eventId, turnstileSiteKey, viewerName
 
   const submit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (kind === 'feedback' && !useful) {
-      setError('Please tell us if the session was useful.');
+    if (kind === 'feedback' && !rating) {
+      setError('Please give the session 1 to 5 stars.');
       return;
     }
     if (!signedIn) {
@@ -162,9 +163,17 @@ export default function ContributionForm({ eventId, turnstileSiteKey, viewerName
 
           {kind === 'feedback' && (
             <>
-              <ChoiceChips id="feedback-useful" label="Was it useful for your work?" options={USEFUL_OPTIONS} value={useful} onChange={chooseUseful} />
+              <StarRating id="feedback-rating" label="How would you rate this session?" value={rating} onChange={chooseRating} />
+              <ChoiceChips
+                id="feedback-useful"
+                label="Was it useful for your work? (optional)"
+                options={USEFUL_OPTIONS}
+                value={useful ?? undefined}
+                onChange={(next) => onChange({ useful: next })}
+              />
               <TextField
-                label="What should we do differently? (optional)"
+                label="What should we do differently?"
+                helperText="Optional"
                 multiline
                 minRows={3}
                 value={improve}
@@ -172,11 +181,11 @@ export default function ContributionForm({ eventId, turnstileSiteKey, viewerName
                 slotProps={{ htmlInput: { maxLength: MAX_IMPROVE_LENGTH } }}
               />
               <TextField
-                label="What should we cover next? (optional)"
+                label="What should we cover next?"
                 size="small"
                 value={topic}
                 onChange={(e) => onChange({ topic: e.target.value })}
-                helperText="Only the organisers can see your feedback and your name."
+                helperText="Optional. Only the organisers can see your feedback and your name."
                 slotProps={{ htmlInput: { maxLength: MAX_TOPIC_LENGTH } }}
               />
             </>
