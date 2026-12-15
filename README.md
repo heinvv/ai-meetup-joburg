@@ -2,7 +2,7 @@
 
 Website for **AI Meetup Joburg**, a monthly meetup for people building with AI. It will live at [aimeetup.joburg](https://aimeetup.joburg).
 
-Built with [Astro](https://astro.build) and React + TypeScript + [MUI](https://mui.com). Pages are static. RSVPs run as a Cloudflare Worker with a D1 database.
+Built with [Astro](https://astro.build) and React + TypeScript + [MUI](https://mui.com). Pages are static. RSVPs and accounts run in a Cloudflare Worker with a D1 database.
 
 ## Run it locally
 
@@ -27,6 +27,7 @@ npm run check    # type-check content and pages
 | `/sponsors/` | Sponsors |
 | `/about/` | About the meetup |
 | `/contact/` | Contact form for sponsoring, speaking or anything else. `?topic=sponsor&offer=speaker` pre-fills it |
+| `/account/` | Sign up, sign in and manage your account. Not in the sitemap |
 | `/demo/` | Localhost only: local RSVPs, Meetup counts, buttons to run the scheduled jobs, email previews |
 
 ## Structure
@@ -97,6 +98,7 @@ Production setup:
 npx wrangler d1 migrations apply ai-meetup-joburg --remote
 npx wrangler secret put TURNSTILE_SECRET_KEY
 npx wrangler secret put RESEND_API_KEY
+openssl rand -base64 32 | npx wrangler secret put BETTER_AUTH_SECRET
 ```
 
 The Turnstile site key (`0x4AAAAAAGpejsrYakUEduJ8`, widget `ai-meetup-joburg`) is public and set in `src/lib/turnstile.ts`; `npm run dev` uses Cloudflare's test key instead. `TURNSTILE_SECRET_KEY` must be the secret of that same widget. Verify the sender domain in `RSVP_FROM_EMAIL` (in `wrangler.jsonc`) in Resend.
@@ -108,6 +110,20 @@ npx wrangler d1 execute ai-meetup-joburg --remote --command "SELECT name, email,
 ```
 
 An event is "upcoming" when its date is in the future **at build time**. Rebuild the site after each meetup (or on a daily schedule) so it moves to Past events.
+
+## Accounts
+
+People sign up and sign in at `/account/` with a 6-digit code sent by email. There are no passwords. An account has a name, an email address and a choice to hear about new meetups (off by default). RSVPs don't need an account, and existing RSVP emails aren't turned into accounts.
+
+[Better Auth](https://better-auth.com) handles codes, sessions and rate limits. The server setup is in `src/lib/auth.ts`, served from `/api/auth/*`, with its tables in `migrations/0004_accounts.sql`. Sending a code needs a Turnstile check and is limited to 5 requests per 10 minutes per IP address. A code works for 10 minutes and 3 attempts. Every code is one email on the Resend plan.
+
+Before the first deploy with accounts, apply the migration and set `BETTER_AUTH_SECRET` (see Production setup above). Changing that secret later signs everyone out.
+
+Nothing sends announcement emails yet. To list the people who asked for them:
+
+```sh
+npx wrangler d1 execute ai-meetup-joburg --remote --command "SELECT name, email FROM user WHERE announcements = 1 AND emailVerified = 1"
+```
 
 ### Recordings
 

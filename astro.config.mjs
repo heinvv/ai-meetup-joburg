@@ -21,7 +21,7 @@ export default defineConfig({
   build: { inlineStylesheets: 'always' },
   markdown: { processor: satteri({ hastPlugins: [externalLinksInNewTab] }) },
   image: { remotePatterns: [{ protocol: 'https' }] },
-  integrations: [react(), sitemap({ filter: (page) => !page.includes('/design-system/') && !page.includes('/demo/') })],
+  integrations: [react(), sitemap({ filter: (page) => !page.includes('/design-system/') && !page.includes('/demo/') && !page.includes('/account/') })],
   adapter: cloudflare({ imageService: 'compile', prerenderEnvironment: 'node' }),
   vite: {
     ssr: {

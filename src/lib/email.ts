@@ -1,4 +1,5 @@
 import { SITE } from '../site';
+import { SIGN_IN_CODE_MINUTES } from './accountOptions';
 import { googleCalendarUrl, toIcs } from './calendar';
 import { formatDate, formatTime, type EventEntry } from './events';
 
@@ -83,6 +84,22 @@ ${videoUrl ? `<a href="${escapeHtml(videoUrl)}" style="color:#5b5be6;font-weight
     text,
     html,
     attachments: [{ filename: `${event.id}.ics`, content: toBase64(toIcs(event)) }],
+  };
+}
+
+export function signInCodeEmail(email: string, code: string): EmailMessage {
+  const intro = `Enter this code on ${SITE.name} to sign in. It works for ${SIGN_IN_CODE_MINUTES} minutes.`;
+  const ignore = "Didn't ask for this? You can ignore this email.";
+  return {
+    to: [email],
+    subject: `${code} is your sign-in code`,
+    text: [intro, '', code, '', ignore, '', SITE.name].join('\n'),
+    html: `<div style="font-family:Inter,Arial,sans-serif;font-size:15px;line-height:1.6;color:#2a2542;max-width:560px">
+<p>${escapeHtml(intro)}</p>
+<p style="font-size:28px;font-weight:700;letter-spacing:6px;color:#0d002b">${escapeHtml(code)}</p>
+<p>${escapeHtml(ignore)}</p>
+<p>${escapeHtml(SITE.name)}</p>
+</div>`,
   };
 }
 

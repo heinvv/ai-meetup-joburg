@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AccountView from '../views/AccountView';
+import { TURNSTILE_SITE_KEY } from '../lib/turnstile';
+---
+
+<BaseLayout title="Account" description="Sign in or create an account for AI Meetup Joburg." noindex>
+  <AccountView client:load turnstileSiteKey={TURNSTILE_SITE_KEY} />
+</BaseLayout>

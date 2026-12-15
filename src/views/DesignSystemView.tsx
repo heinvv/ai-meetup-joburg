@@ -16,6 +16,8 @@ import PageLayout from '../components/PageLayout';
 import RecordingPlayer from '../components/RecordingPlayer';
 import ContactForm from '../components/ContactForm';
 import RsvpForm from '../components/RsvpForm';
+import SignInForm from '../components/SignInForm';
+import AccountDetails from '../components/AccountDetails';
 import RoleCard from '../components/RoleCard';
 import ShareButtons from '../components/ShareButtons';
 import SlidesViewer from '../components/SlidesViewer';
@@ -247,6 +249,21 @@ function DesignSystemView({ sampleBanner }: { sampleBanner: ImageData }) {
                 <Stack spacing={1.5}>
                   <Typography variant="label">ContactForm</Typography>
                   <ContactForm turnstileSiteKey="1x00000000000000000000AA" />
+                </Stack>
+              </Grid>
+            </Grid>
+
+            <Grid container spacing={5}>
+              <Grid size={{ xs: 12, md: 6 }}>
+                <Stack spacing={1.5}>
+                  <Typography variant="label">SignInForm</Typography>
+                  <SignInForm turnstileSiteKey="1x00000000000000000000AA" />
+                </Stack>
+              </Grid>
+              <Grid size={{ xs: 12, md: 6 }}>
+                <Stack spacing={1.5}>
+                  <Typography variant="label">AccountDetails</Typography>
+                  <AccountDetails user={{ name: 'Thandi', email: 'thandi@example.com', announcements: true }} />
                 </Stack>
               </Grid>
             </Grid>

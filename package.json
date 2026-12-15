@@ -25,6 +25,7 @@
     "@mui/material": "^9.6.0",
     "@resvg/resvg-js": "^2.6.2",
     "astro": "7.4.14",
+    "better-auth": "^1.7.30",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "satori": "^0.64.3",
