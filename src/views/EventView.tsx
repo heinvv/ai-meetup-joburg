@@ -2,6 +2,7 @@ import { Fragment, type ReactNode } from 'react';
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
+import AverageRating from '../components/AverageRating';
 import DiscussionSection from '../components/DiscussionSection';
 import EventActions from '../components/EventActions';
 import EventBanner from '../components/EventBanner';
@@ -15,6 +16,7 @@ import ShareButtons from '../components/ShareButtons';
 import SlidesViewer from '../components/SlidesViewer';
 import SpeakerCard from '../components/SpeakerCard';
 import { useHasStarted } from '../components/useHasStarted';
+import { usePublicRating } from '../components/usePublicRating';
 import { Prose } from '../components/common.styles';
 import { withTheme } from '../components/theme';
 import { linkTarget } from '../lib/media';
@@ -28,6 +30,7 @@ interface EventViewProps {
 
 function EventView({ event, children }: EventViewProps) {
   const started = useHasStarted(event.startsAt, !event.upcoming);
+  const { rating, refreshRating } = usePublicRating(event.eventId, started);
   const rsvp = started ? undefined : event.rsvp;
   const facts = [
     { label: 'Date', value: event.date },
@@ -44,6 +47,7 @@ function EventView({ event, children }: EventViewProps) {
     },
     ...(event.upcoming ? [{ label: 'Going', value: <GoingCount eventId={event.eventId} /> }] : []),
     ...(event.rsvps && !event.upcoming ? [{ label: 'RSVPs', value: event.rsvps }] : []),
+    ...(rating ? [{ label: 'Rating', value: <AverageRating {...rating} /> }] : []),
   ];
 
   return (
@@ -78,7 +82,7 @@ function EventView({ event, children }: EventViewProps) {
             </section>
             {rsvp && <RsvpForm id="rsvp" {...rsvp} />}
             {event.slides && <SlidesViewer src={event.slides} title={event.title} thumbnail={event.slidesThumbnail} framable={event.slidesFramable} />}
-            <DiscussionSection eventId={event.eventId} turnstileSiteKey={event.turnstileSiteKey} open={started} />
+            <DiscussionSection eventId={event.eventId} turnstileSiteKey={event.turnstileSiteKey} open={started} onFeedbackSent={refreshRating} />
           </Stack>
         </Main>
 

@@ -3,6 +3,7 @@ export const MAX_IMPROVE_LENGTH = 2000;
 export const MAX_TOPIC_LENGTH = 300;
 
 export const MAX_RATING = 5;
+export const MIN_PUBLIC_REVIEWS = 3;
 
 export const USEFUL_OPTIONS = [
   { id: 'yes', label: 'Yes' },
@@ -48,6 +49,11 @@ export interface CommentData {
 
 export interface CommentThreadData extends CommentData {
   replies: CommentData[];
+}
+
+export interface PublicRating {
+  average: number;
+  reviews: number;
 }
 
 export interface FeedbackAnswers {

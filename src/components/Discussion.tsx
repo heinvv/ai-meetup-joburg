@@ -12,9 +12,10 @@ import { useContributionDraft } from './useContributionDraft';
 export interface DiscussionProps {
   eventId: string;
   turnstileSiteKey: string;
+  onFeedbackSent: () => void;
 }
 
-export default function Discussion({ eventId, turnstileSiteKey }: DiscussionProps) {
+export default function Discussion({ eventId, turnstileSiteKey, onFeedbackSent }: DiscussionProps) {
   const [threads, setThreads] = useState<CommentThreadData[]>();
   const [error, setError] = useState('');
   const { data: session } = authClient.useSession();
@@ -56,6 +57,7 @@ export default function Discussion({ eventId, turnstileSiteKey }: DiscussionProp
           onChange={updateDraft}
           onClear={clearDraft}
           onCommentPosted={load}
+          onFeedbackSent={onFeedbackSent}
         />
       </div>
     </Stack>

@@ -9,7 +9,7 @@ import Typography from '@mui/material/Typography';
 import { MAX_NAME_LENGTH } from '../lib/accountOptions';
 import { failureMessage, requestJson } from '../lib/apiClient';
 import { authClient, authErrorMessage } from '../lib/authClient';
-import { MAX_COMMENT_LENGTH, MAX_IMPROVE_LENGTH, MAX_TOPIC_LENGTH, USEFUL_OPTIONS, type FeedbackAnswers } from '../lib/discussionOptions';
+import { MAX_COMMENT_LENGTH, MAX_IMPROVE_LENGTH, MAX_TOPIC_LENGTH, MIN_PUBLIC_REVIEWS, USEFUL_OPTIONS, type FeedbackAnswers } from '../lib/discussionOptions';
 import ChoiceChips from './ChoiceChips';
 import SignInForm from './SignInForm';
 import StarRating from './StarRating';
@@ -29,9 +29,10 @@ interface ContributionFormProps {
   onChange: (changes: Partial<ContributionDraft>) => void;
   onClear: () => void;
   onCommentPosted: () => void;
+  onFeedbackSent: () => void;
 }
 
-export default function ContributionForm({ eventId, turnstileSiteKey, viewerName, draft, onChange, onClear, onCommentPosted }: ContributionFormProps) {
+export default function ContributionForm({ eventId, turnstileSiteKey, viewerName, draft, onChange, onClear, onCommentPosted, onFeedbackSent }: ContributionFormProps) {
   const { kind, comment, replyTo, rating, useful, improve, topic } = draft;
   const signedIn = viewerName !== undefined;
   const [newName, setNewName] = useState('');
@@ -78,6 +79,7 @@ export default function ContributionForm({ eventId, turnstileSiteKey, viewerName
       }
       if (kind === 'feedback') {
         await requestJson(`${eventPath}/feedback`, 'PUT', { rating, useful, improve, topic });
+        onFeedbackSent();
       } else {
         await requestJson(`${eventPath}/comments`, 'POST', { body: comment, replyTo: replyTo?.id });
         onCommentPosted();
@@ -133,7 +135,7 @@ export default function ContributionForm({ eventId, turnstileSiteKey, viewerName
         <Stack component="form" spacing={2.5} onSubmit={submit}>
           {sent === 'comment' && !kind && <Alert severity="success">Your comment is posted.</Alert>}
           {sent === 'feedback' && !kind && (
-            <Alert severity="success">Thanks for your feedback. Only the organisers can see it. To change it, choose “Leave session feedback” again.</Alert>
+            <Alert severity="success">Thanks for your feedback. Your stars count towards the average, and only the organisers can see the rest. To change it, choose “Leave session feedback” again.</Alert>
           )}
 
           <ChoiceChips id="contribution-kind" label="What would you like to do?" options={KINDS} value={kind} onChange={choose} />
@@ -185,10 +187,16 @@ export default function ContributionForm({ eventId, turnstileSiteKey, viewerName
                 size="small"
                 value={topic}
                 onChange={(e) => onChange({ topic: e.target.value })}
-                helperText="Optional. Only the organisers can see your feedback and your name."
+                helperText="Optional"
                 slotProps={{ htmlInput: { maxLength: MAX_TOPIC_LENGTH } }}
               />
             </>
+          )}
+
+          {kind === 'feedback' && (
+            <Typography variant="meta">
+              Only the organisers can see your name and answers. The average star rating shows on this page once {MIN_PUBLIC_REVIEWS} people have rated.
+            </Typography>
           )}
 
           {kind && viewerName === '' && (

@@ -18,6 +18,7 @@ import ContactForm from '../components/ContactForm';
 import RsvpForm from '../components/RsvpForm';
 import SignInForm from '../components/SignInForm';
 import AccountDetails from '../components/AccountDetails';
+import AverageRating from '../components/AverageRating';
 import ChoiceChips from '../components/ChoiceChips';
 import CommentThread from '../components/CommentThread';
 import FeedbackCard from '../components/FeedbackCard';
@@ -295,6 +296,8 @@ function DesignSystemView({ sampleBanner }: { sampleBanner: ImageData }) {
                 <Stack spacing={1.5}>
                   <Typography variant="label">FeedbackCard</Typography>
                   <FeedbackCard entry={sampleFeedback} />
+                  <Typography variant="label">AverageRating</Typography>
+                  <AverageRating average={4.3} reviews={12} />
                   <Typography variant="label">StarRating</Typography>
                   <StarRating id="sample-rating" label="How would you rate this session?" value={4} onChange={() => undefined} />
                   <Typography variant="label">ChoiceChips</Typography>

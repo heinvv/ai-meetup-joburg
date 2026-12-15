@@ -1,4 +1,4 @@
-import { MAX_IMPROVE_LENGTH, MAX_TOPIC_LENGTH, isRating, isUseful, type FeedbackAnswers, type FeedbackEntry, type FeedbackSession } from './discussionOptions';
+import { MAX_IMPROVE_LENGTH, MAX_TOPIC_LENGTH, MIN_PUBLIC_REVIEWS, isRating, isUseful, type FeedbackAnswers, type FeedbackEntry, type FeedbackSession, type PublicRating } from './discussionOptions';
 import { eventUrl, formatDate, formatStoredDate, getPastEvents } from './events';
 import { trimmedText } from './json';
 
@@ -29,6 +29,17 @@ export async function getOwnFeedback(db: D1Database, eventId: string, userId: st
     .prepare('SELECT rating, useful, improve, topic FROM session_feedback WHERE event_id = ? AND user_id = ?')
     .bind(eventId, userId)
     .first<FeedbackAnswers>();
+}
+
+export async function getPublicRating(db: D1Database, eventId: string): Promise<PublicRating | null> {
+  return db
+    .prepare(
+      `SELECT ROUND(AVG(rating), 1) AS average, COUNT(rating) AS reviews
+       FROM session_feedback WHERE event_id = ?
+       HAVING COUNT(rating) >= ?`,
+    )
+    .bind(eventId, MIN_PUBLIC_REVIEWS)
+    .first<PublicRating>();
 }
 
 export async function listFeedbackSessions(db: D1Database): Promise<FeedbackSession[]> {
