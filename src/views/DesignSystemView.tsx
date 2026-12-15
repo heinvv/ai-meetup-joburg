@@ -24,6 +24,7 @@ import SlidesViewer from '../components/SlidesViewer';
 import SortToggle from '../components/SortToggle';
 import SpeakerCard from '../components/SpeakerCard';
 import { brand, withTheme } from '../components/theme';
+import type { SocialProviderId } from '../lib/accountOptions';
 import { speakerSortOptions } from '../lib/speakers';
 import type { EventSummary, ImageData } from '../lib/types';
 import { SwatchColour } from '../components/common.styles';
@@ -35,6 +36,8 @@ const sampleEvents: EventSummary[] = [
   { href: '#', title: 'Second upcoming talk', summary: '', date: 'Tue, 16 Feb 2027', time: '7pm (SAST)', location: 'Online', rsvpUrl: '#', cardMeta: '', banner: placeholderBanner, cardImage: placeholderBanner },
   { href: '#a', title: 'Third upcoming talk', summary: '', date: 'Tue, 16 Mar 2027', time: '7pm (SAST)', location: 'Online', rsvpUrl: '#', cardMeta: '', banner: placeholderBanner, cardImage: placeholderBanner },
 ];
+
+const sampleProviders: SocialProviderId[] = ['github', 'google'];
 
 const colours = [
   { name: 'Navy', token: 'primary.main', value: brand.navy },
@@ -257,7 +260,7 @@ function DesignSystemView({ sampleBanner }: { sampleBanner: ImageData }) {
               <Grid size={{ xs: 12, md: 6 }}>
                 <Stack spacing={1.5}>
                   <Typography variant="label">SignInForm</Typography>
-                  <SignInForm turnstileSiteKey="1x00000000000000000000AA" />
+                  <SignInForm turnstileSiteKey="1x00000000000000000000AA" providers={sampleProviders} />
                 </Stack>
               </Grid>
               <Grid size={{ xs: 12, md: 6 }}>

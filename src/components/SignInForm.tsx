@@ -6,16 +6,18 @@ import CardContent from '@mui/material/CardContent';
 import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
-import { SIGN_IN_CODE_LENGTH, SIGN_IN_CODE_MINUTES } from '../lib/accountOptions';
+import { SIGN_IN_CODE_LENGTH, SIGN_IN_CODE_MINUTES, type SocialProviderId } from '../lib/accountOptions';
 import { authClient, authErrorMessage } from '../lib/authClient';
 import { ButtonRow, TurnstileSlot } from './common.styles';
+import SocialSignIn from './SocialSignIn';
 import { useTurnstile } from './useTurnstile';
 
 interface SignInFormProps {
   turnstileSiteKey: string;
+  providers?: SocialProviderId[];
 }
 
-function EmailStep({ turnstileSiteKey, initialEmail, onSent }: SignInFormProps & { initialEmail: string; onSent: (email: string) => void }) {
+function EmailStep({ turnstileSiteKey, initialEmail, onSent }: { turnstileSiteKey: string; initialEmail: string; onSent: (email: string) => void }) {
   const [email, setEmail] = useState(initialEmail);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
@@ -98,7 +100,7 @@ function CodeStep({ email, onBack }: { email: string; onBack: () => void }) {
   );
 }
 
-export default function SignInForm({ turnstileSiteKey }: SignInFormProps) {
+export default function SignInForm({ turnstileSiteKey, providers }: SignInFormProps) {
   const [email, setEmail] = useState('');
   const [codeSent, setCodeSent] = useState(false);
 
@@ -110,9 +112,14 @@ export default function SignInForm({ turnstileSiteKey }: SignInFormProps) {
   return (
     <Card>
       <CardContent>
-        {codeSent
-          ? <CodeStep email={email} onBack={() => setCodeSent(false)} />
-          : <EmailStep turnstileSiteKey={turnstileSiteKey} initialEmail={email} onSent={showCodeStep} />}
+        {codeSent ? (
+          <CodeStep email={email} onBack={() => setCodeSent(false)} />
+        ) : (
+          <Stack spacing={3}>
+            <EmailStep turnstileSiteKey={turnstileSiteKey} initialEmail={email} onSent={showCodeStep} />
+            <SocialSignIn providers={providers} />
+          </Stack>
+        )}
       </CardContent>
     </Card>
   );

@@ -1,7 +1,7 @@
 import { betterAuth } from 'better-auth';
 import { APIError } from 'better-auth/api';
 import { captcha, emailOTP } from 'better-auth/plugins';
-import { MAX_NAME_LENGTH, SIGN_IN_CODE_LENGTH, SIGN_IN_CODE_MINUTES, accountFields } from './accountOptions';
+import { MAX_NAME_LENGTH, SIGN_IN_CODE_LENGTH, SIGN_IN_CODE_MINUTES, accountFields, type SocialProviderId } from './accountOptions';
 import { sendEmail, signInCodeEmail } from './email';
 
 export interface AuthEnv {
@@ -10,6 +10,10 @@ export interface AuthEnv {
   TURNSTILE_SECRET_KEY: string;
   RESEND_API_KEY?: string;
   RSVP_FROM_EMAIL: string;
+  GITHUB_CLIENT_ID?: string;
+  GITHUB_CLIENT_SECRET?: string;
+  GOOGLE_CLIENT_ID?: string;
+  GOOGLE_CLIENT_SECRET?: string;
 }
 
 const DAY_SECONDS = 86_400;
@@ -19,6 +23,20 @@ async function withShortName<T extends { name?: string }>(user: T) {
   return { data: user.name === undefined ? user : { ...user, name: user.name.trim().slice(0, MAX_NAME_LENGTH) } };
 }
 
+function credentials(clientId?: string, clientSecret?: string) {
+  return clientId && clientSecret ? { clientId, clientSecret } : undefined;
+}
+
+function configuredProviders(env: AuthEnv) {
+  const github = credentials(env.GITHUB_CLIENT_ID, env.GITHUB_CLIENT_SECRET);
+  const google = credentials(env.GOOGLE_CLIENT_ID, env.GOOGLE_CLIENT_SECRET);
+  return { ...(github && { github }), ...(google && { google }) };
+}
+
+export function configuredProviderIds(env: AuthEnv): SocialProviderId[] {
+  return Object.keys(configuredProviders(env)) as SocialProviderId[];
+}
+
 export function createAuth(env: AuthEnv, origin: string) {
   return betterAuth({
     database: env.DB,
@@ -26,6 +44,8 @@ export function createAuth(env: AuthEnv, origin: string) {
     baseURL: origin,
     telemetry: { enabled: false },
     session: { expiresIn: 30 * DAY_SECONDS, freshAge: 0 },
+    socialProviders: configuredProviders(env),
+    account: { encryptOAuthTokens: true },
     user: {
       additionalFields: accountFields,
       deleteUser: { enabled: true },
