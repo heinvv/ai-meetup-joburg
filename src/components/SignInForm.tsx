@@ -6,16 +6,30 @@ import CardContent from '@mui/material/CardContent';
 import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
-import { SIGN_IN_CODE_LENGTH, SIGN_IN_CODE_MINUTES } from '../lib/accountOptions';
+import { SIGN_IN_CODE_LENGTH, SIGN_IN_CODE_MINUTES, type SocialProviderId } from '../lib/accountOptions';
 import { authClient, authErrorMessage } from '../lib/authClient';
 import { ButtonRow, TurnstileSlot } from './common.styles';
+import SocialSignIn from './SocialSignIn';
 import { useTurnstile } from './useTurnstile';
 
 interface SignInFormProps {
   turnstileSiteKey: string;
+  title?: string;
+  description?: string;
+  returnPath?: string;
+  providers?: SocialProviderId[];
+  onSignedIn?: (name: string) => void;
 }
 
-function EmailStep({ turnstileSiteKey, initialEmail, onSent }: SignInFormProps & { initialEmail: string; onSent: (email: string) => void }) {
+interface EmailStepProps {
+  turnstileSiteKey: string;
+  title: string;
+  description: string;
+  initialEmail: string;
+  onSent: (email: string) => void;
+}
+
+function EmailStep({ turnstileSiteKey, title, description, initialEmail, onSent }: EmailStepProps) {
   const [email, setEmail] = useState(initialEmail);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
@@ -42,8 +56,8 @@ function EmailStep({ turnstileSiteKey, initialEmail, onSent }: SignInFormProps &
 
   return (
     <Stack component="form" spacing={2} onSubmit={submit}>
-      <Typography variant="h3" component="h2">Sign in or sign up</Typography>
-      <Typography variant="body2">We email you a code. There's no password to remember.</Typography>
+      <Typography variant="h3" component="h2">{title}</Typography>
+      <Typography variant="body2">{description}</Typography>
       <TextField label="Email" type="email" required size="small" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
       <TurnstileSlot ref={turnstile.slot} />
       {turnstile.loadFailed && <Alert severity="error">The spam check could not load. Please refresh the page.</Alert>}
@@ -57,7 +71,7 @@ function EmailStep({ turnstileSiteKey, initialEmail, onSent }: SignInFormProps &
   );
 }
 
-function CodeStep({ email, onBack }: { email: string; onBack: () => void }) {
+function CodeStep({ email, onBack, onSignedIn }: { email: string; onBack: () => void; onSignedIn?: (name: string) => void }) {
   const [code, setCode] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
@@ -66,9 +80,10 @@ function CodeStep({ email, onBack }: { email: string; onBack: () => void }) {
     event.preventDefault();
     setSubmitting(true);
     setError('');
-    const { error: failure } = await authClient.signIn.emailOtp({ email, otp: code.trim() });
+    const { data, error: failure } = await authClient.signIn.emailOtp({ email, otp: code.trim() });
     setSubmitting(false);
     if (failure) setError(authErrorMessage(failure));
+    else onSignedIn?.(data.user.name);
   };
 
   return (
@@ -98,7 +113,14 @@ function CodeStep({ email, onBack }: { email: string; onBack: () => void }) {
   );
 }
 
-export default function SignInForm({ turnstileSiteKey }: SignInFormProps) {
+export default function SignInForm({
+  turnstileSiteKey,
+  title = 'Sign in or sign up',
+  description = "We email you a code. There's no password to remember.",
+  returnPath = '/account/',
+  providers,
+  onSignedIn,
+}: SignInFormProps) {
   const [email, setEmail] = useState('');
   const [codeSent, setCodeSent] = useState(false);
 
@@ -110,9 +132,14 @@ export default function SignInForm({ turnstileSiteKey }: SignInFormProps) {
   return (
     <Card>
       <CardContent>
-        {codeSent
-          ? <CodeStep email={email} onBack={() => setCodeSent(false)} />
-          : <EmailStep turnstileSiteKey={turnstileSiteKey} initialEmail={email} onSent={showCodeStep} />}
+        {codeSent ? (
+          <CodeStep email={email} onBack={() => setCodeSent(false)} onSignedIn={onSignedIn} />
+        ) : (
+          <Stack spacing={3}>
+            <EmailStep turnstileSiteKey={turnstileSiteKey} title={title} description={description} initialEmail={email} onSent={showCodeStep} />
+            <SocialSignIn returnPath={returnPath} providers={providers} />
+          </Stack>
+        )}
       </CardContent>
     </Card>
   );

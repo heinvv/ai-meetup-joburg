@@ -68,6 +68,8 @@ export interface EventDetail extends EventSummary {
   speakers: SpeakerRef[];
   sponsors: SponsorRef[];
   share: ShareInfo;
+  startsAt: string;
+  turnstileSiteKey: string;
 }
 
 export interface Talk {

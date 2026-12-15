@@ -80,7 +80,7 @@ export default function AccountDetails({ user }: AccountDetailsProps) {
       <Dialog open={confirmingDelete} onClose={() => setConfirmingDelete(false)} aria-labelledby="delete-account-title">
         <DialogTitle id="delete-account-title">Delete your account?</DialogTitle>
         <DialogContent>
-          <Typography variant="body2">This removes your name, email and sign-in details. It can't be undone. RSVPs you made stay on the event's list.</Typography>
+          <Typography variant="body2">This removes your name, email, sign-in details, comments and session feedback. It can't be undone. RSVPs you made stay on the event's list.</Typography>
         </DialogContent>
         <DialogActions>
           <Button onClick={() => setConfirmingDelete(false)}>Keep account</Button>

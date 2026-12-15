@@ -121,6 +121,9 @@ export const theme = createTheme({
     MuiCardContent: {
       styleOverrides: { root: { padding: 28, '&:last-child': { paddingBottom: 28 } } },
     },
+    MuiRating: {
+      styleOverrides: { iconFilled: { color: brand.gold }, iconHover: { color: brand.gold }, iconEmpty: { color: brand.textMuted } },
+    },
     MuiDivider: {
       styleOverrides: { root: { borderColor: brand.line } },
     },
