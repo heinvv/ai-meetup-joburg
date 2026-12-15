@@ -22,6 +22,13 @@ export const ButtonRow = styled('div')(({ theme }) => ({
   gap: theme.spacing(1),
 }));
 
+export const InlineRow = styled('div')(({ theme }) => ({
+  display: 'flex',
+  flexWrap: 'wrap',
+  alignItems: 'center',
+  gap: theme.spacing(0.5, 1.5),
+}));
+
 export const TurnstileSlot = styled('div')({
   minHeight: 65,
 });

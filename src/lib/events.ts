@@ -1,4 +1,4 @@
-import { getCollection, getEntries, type CollectionEntry } from 'astro:content';
+import { getCollection, getEntries, getEntry, type CollectionEntry } from 'astro:content';
 import { getImage } from 'astro:assets';
 import defaultBanner from '../assets/events/default.png';
 import { SITE } from '../site';
@@ -33,6 +33,12 @@ export function isUpcoming(event: EventEntry): boolean {
   return event.data.date.valueOf() > Date.now();
 }
 
+export async function getPublishedPastEvent(id: string | undefined): Promise<EventEntry | undefined> {
+  const event = id ? await getEntry('events', id) : undefined;
+  if (!event || (event.data.draft && !import.meta.env.DEV) || isUpcoming(event)) return undefined;
+  return event;
+}
+
 export function eventUrl(event: EventEntry): string {
   return `/events/${event.id}/`;
 }
@@ -41,6 +47,10 @@ export function formatDate(date: Date): string {
   return new Intl.DateTimeFormat('en-ZA', {
     timeZone: TZ, weekday: 'short', day: 'numeric', month: 'short', year: 'numeric',
   }).format(date);
+}
+
+export function formatStoredDate(utcTimestamp: string): string {
+  return new Intl.DateTimeFormat('en-ZA', { timeZone: TZ, day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(`${utcTimestamp.replace(' ', 'T')}Z`));
 }
 
 export function formatLongDate(date: Date): string {
@@ -211,6 +221,7 @@ export async function toEventDetail(event: EventEntry): Promise<EventDetail> {
     actions,
     speakers,
     sponsors,
+    discussion: upcoming ? undefined : { eventId: event.id, turnstileSiteKey: TURNSTILE_SITE_KEY },
     share: { url: shareUrl, title: summary.title, links: shareLinks(shareUrl, summary.title) },
   };
 }

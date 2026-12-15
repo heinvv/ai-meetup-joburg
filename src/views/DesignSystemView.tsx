@@ -18,6 +18,9 @@ import ContactForm from '../components/ContactForm';
 import RsvpForm from '../components/RsvpForm';
 import SignInForm from '../components/SignInForm';
 import AccountDetails from '../components/AccountDetails';
+import ChoiceChips from '../components/ChoiceChips';
+import CommentThread from '../components/CommentThread';
+import FeedbackCard from '../components/FeedbackCard';
 import RoleCard from '../components/RoleCard';
 import ShareButtons from '../components/ShareButtons';
 import SlidesViewer from '../components/SlidesViewer';
@@ -25,6 +28,7 @@ import SortToggle from '../components/SortToggle';
 import SpeakerCard from '../components/SpeakerCard';
 import { brand, withTheme } from '../components/theme';
 import type { SocialProviderId } from '../lib/accountOptions';
+import { USEFUL_OPTIONS, type CommentThreadData, type FeedbackEntry } from '../lib/discussionOptions';
 import { speakerSortOptions } from '../lib/speakers';
 import type { EventSummary, ImageData } from '../lib/types';
 import { SwatchColour } from '../components/common.styles';
@@ -38,6 +42,14 @@ const sampleEvents: EventSummary[] = [
 ];
 
 const sampleProviders: SocialProviderId[] = ['github', 'google'];
+
+const sampleThread: CommentThreadData = {
+  id: 1, author: 'Kabelo', organiser: false, date: '27 Nov 2026', edited: false, deleted: false, own: false, canDelete: false,
+  body: 'Which mutation testing tool works well for TypeScript?',
+  replies: [{ id: 2, author: 'Priya', organiser: true, date: '28 Nov 2026', edited: false, deleted: false, own: true, canDelete: true, body: 'Start with the files changed in the pull request.' }],
+};
+
+const sampleFeedback: FeedbackEntry = { id: 1, name: 'Johan', date: '27 Nov 2026', useful: 'yes', improve: 'Leave more time for questions.', topic: 'Mutation testing in CI' };
 
 const colours = [
   { name: 'Navy', token: 'primary.main', value: brand.navy },
@@ -267,6 +279,23 @@ function DesignSystemView({ sampleBanner }: { sampleBanner: ImageData }) {
                 <Stack spacing={1.5}>
                   <Typography variant="label">AccountDetails</Typography>
                   <AccountDetails user={{ name: 'Thandi', email: 'thandi@example.com', announcements: true }} />
+                </Stack>
+              </Grid>
+            </Grid>
+
+            <Grid container spacing={5}>
+              <Grid size={{ xs: 12, md: 6 }}>
+                <Stack spacing={1.5}>
+                  <Typography variant="label">CommentThread</Typography>
+                  <CommentThread thread={sampleThread} onReply={() => undefined} onChanged={() => undefined} />
+                </Stack>
+              </Grid>
+              <Grid size={{ xs: 12, md: 6 }}>
+                <Stack spacing={1.5}>
+                  <Typography variant="label">FeedbackCard</Typography>
+                  <FeedbackCard entry={sampleFeedback} />
+                  <Typography variant="label">ChoiceChips</Typography>
+                  <ChoiceChips id="sample-choice" label="Was it useful for your work?" options={USEFUL_OPTIONS} value="yes" onChange={() => undefined} />
                 </Stack>
               </Grid>
             </Grid>

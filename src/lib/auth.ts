@@ -2,6 +2,7 @@ import { betterAuth } from 'better-auth';
 import { APIError } from 'better-auth/api';
 import { captcha, emailOTP } from 'better-auth/plugins';
 import { MAX_NAME_LENGTH, SIGN_IN_CODE_LENGTH, SIGN_IN_CODE_MINUTES, accountFields, type SocialProviderId } from './accountOptions';
+import { deleteCommentsByUser } from './comments';
 import { sendEmail, signInCodeEmail } from './email';
 
 export interface AuthEnv {
@@ -48,7 +49,7 @@ export function createAuth(env: AuthEnv, origin: string) {
     account: { encryptOAuthTokens: true },
     user: {
       additionalFields: accountFields,
-      deleteUser: { enabled: true },
+      deleteUser: { enabled: true, beforeDelete: ({ id }) => deleteCommentsByUser(env.DB, id) },
     },
     databaseHooks: {
       user: { create: { before: withShortName }, update: { before: withShortName } },

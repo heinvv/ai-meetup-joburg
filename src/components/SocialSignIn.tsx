@@ -7,13 +7,12 @@ import Typography from '@mui/material/Typography';
 import { SOCIAL_PROVIDERS, type SocialProviderId } from '../lib/accountOptions';
 import { authClient, authErrorMessage } from '../lib/authClient';
 
-const ACCOUNT_PATH = '/account/';
-
 interface SocialSignInProps {
+  returnPath: string;
   providers?: SocialProviderId[];
 }
 
-export default function SocialSignIn({ providers }: SocialSignInProps) {
+export default function SocialSignIn({ returnPath, providers }: SocialSignInProps) {
   const [available, setAvailable] = useState<SocialProviderId[]>(providers ?? []);
   const [redirecting, setRedirecting] = useState(false);
   const [error, setError] = useState('');
@@ -32,7 +31,7 @@ export default function SocialSignIn({ providers }: SocialSignInProps) {
   const signIn = async (provider: SocialProviderId) => {
     setRedirecting(true);
     setError('');
-    const { error: failure } = await authClient.signIn.social({ provider, callbackURL: ACCOUNT_PATH, errorCallbackURL: ACCOUNT_PATH });
+    const { error: failure } = await authClient.signIn.social({ provider, callbackURL: returnPath, errorCallbackURL: returnPath.split('#')[0] });
     if (!failure) return;
     setRedirecting(false);
     setError(authErrorMessage(failure));

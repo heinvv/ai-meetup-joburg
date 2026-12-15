@@ -2,6 +2,7 @@ import { Fragment, type ReactNode } from 'react';
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
+import DiscussionSection from '../components/DiscussionSection';
 import EventActions from '../components/EventActions';
 import EventBanner from '../components/EventBanner';
 import FactList from '../components/FactList';
@@ -74,6 +75,7 @@ function EventView({ event, children }: EventViewProps) {
             </section>
             {event.rsvp && <RsvpForm id="rsvp" {...event.rsvp} />}
             {event.slides && <SlidesViewer src={event.slides} title={event.title} thumbnail={event.slidesThumbnail} framable={event.slidesFramable} />}
+            {event.discussion && <DiscussionSection {...event.discussion} />}
           </Stack>
         </Main>
 

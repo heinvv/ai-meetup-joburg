@@ -28,6 +28,7 @@ npm run check    # type-check content and pages
 | `/about/` | About the meetup |
 | `/contact/` | Contact form for sponsoring, speaking or anything else. `?topic=sponsor&offer=speaker` pre-fills it |
 | `/account/` | Sign up, sign in and manage your account. Not in the sitemap |
+| `/dashboard/` | Session feedback, for code owners only. Not in the menu or sitemap |
 | `/demo/` | Localhost only: local RSVPs, Meetup counts, buttons to run the scheduled jobs, email previews |
 
 ## Structure
@@ -124,6 +125,24 @@ Nothing sends announcement emails yet. To list the people who asked for them:
 ```sh
 npx wrangler d1 execute ai-meetup-joburg --remote --command "SELECT name, email FROM user WHERE announcements = 1 AND emailVerified = 1"
 ```
+
+### Comments and session feedback
+
+Every past event page ends with "Comments and feedback". People first choose what they want to do:
+
+- **Comment:** public, with their name. One level of replies. People can edit and delete their own comments, and code owners can delete any comment. Comments by code owners show an "Organiser" label. Limited to 5 comments per 10 minutes per person.
+- **Leave session feedback:** private. One answer per person per event, which they can change later. It is only shown on `/dashboard/`.
+
+Both need an account. The text is kept in the browser tab while someone signs in. Deleting an account deletes that person's comments and feedback.
+
+The tables are in `migrations/0005_comments_and_feedback.sql`.
+
+### Code owners
+
+The dashboard checks on the server that the signed-in person is a code owner, in one of two ways:
+
+- **GitHub:** their GitHub account ID is in `src/lib/codeOwners.ts`. Keep that list in step with `.github/CODEOWNERS`. IDs are used because GitHub usernames can change hands. Find one at `https://api.github.com/users/<username>`.
+- **Email:** their address is in `CODE_OWNER_EMAILS` (comma-separated, in `wrangler.jsonc`). This also works before GitHub sign-in is set up.
 
 ### GitHub and Google sign-in
 
