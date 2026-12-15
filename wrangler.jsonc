@@ -17,6 +17,7 @@
   ],
   "vars": {
     "RSVP_FROM_EMAIL": "AI Meetup Joburg <rsvp@aimeetup.joburg>",
-    "ORGANISER_EMAILS": "heinvanvlastuin@gmail.com"
+    "ORGANISER_EMAILS": "heinvanvlastuin@gmail.com",
+    "CODE_OWNER_EMAILS": "heinvanvlastuin@gmail.com"
   }
 }

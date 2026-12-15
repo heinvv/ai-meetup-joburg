@@ -2,6 +2,7 @@ import { betterAuth } from 'better-auth';
 import { APIError } from 'better-auth/api';
 import { captcha, emailOTP } from 'better-auth/plugins';
 import { MAX_NAME_LENGTH, SIGN_IN_CODE_LENGTH, SIGN_IN_CODE_MINUTES, accountFields, type SocialProviderId } from './accountOptions';
+import { deleteCommentsByUser } from './comments';
 import { sendEmail, signInCodeEmail } from './email';
 
 export interface AuthEnv {
@@ -18,6 +19,7 @@ export interface AuthEnv {
 
 const DAY_SECONDS = 86_400;
 const SEND_CODE_PATH = '/email-otp/send-verification-otp';
+const CHECK_CODE_PATH = '/sign-in/email-otp';
 
 async function withShortName<T extends { name?: string }>(user: T) {
   return { data: user.name === undefined ? user : { ...user, name: user.name.trim().slice(0, MAX_NAME_LENGTH) } };
@@ -48,7 +50,7 @@ export function createAuth(env: AuthEnv, origin: string) {
     account: { encryptOAuthTokens: true },
     user: {
       additionalFields: accountFields,
-      deleteUser: { enabled: true },
+      deleteUser: { enabled: true, beforeDelete: ({ id }) => deleteCommentsByUser(env.DB, id) },
     },
     databaseHooks: {
       user: { create: { before: withShortName }, update: { before: withShortName } },
@@ -56,7 +58,10 @@ export function createAuth(env: AuthEnv, origin: string) {
     rateLimit: {
       enabled: true,
       storage: 'database',
-      customRules: { [SEND_CODE_PATH]: { window: 600, max: 5 } },
+      customRules: {
+        [SEND_CODE_PATH]: { window: 600, max: 20 },
+        [CHECK_CODE_PATH]: { window: 60, max: 20 },
+      },
     },
     advanced: { ipAddress: { ipAddressHeaders: ['cf-connecting-ip'] } },
     plugins: [

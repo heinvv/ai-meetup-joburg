@@ -28,6 +28,7 @@ npm run check    # type-check content and pages
 | `/about/` | About the meetup |
 | `/contact/` | Contact form for sponsoring, speaking or anything else. `?topic=sponsor&offer=speaker` pre-fills it |
 | `/account/` | Sign up, sign in and manage your account. Not in the sitemap |
+| `/dashboard/` | Session feedback, for code owners only. Not in the menu or sitemap |
 | `/demo/` | Localhost only: local RSVPs, Meetup counts, buttons to run the scheduled jobs, email previews |
 
 ## Structure
@@ -115,7 +116,7 @@ An event is "upcoming" when its date is in the future **at build time**. Rebuild
 
 People sign up and sign in at `/account/` with a 6-digit code sent by email, or with GitHub or Google once those are set up. There are no passwords. An account has a name, an email address and a choice to hear about new meetups (off by default). RSVPs don't need an account, and existing RSVP emails aren't turned into accounts.
 
-[Better Auth](https://better-auth.com) handles codes, sessions and rate limits. The server setup is in `src/lib/auth.ts`, served from `/api/auth/*`, with its tables in `migrations/0004_accounts.sql`. Sending a code needs a Turnstile check and is limited to 5 requests per 10 minutes per IP address. A code works for 10 minutes and 3 attempts. Every code is one email on the Resend plan.
+[Better Auth](https://better-auth.com) handles codes, sessions and rate limits. The server setup is in `src/lib/auth.ts`, served from `/api/auth/*`, with its tables in `migrations/0004_accounts.sql`. Sending a code needs a Turnstile check and is limited to 20 requests per 10 minutes per IP address, so people on the same Wi-Fi can all sign in. A code works for 10 minutes and 3 attempts. Every code is one email on the Resend plan.
 
 Before the first deploy with accounts, apply the migration and set `BETTER_AUTH_SECRET` (see Production setup above). Changing that secret later signs everyone out.
 
@@ -124,6 +125,24 @@ Nothing sends announcement emails yet. To list the people who asked for them:
 ```sh
 npx wrangler d1 execute ai-meetup-joburg --remote --command "SELECT name, email FROM user WHERE announcements = 1 AND emailVerified = 1"
 ```
+
+### Comments and session feedback
+
+Every event page ends with "Comments and feedback". It opens by itself when the session starts, so people can rate it during or right after the meetup, without a rebuild. The RSVP form hides at the same moment. People first choose what they want to do:
+
+- **Comment:** public, with their name. One level of replies. People can edit and delete their own comments, and code owners can delete any comment. Comments by code owners show an "Organiser" label. Limited to 5 comments per 10 minutes per person.
+- **Leave session feedback:** a rating from 1 to 5 stars, plus optional questions. One answer per person per event, which they can change later. Names and answers are only shown on `/dashboard/`. The average star rating appears on the event page once 3 people have rated (`MIN_PUBLIC_REVIEWS` in `src/lib/discussionOptions.ts`).
+
+Both need an account. The text is kept in the browser tab while someone signs in. Deleting an account deletes that person's comments and feedback.
+
+The tables are in `migrations/0005_comments_and_feedback.sql` and `migrations/0006_feedback_rating.sql`.
+
+### Code owners
+
+The dashboard checks on the server that the signed-in person is a code owner, in one of two ways:
+
+- **GitHub:** their GitHub account ID is in `src/lib/codeOwners.ts`. Keep that list in step with `.github/CODEOWNERS`. IDs are used because GitHub usernames can change hands. Find one at `https://api.github.com/users/<username>`.
+- **Email:** their address is in `CODE_OWNER_EMAILS` (comma-separated, in `wrangler.jsonc`). This also works before GitHub sign-in is set up.
 
 ### GitHub and Google sign-in
 

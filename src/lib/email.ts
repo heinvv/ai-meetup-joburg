@@ -17,6 +17,8 @@ export interface EmailMessage {
   attachments?: { filename: string; content: string }[];
 }
 
+const RETRY_PAUSES_MS = [700, 1500, 3000];
+
 export type EventEmailKind = 'confirmation' | 'reminder';
 
 export function escapeHtml(value: string): string {
@@ -110,7 +112,7 @@ export async function sendEmail(settings: EmailSettings, message: EmailMessage):
   }
 
   try {
-    const response = await fetch('https://api.resend.com/emails', {
+    const request = () => fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: `Bearer ${settings.apiKey}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -123,6 +125,12 @@ export async function sendEmail(settings: EmailSettings, message: EmailMessage):
         attachments: message.attachments,
       }),
     });
+    let response = await request();
+    for (const pauseMs of RETRY_PAUSES_MS) {
+      if (response.status !== 429) break;
+      await new Promise((resolve) => setTimeout(resolve, pauseMs));
+      response = await request();
+    }
     if (!response.ok) console.error(`Resend failed with ${response.status}: ${await response.text()}`);
     return response.ok;
   } catch (error) {

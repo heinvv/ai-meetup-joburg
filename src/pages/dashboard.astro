@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DashboardView from '../views/DashboardView';
+import { TURNSTILE_SITE_KEY } from '../lib/turnstile';
+---
+
+<BaseLayout title="Session feedback" description="Session feedback for the code owners of AI Meetup Joburg." noindex>
+  <DashboardView client:load turnstileSiteKey={TURNSTILE_SITE_KEY} />
+</BaseLayout>
