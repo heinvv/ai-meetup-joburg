@@ -5,22 +5,6 @@ export const MAX_TOPIC_LENGTH = 300;
 export const MAX_RATING = 5;
 export const MIN_PUBLIC_REVIEWS = 3;
 
-export const USEFUL_OPTIONS = [
-  { id: 'yes', label: 'Yes' },
-  { id: 'partly', label: 'Partly' },
-  { id: 'no', label: 'Not really' },
-] as const;
-
-export type Useful = (typeof USEFUL_OPTIONS)[number]['id'];
-
-export function isUseful(value: unknown): value is Useful {
-  return USEFUL_OPTIONS.some(({ id }) => id === value);
-}
-
-export function usefulLabel(useful: Useful): string {
-  return USEFUL_OPTIONS.find(({ id }) => id === useful)?.label ?? useful;
-}
-
 export function isRating(value: unknown): value is number {
   return Number.isInteger(value) && Number(value) >= 1 && Number(value) <= MAX_RATING;
 }
@@ -58,7 +42,6 @@ export interface PublicRating {
 
 export interface FeedbackAnswers {
   rating: number | null;
-  useful: Useful | null;
   improve: string;
   topic: string;
 }

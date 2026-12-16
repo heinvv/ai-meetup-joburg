@@ -128,10 +128,10 @@ npx wrangler d1 execute ai-meetup-joburg --remote --command "SELECT name, email 
 
 ### Comments and session feedback
 
-Every event page ends with "Comments and feedback". It opens by itself when the session starts, so people can rate it during or right after the meetup, without a rebuild. The RSVP form hides at the same moment. People first choose what they want to do:
+Every event page ends with "What did you think?". It opens by itself when the session starts, so people can rate it during or right after the meetup, without a rebuild. The RSVP form hides at the same moment. Two cards let people choose what they want to do, and comments always show underneath, newest first. Once there are comments, a comment field is open above them:
 
-- **Comment:** public, with their name. One level of replies. People can edit and delete their own comments, and code owners can delete any comment. Comments by code owners show an "Organiser" label. Limited to 5 comments per 10 minutes per person.
-- **Leave session feedback:** a rating from 1 to 5 stars, plus optional questions. One answer per person per event, which they can change later. Names and answers are only shown on `/dashboard/`. The average star rating appears on the event page once 3 people have rated (`MIN_PUBLIC_REVIEWS` in `src/lib/discussionOptions.ts`).
+- **Leave a comment:** public, with their name. One level of replies. People can edit and delete their own comments, and code owners can delete any comment. Comments by code owners show an "Organiser" label. Limited to 5 comments per 10 minutes per person.
+- **Rate the session:** a rating from 1 to 5 stars, plus optional questions. One answer per person per event, which they can change later. Names and answers are only shown on `/dashboard/`. The average star rating appears on the event page once 3 people have rated (`MIN_PUBLIC_REVIEWS` in `src/lib/discussionOptions.ts`).
 
 Both need an account. The text is kept in the browser tab while someone signs in. Deleting an account deletes that person's comments and feedback.
 

@@ -1,46 +1,48 @@
 import { useCallback, useEffect, useState } from 'react';
-import type { Useful } from '../lib/discussionOptions';
+import type { FeedbackAnswers } from '../lib/discussionOptions';
 
 export type ContributionKind = 'comment' | 'feedback';
 
 export interface ContributionDraft {
-  kind?: ContributionKind;
+  open?: ContributionKind;
+  signingIn?: ContributionKind;
   comment: string;
   replyTo?: { id: number; author: string };
-  rating: number | null;
-  useful: Useful | null;
-  improve: string;
-  topic: string;
+  feedback: FeedbackAnswers;
 }
 
-const emptyDraft: ContributionDraft = { comment: '', rating: null, useful: null, improve: '', topic: '' };
+export const emptyFeedback: FeedbackAnswers = { rating: null, improve: '', topic: '' };
+const emptyDraft: ContributionDraft = { comment: '', feedback: emptyFeedback };
 
-function readDraft(key: string): ContributionDraft | undefined {
+function readDraft(key: string): ContributionDraft {
   try {
     const stored = window.sessionStorage.getItem(key);
-    return stored ? { ...emptyDraft, ...(JSON.parse(stored) as Partial<ContributionDraft>) } : undefined;
+    const draft = stored ? (JSON.parse(stored) as Partial<ContributionDraft>) : {};
+    return { ...emptyDraft, ...draft, feedback: { ...emptyFeedback, ...draft.feedback } };
   } catch {
-    return undefined;
+    return emptyDraft;
   }
 }
 
 function storeDraft(key: string, draft: ContributionDraft) {
   try {
-    if (draft.kind) window.sessionStorage.setItem(key, JSON.stringify(draft));
-    else window.sessionStorage.removeItem(key);
+    window.sessionStorage.setItem(key, JSON.stringify(draft));
   } catch {
     return;
   }
 }
 
 export function useContributionDraft(eventId: string) {
-  const key = `contribution-draft:${eventId}`;
-  const [draft, setDraft] = useState<ContributionDraft>(() => readDraft(key) ?? emptyDraft);
+  const key = `session-draft:${eventId}`;
+  const [draft, setDraft] = useState<ContributionDraft>(() => readDraft(key));
 
   useEffect(() => storeDraft(key, draft), [key, draft]);
 
   const updateDraft = useCallback((changes: Partial<ContributionDraft>) => setDraft((current) => ({ ...current, ...changes })), []);
-  const clearDraft = useCallback(() => setDraft(emptyDraft), []);
+  const updateFeedback = useCallback(
+    (changes: Partial<FeedbackAnswers>) => setDraft((current) => ({ ...current, feedback: { ...current.feedback, ...changes } })),
+    [],
+  );
 
-  return { draft, updateDraft, clearDraft };
+  return { draft, updateDraft, updateFeedback };
 }

@@ -4,7 +4,7 @@ import MenuItem from '@mui/material/MenuItem';
 import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
-import { USEFUL_OPTIONS, averageRatingLabel, type FeedbackSession } from '../lib/discussionOptions';
+import { averageRatingLabel, type FeedbackSession } from '../lib/discussionOptions';
 import FactList from './FactList';
 import FeedbackCard from './FeedbackCard';
 
@@ -32,13 +32,6 @@ export default function FeedbackOverview({ sessions }: { sessions: FeedbackSessi
             { label: 'Average', value: averageRatingLabel(entries) ?? 'No ratings yet' },
             { label: 'Answers', value: entries.length },
           ]}
-        />
-      </section>
-
-      <section aria-labelledby="useful-heading">
-        <Typography id="useful-heading" variant="h3" component="h2" gutterBottom>Was it useful?</Typography>
-        <FactList
-          facts={USEFUL_OPTIONS.map(({ id, label }) => ({ label, value: entries.filter(({ useful }) => useful === id).length }))}
         />
       </section>
 

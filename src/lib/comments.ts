@@ -64,7 +64,8 @@ export async function listComments(db: D1Database, eventId: string, viewer: View
       ...toData(row),
       replies: results.filter((reply) => reply.parentId === row.id && reply.deletedAt === null).map(toData),
     }))
-    .filter((thread) => !thread.deleted || thread.replies.length > 0);
+    .filter((thread) => !thread.deleted || thread.replies.length > 0)
+    .reverse();
 }
 
 export async function postedTooManyComments(db: D1Database, userId: string): Promise<boolean> {
