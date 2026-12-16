@@ -26,7 +26,7 @@ export default function CommentForm({ value, replyTo, inputRef, onChange, onCanc
       )}
       <TextField
         label="Leave a comment"
-        placeholder="Ask a question or share a tip"
+        placeholder="Share your thoughts"
         multiline
         minRows={3}
         value={value}
