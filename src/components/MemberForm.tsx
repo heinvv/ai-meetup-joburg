@@ -104,7 +104,7 @@ export default function MemberForm({
           {submitting ? 'Sending…' : submitLabel}
         </Button>
         {onCancel && <Button onClick={onCancel}>Cancel</Button>}
-        <Typography variant="meta">{signedIn ? viewerName && `Signed in as ${viewerName}` : 'You sign in on the next step.'}</Typography>
+        {viewerName && <Typography variant="meta">Signed in as {viewerName}</Typography>}
       </InlineRow>
     </Stack>
   );
