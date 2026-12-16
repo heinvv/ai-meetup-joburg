@@ -25,8 +25,12 @@ export default function DiscussionSection({ open, ...props }: DiscussionSectionP
 
   return (
     <Stack component="section" id="comments" ref={section} spacing={3} aria-labelledby="comments-heading">
-      <Typography id="comments-heading" variant="h3" component="h2">Comments and feedback</Typography>
-      {!open && <Typography variant="body2">Comments and feedback open here when the session starts.</Typography>}
+      <Stack spacing={1}>
+        <Typography id="comments-heading" variant="h2">{open ? 'What did you think?' : 'Comments and ratings'}</Typography>
+        <Typography variant="body2">
+          {open ? 'Tell the organisers, or leave a comment for everyone.' : 'You can rate the session and comment here once it starts.'}
+        </Typography>
+      </Stack>
       {open && (nearby ? <Suspense fallback={loading}><Discussion {...props} /></Suspense> : loading)}
     </Stack>
   );

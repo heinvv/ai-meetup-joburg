@@ -3,7 +3,7 @@ import CardContent from '@mui/material/CardContent';
 import Rating from '@mui/material/Rating';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { ratingLabel, usefulLabel, type FeedbackEntry } from '../lib/discussionOptions';
+import { ratingLabel, type FeedbackEntry } from '../lib/discussionOptions';
 import { CommentText } from './CommentThread.styles';
 import { InlineRow } from './common.styles';
 
@@ -26,7 +26,6 @@ export default function FeedbackCard({ entry }: { entry: FeedbackEntry }) {
             <Typography variant="meta">{entry.date}</Typography>
           </InlineRow>
           {entry.rating && <Rating value={entry.rating} readOnly getLabelText={ratingLabel} />}
-          {entry.useful && <Answer question="Useful for their work?" answer={usefulLabel(entry.useful)} />}
           {entry.improve && <Answer question="Do differently" answer={entry.improve} />}
           {entry.topic && <Answer question="Cover next" answer={entry.topic} />}
         </Stack>

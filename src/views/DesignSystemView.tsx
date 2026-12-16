@@ -19,10 +19,11 @@ import RsvpForm from '../components/RsvpForm';
 import SignInForm from '../components/SignInForm';
 import AccountDetails from '../components/AccountDetails';
 import AverageRating from '../components/AverageRating';
-import ChoiceChips from '../components/ChoiceChips';
+import ChoiceCard from '../components/ChoiceCard';
 import CommentThread from '../components/CommentThread';
 import FeedbackCard from '../components/FeedbackCard';
 import StarRating from '../components/StarRating';
+import { CommentIcon, StarIcon } from '../components/icons';
 import RoleCard from '../components/RoleCard';
 import ShareButtons from '../components/ShareButtons';
 import SlidesViewer from '../components/SlidesViewer';
@@ -30,7 +31,7 @@ import SortToggle from '../components/SortToggle';
 import SpeakerCard from '../components/SpeakerCard';
 import { brand, withTheme } from '../components/theme';
 import type { SocialProviderId } from '../lib/accountOptions';
-import { USEFUL_OPTIONS, type CommentThreadData, type FeedbackEntry } from '../lib/discussionOptions';
+import type { CommentThreadData, FeedbackEntry } from '../lib/discussionOptions';
 import { speakerSortOptions } from '../lib/speakers';
 import type { EventSummary, ImageData } from '../lib/types';
 import { SwatchColour } from '../components/common.styles';
@@ -51,7 +52,7 @@ const sampleThread: CommentThreadData = {
   replies: [{ id: 2, author: 'Priya', organiser: true, date: '28 Nov 2026', edited: false, deleted: false, own: true, canDelete: true, body: 'Start with the files changed in the pull request.' }],
 };
 
-const sampleFeedback: FeedbackEntry = { id: 1, name: 'Johan', date: '27 Nov 2026', rating: 4, useful: 'yes', improve: 'Leave more time for questions.', topic: 'Mutation testing in CI' };
+const sampleFeedback: FeedbackEntry = { id: 1, name: 'Johan', date: '27 Nov 2026', rating: 4, improve: 'Leave more time for questions.', topic: 'Mutation testing in CI' };
 
 const colours = [
   { name: 'Navy', token: 'primary.main', value: brand.navy },
@@ -300,8 +301,9 @@ function DesignSystemView({ sampleBanner }: { sampleBanner: ImageData }) {
                   <AverageRating average={4.3} reviews={12} />
                   <Typography variant="label">StarRating</Typography>
                   <StarRating id="sample-rating" label="How would you rate this session?" value={4} onChange={() => undefined} />
-                  <Typography variant="label">ChoiceChips</Typography>
-                  <ChoiceChips id="sample-choice" label="Was it useful for your work?" options={USEFUL_OPTIONS} value="yes" onChange={() => undefined} />
+                  <Typography variant="label">ChoiceCard</Typography>
+                  <ChoiceCard title="Rate the session" audience="Only for organisers" isPrivate tone="navy" icon={<StarIcon />} onClick={() => undefined} />
+                  <ChoiceCard title="Leave a comment" audience="Public" tone="lavender" icon={<CommentIcon />} onClick={() => undefined} />
                 </Stack>
               </Grid>
             </Grid>
