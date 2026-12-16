@@ -12,6 +12,12 @@ export const SHARE_SIZES: Record<ShareFormat, { width: number; height: number }>
 
 export const CARD_IMAGE_WIDTHS = [480, 720, 960];
 
+export const LANDSCAPE_TITLE_SIZE = { min: 32, max: 80, step: 2 };
+
+export const TITLE_AREA_KEY = 'title-area';
+export const TITLE_KEY = 'title';
+export const TITLE_WORD_KEY = 'title-word';
+
 export interface ShareCardSpeaker {
   name: string;
   role?: string;
@@ -104,6 +110,14 @@ function Title({ children, size, align = 'left' }: { children: string; size: num
   return <div style={{ fontFamily: display, fontWeight: 800, fontSize: size, lineHeight: 1.08, letterSpacing: -size * 0.02, color: colors.white, textAlign: align }}>{children}</div>;
 }
 
+export function TitleWords({ title, size }: { title: string; size: number }) {
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', whiteSpace: 'nowrap' }}>
+      {title.split(/\s+/).map((word) => <div key={TITLE_WORD_KEY} style={{ display: 'flex' }}><Title size={size}>{word}</Title></div>)}
+    </div>
+  );
+}
+
 function When({ data, dateSize, detailSize, align }: { data: ShareCardData; dateSize: number; detailSize: number; align: 'center' | 'flex-start' }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: align, gap: 6 }}>
@@ -122,22 +136,26 @@ const canvas = (format: ShareFormat, padding: string): CSSProperties => ({
   fontFamily: body,
 });
 
-function Landscape({ data }: { data: ShareCardData }) {
+function Landscape({ data, titleSize }: { data: ShareCardData; titleSize: number }) {
   return (
-    <div style={{ ...canvas('landscape', '64px'), gap: 56 }}>
-      <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-          <Eyebrow size={18}>{data.eyebrow}</Eyebrow>
-          <Title size={titleSize(data.title, [46, 50, 56])}>{data.title}</Title>
+    <div style={{ ...canvas('landscape', '56px'), gap: 40 }}>
+      <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
+        <Eyebrow size={26}>{data.eyebrow}</Eyebrow>
+        <div key={TITLE_AREA_KEY} style={{ flex: 1, minHeight: 0, margin: '18px 0 28px', display: 'flex', flexDirection: 'column' }}>
+          <div key={TITLE_KEY} style={{ display: 'flex', flexShrink: 0 }}>
+            <Title size={titleSize}>{data.title}</Title>
+          </div>
         </div>
-        <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 24 }}>
-          <When data={data} dateSize={24} detailSize={20} align="flex-start" />
-          <BrandLogo src={data.logo} layout="horizontal" artworkHeight={52} />
+        <div style={{ flexShrink: 0, display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 24 }}>
+          <div style={{ flex: 1, minWidth: 0, display: 'flex' }}>
+            <When data={data} dateSize={34} detailSize={28} align="flex-start" />
+          </div>
+          <BrandLogo src={data.logo} layout="horizontal" artworkHeight={60} />
         </div>
       </div>
-      <div style={{ width: 340, flexShrink: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 44 }}>
-        <Portraits speakers={data.speakers} size={240} gap={16} logoMark={data.logoMark} />
-        <SpeakerNames speakers={data.speakers} nameSize={28} roleSize={18} align="center" />
+      <div style={{ width: 360, flexShrink: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 32 }}>
+        <Portraits speakers={data.speakers} size={260} gap={16} logoMark={data.logoMark} />
+        <SpeakerNames speakers={data.speakers} nameSize={36} roleSize={28} align="center" />
       </div>
     </div>
   );
@@ -179,10 +197,10 @@ function Story({ data }: { data: ShareCardData }) {
   );
 }
 
-export function ShareCard({ data, format }: { data: ShareCardData; format: ShareFormat }) {
+export function ShareCard({ data, format, landscapeTitleSize = LANDSCAPE_TITLE_SIZE.max }: { data: ShareCardData; format: ShareFormat; landscapeTitleSize?: number }) {
   if (format === 'square') return <Square data={data} />;
   if (format === 'story') return <Story data={data} />;
-  return <Landscape data={data} />;
+  return <Landscape data={data} titleSize={landscapeTitleSize} />;
 }
 
 export interface SiteShareCardData {

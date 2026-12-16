@@ -6,7 +6,19 @@ import { Resvg } from '@resvg/resvg-js';
 import satori, { type Font } from 'satori';
 import sharp from 'sharp';
 import { formatLongDate, formatTime, getEvents, type EventEntry } from './events';
-import { CARD_IMAGE_WIDTHS, ShareCard, SHARE_SIZES, SiteShareCard, type ShareCardData, type ShareFormat } from './shareCard';
+import {
+  CARD_IMAGE_WIDTHS,
+  LANDSCAPE_TITLE_SIZE,
+  ShareCard,
+  SHARE_SIZES,
+  SiteShareCard,
+  TITLE_AREA_KEY,
+  TITLE_KEY,
+  TITLE_WORD_KEY,
+  TitleWords,
+  type ShareCardData,
+  type ShareFormat,
+} from './shareCard';
 import { SITE } from '../site';
 import { speakerInitials } from './speakers';
 
@@ -64,6 +76,43 @@ async function toShareCardData(event: EventEntry): Promise<ShareCardData> {
   };
 }
 
+interface LayoutBox {
+  key: unknown;
+  width: number;
+  height: number;
+}
+
+async function layoutBoxes(element: ReactElement): Promise<LayoutBox[]> {
+  const boxes: LayoutBox[] = [];
+  await satori(element, {
+    ...SHARE_SIZES.landscape,
+    fonts: await loadFonts(),
+    onNodeDetected: ({ key, width, height }) => boxes.push({ key, width, height }),
+  });
+  return boxes;
+}
+
+async function landscapeTitleSize(data: ShareCardData): Promise<number> {
+  const { min, max, step } = LANDSCAPE_TITLE_SIZE;
+  const words = await layoutBoxes(createElement(TitleWords, { title: data.title, size: max }));
+  const widestWord = Math.max(...words.filter(({ key }) => key === TITLE_WORD_KEY).map(({ width }) => width));
+  const withoutPhotos = { ...data, speakers: data.speakers.map((speaker) => ({ ...speaker, photo: undefined })) };
+
+  for (let size = max; size > min; size -= step) {
+    const boxes = await layoutBoxes(createElement(ShareCard, { data: withoutPhotos, format: 'landscape', landscapeTitleSize: size }));
+    const area = boxes.find(({ key }) => key === TITLE_AREA_KEY);
+    const title = boxes.find(({ key }) => key === TITLE_KEY);
+    if (!area || !title) throw new Error('The share card has no title to measure');
+    if (title.height <= area.height && (widestWord * size) / max <= area.width) return size;
+  }
+  return min;
+}
+
+async function eventCard(event: EventEntry, format: ShareFormat): Promise<ReactElement> {
+  const data = await toShareCardData(event);
+  return createElement(ShareCard, { data, format, landscapeTitleSize: format === 'landscape' ? await landscapeTitleSize(data) : undefined });
+}
+
 async function renderPng(card: ReactElement, size: { width: number; height: number }, outputWidth = size.width): Promise<Buffer> {
   const svg = await satori(card, { ...size, fonts: await loadFonts() });
   return new Resvg(svg, { fitTo: { mode: 'width', value: outputWidth } }).render().asPng();
@@ -75,11 +124,11 @@ async function toJpegResponse(card: ReactElement, size: { width: number; height:
 }
 
 export async function renderEventShareImage(event: EventEntry, format: ShareFormat): Promise<Response> {
-  return toJpegResponse(createElement(ShareCard, { data: await toShareCardData(event), format }), SHARE_SIZES[format]);
+  return toJpegResponse(await eventCard(event, format), SHARE_SIZES[format]);
 }
 
 export async function renderEventCardImage(event: EventEntry, width: number): Promise<Response> {
-  const card = createElement(ShareCard, { data: await toShareCardData(event), format: 'landscape' });
+  const card = await eventCard(event, 'landscape');
   const webp = await sharp(await renderPng(card, SHARE_SIZES.landscape, width)).webp({ quality: 80 }).toBuffer();
   return new Response(new Uint8Array(webp), { headers: { 'Content-Type': 'image/webp' } });
 }
